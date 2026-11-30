@@ -140,7 +140,7 @@ function probeFile(file) { return new Promise((resolve) => {
     if (!v) return resolve(null);
     const line = v[0], fps = (line.match(/([\d.]+) fps/) || [])[1], tbr = (line.match(/([\d.]+) tbr/) || [])[1], d = t.match(/Duration: (\d+):(\d+):([\d.]+)/);
     const f = +fps || +tbr || null;
-    resolve({ codec: v[1], width: +v[2], height: +v[3], fps: f ? Math.round(f * 1000) / 1000 : null, duration: d ? (+d[1]) * 3600 + (+d[2]) * 60 + (+d[3]) : null, hdr: /bt2020|arib-std-b67|smpte2084/.test(line), line: line.slice(0, 220) });
+    resolve({ codec: v[1], width: +v[2], height: +v[3], fps: f ? Math.round(f * 1000) / 1000 : null, duration: d ? (+d[1]) * 3600 + (+d[2]) * 60 + (+d[3]) : null, hdr: /bt2020|arib-std-b67|smpte2084/.test(line), hlg: /arib-std-b67/.test(line), line: line.slice(0, 220) });
   });
 }); }
 
@@ -151,9 +151,9 @@ const running = new Map();
 // Läuft mit niedriger Priorität und lässt Rechenkerne frei, damit der Rechner bedienbar bleibt; auf dem Mac dekodiert die Grafikeinheit (VideoToolbox).
 // Arbeitskopie: höchstens 2560 Bildpunkte an der langen Seite (für Zoom und Zeichnungen ausreichend, deutlich leichter abzuspielen als 4K).
 // Vorschau (weitere Kameras, Abgleich): 960 Bildpunkte, sehr schnell erstellt und flüssig abspielbar.
-// Schnell (Beckenrand): 1280 Bildpunkte, auf dem Mac mit dem Hardware-Encoder; wahlweise nur ein Zeitabschnitt (z. B. 2 s vor dem Startsignal bis 30 s danach).
+// Schnell (mehrere Kameras eines Laufs): 1920 Bildpunkte, auf dem Mac mit dem Hardware-Encoder; wahlweise nur ein Zeitabschnitt (z. B. 2 s vor dem Startsignal bis 30 s danach).
 // Im Abschnitt bleiben die Zeitstempel des Originals erhalten (davor nur das erste Bild), damit alle Marken unverändert stimmen.
-const KINDS = { proxy: { tag: 'v2|2560', max: 2560, crf: 16, ab: '192k' }, fast: { tag: 'f1|1280', max: 1280, crf: 21, ab: '128k', vt: true } };
+const KINDS = { proxy: { tag: 'v3|2560', max: 2560, crf: 16, ab: '192k' }, fast: { tag: 'f2|1920', max: 1920, crf: 19, ab: '160k', vt: true } };
 // immer nur eine Umwandlung gleichzeitig (die angefragte zuerst fertig, der Rechner bleibt frei)
 let chain = Promise.resolve();
 const serial = fn => { const r = chain.then(fn, fn); chain = r.catch(() => {}); return r; };
@@ -162,7 +162,7 @@ const THREADS = String(Math.max(2, os.cpus().length - 2));
 function transcode(e, file, kind, o) {
   o = o || {}; const K = KINDS[kind], st = fs.statSync(file);
   const win = o.a != null && o.b > o.a ? { a: Math.max(0, Math.floor(o.a * 10) / 10), b: Math.ceil(o.b * 10) / 10 } : null;
-  const key = crypto.createHash('sha1').update(K.tag + '|sdr709tm|' + file + '|' + st.size + '|' + st.mtimeMs + (win ? '|' + win.a + '-' + win.b : '')).digest('hex').slice(0, 20);
+  const key = crypto.createHash('sha1').update(K.tag + '|sdr709m2|' + file + '|' + st.size + '|' + st.mtimeMs + (win ? '|' + win.a + '-' + win.b : '')).digest('hex').slice(0, 20);
   const out = path.join(proxyDir(), (kind === 'fast' ? (win ? 'fw-' : 'f-') : '') + key + '.mp4');
   if (fs.existsSync(out) && fs.statSync(out).size > 1000) { fs.utimesSync(out, new Date(), new Date()); return Promise.resolve({ url: pathToFileURL(out).href, cached: true, win }); }
   if (o.cachedOnly) return Promise.resolve(null);
@@ -177,8 +177,12 @@ function transcode(e, file, kind, o) {
     // zuerst verkleinern (spart Rechenzeit bei allen weiteren Schritten), gerade Maße für H.264
     const SC = big ? (w >= h ? `scale=${K.max}:-2:flags=bicubic,` : `scale=-2:${K.max}:flags=bicubic,`) : '';
     // immer SDR nach BT.709: iPhone-Videos sind oft HDR (HLG/PQ, BT.2020). Als 8-Bit-Kopie mit HDR-Kennzeichnung zeigt macOS teils ein schwarzes
-    // oder ein stark überbelichtetes Bild. HDR wird deshalb per Tone-Mapping (Hable) auf SDR gebracht; klappt das nicht, einfache Umrechnung.
-    const TM = SEL + SC + 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p';
+    // oder ein stark überbelichtetes Bild. HDR wird deshalb per Tone-Mapping auf SDR gebracht; klappt das nicht, einfache Umrechnung.
+    // Mobius lässt Mitteltöne und Hauttöne unverändert und drückt nur die Spitzlichter zusammen (Hable machte das Bild flau und dunkel:
+    // Referenzweiß bei HLG landete bei ~60 % statt ~87 %). HLG (iPhone, Samsung) mit 170 cd/m² Bezugsweiß, PQ/HDR10 mit 203 (BT.2408).
+    // Beim Schritt auf 8 Bit mit Fehlerverteilung (Dither), damit Himmel, Wasser und Hallendecken keine Stufen zeigen.
+    const NPL = info && info.hlg ? 170 : 203;
+    const TM = SEL + SC + `zscale=t=linear:npl=${NPL},format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv:d=error_diffusion,format=yuv420p`;
     const PLAIN = SEL + SC + 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p';
     const run = (vf, hw, venc) => new Promise(res => {
       const outW = big ? K.max : Math.max(w, h) || K.max, rate = Math.round(outW * outW * 0.75 * ((info && info.fps) || 30) * 0.5 / 1e6); // Bitrate für Hardware-Encoder (nur Schlüsselbilder)
