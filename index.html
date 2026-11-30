@@ -3560,8 +3560,10 @@ function measCtl(){ const M=SA.meas, c=$("sMeasCtl"); if(!c) return; if(!M){ c.h
     else if(a==="dir"){ M.dir=-M.dir; } else if(a==="undo"){ M.pts.pop(); M.foot=null; } else if(a==="clear"){ M.pts=[]; M.foot=null; } else if(a==="ok"){ const tk=$("wTake"); if(tk) tk.click(); return; }
     measDraw(); measHint(); measCtl(); }); }
 function measNorm(u,M){ let n=[-u[1],u[0]]; if(n[1]>0 || (n[1]===0 && n[0]>0)) n=[-n[0],-n[1]]; if(M.dir>0) n=[-n[0],-n[1]]; const a=M.ang||0, c=Math.cos(a), s=Math.sin(a); return [n[0]*c-n[1]*s, n[0]*s+n[1]*c]; }
-function measHandle(M){ const G=measGeo(M); if(G.len<1||M.foot==null) return null; const u=[G.ab[0]/G.len,G.ab[1]/G.len], n=measNorm(u,M), F=[G.A[0]+M.foot*G.ab[0], G.A[1]+M.foot*G.ab[1]], L=(M.hl||95)/measZ().s;
-  return {F, n, u, H:[F[0]+n[0]*L, F[1]+n[1]*L]}; }
+// Griff zum Drehen: 95 Bildschirmpixel vom Fußpunkt auf der Senkrechten. Liegt er außerhalb des Bildes oder unter der Knopfleiste, kommt er auf die andere Seite (sg = −1).
+function measHandle(M){ const G=measGeo(M); if(G.len<1||M.foot==null) return null; const u=[G.ab[0]/G.len,G.ab[1]/G.len], n=measNorm(u,M), F=[G.A[0]+M.foot*G.ab[0], G.A[1]+M.foot*G.ab[1]], z=measZ(), L=95/z.s;
+  const at=sg=>[F[0]+n[0]*L*sg, F[1]+n[1]*L*sg], bad=H=>{ const x=H[0]*z.s+z.x, y=H[1]*z.s+z.y; if(x<12||y<12||x>G.W-12||y>G.H-12) return true; const c=$("sMeasCtl"), cv=$("sMeas"); if(c && !c.hidden){ const r=c.getBoundingClientRect(), b=cv.getBoundingClientRect(); if(x>=r.left-b.left-14 && x<=r.right-b.left+14 && y>=r.top-b.top-14 && y<=r.bottom-b.top+14) return true; } return false; };
+  const sg = M._hsg || (bad(at(1)) && !bad(at(-1)) ? -1 : 1); return {F, n, u, sg, H:at(sg)}; }
 function measRot(deg){ const M=SA.meas; if(!M||M.pts.length<2) return; M.ang=Math.max(-1.4,Math.min(1.4,(M.ang||0)+deg*Math.PI/180)); measDraw(); measHint(); measCtl(); }
 function measMove(px){ const M=SA.meas; if(!M || M.pts.length<2) return; const G=measGeo(M); if(G.len<1) return;
   const z=measZ(), sx = Math.abs(G.ab[0])>=Math.abs(G.ab[1]) ? Math.sign(G.ab[0])||1 : Math.sign(G.ab[1])||1;
@@ -3583,7 +3585,7 @@ function measDraw(){ const cv=$("sMeas"), r=cv.getBoundingClientRect(), dpr=devi
         g.strokeStyle="#3FD07A"; g.lineWidth=1.5*dpr; g.beginPath(); g.moveTo(a1[0],a1[1]); g.lineTo(a2[0],a2[1]); g.lineTo(a3[0],a3[1]); g.stroke(); }
       g.fillStyle="#3FD07A"; g.strokeStyle="#000"; g.lineWidth=1.5*dpr; g.beginPath(); g.arc(F[0],F[1],5*dpr,0,7); g.fill(); g.stroke();
       // Griff zum Drehen der Linie
-      { const Hh=[F[0]+n[0]*95*dpr, F[1]+n[1]*95*dpr]; g.fillStyle="#fff"; g.strokeStyle="#3FD07A"; g.lineWidth=2.5*dpr; g.beginPath(); g.arc(Hh[0],Hh[1],8*dpr,0,7); g.fill(); g.stroke();
+      { const hd=measHandle(M), Hh=hd?P([hd.H[0]/r.width, hd.H[1]/r.height]):[F[0]+n[0]*95*dpr, F[1]+n[1]*95*dpr]; g.fillStyle="#fff"; g.strokeStyle="#3FD07A"; g.lineWidth=2.5*dpr; g.beginPath(); g.arc(Hh[0],Hh[1],8*dpr,0,7); g.fill(); g.stroke();
         g.strokeStyle="#1d6b40"; g.lineWidth=1.5*dpr; g.beginPath(); g.arc(Hh[0],Hh[1],4*dpr,0.4,5.4); g.stroke();
         if(Math.abs(M.ang||0)>=0.004){ const t=`${(M.ang>0?"+":"−")}${Math.abs(M.ang*180/Math.PI).toFixed(1).replace(".",LANG==="en"?".":",")}°`; g.font=`700 ${12*dpr}px system-ui`; const tw=g.measureText(t).width; g.fillStyle="rgba(0,0,0,.65)"; g.fillRect(Hh[0]+12*dpr,Hh[1]-10*dpr,tw+8*dpr,18*dpr); g.fillStyle="#3FD07A"; g.textBaseline="middle"; g.textAlign="left"; g.fillText(t,Hh[0]+16*dpr,Hh[1]-1*dpr); } }
       const lab=n2(Math.max(0,measDist(M)),spUnitD()); g.font=`700 ${13*dpr}px system-ui`; const tw=g.measureText(lab).width, lx=Math.min(cv.width-tw-8*dpr, Math.max(4*dpr, F[0]+n[0]*40*dpr+6*dpr)), ly=Math.min(cv.height-8*dpr, Math.max(16*dpr, F[1]+n[1]*40*dpr));
@@ -3601,17 +3603,17 @@ function measDraw(){ const cv=$("sMeas"), r=cv.getBoundingClientRect(), dpr=devi
   cv.addEventListener("pointerdown",e=>{ const M=SA.meas; if(!M) return; e.preventDefault(); down={x:e.clientX,y:e.clientY,moved:false,pan:false,rot:false}; cv.setPointerCapture(e.pointerId);
     // gesetzte Punkte lassen sich greifen und verschieben
     { const r=$("sMeas").getBoundingClientRect(), q=measN(e); const hit=M.pts.findIndex(pt=>Math.hypot((pt[0]-q[0])*r.width,(pt[1]-q[1])*r.height)<14/measZ().s); if(hit>=0){ down.pt=hit; return; } }
-    if(M.pts.length>=2 && M.foot!=null){ const h=measHandle(M), G=measGeo(M), q=measN(e); if(h && Math.hypot(q[0]*G.W-h.H[0], q[1]*G.H-h.H[1])<18/measZ().s) down.rot=true; } });
+    if(M.pts.length>=2 && M.foot!=null){ const h=measHandle(M), G=measGeo(M), q=measN(e); if(h && Math.hypot(q[0]*G.W-h.H[0], q[1]*G.H-h.H[1])<22/measZ().s){ down.rot=true; M._hsg=h.sg; } } });
   cv.addEventListener("pointermove",e=>{ const M=SA.meas; if(!M||!down) return; const dx=e.clientX-down.x, dy=e.clientY-down.y; if(!down.moved && Math.hypot(dx,dy)<6) return; down.moved=true;
     if(down.pt!=null){ M.pts[down.pt]=measN(e); measDraw(); measHint(); measCtl(); return; }
-    if(down.rot){ const h=measHandle(M), G=measGeo(M), q=measN(e); if(h){ const M0=Object.assign({},M,{ang:0}), n0=measNorm(h.u,M0), v=[q[0]*G.W-h.F[0], q[1]*G.H-h.F[1]]; M.ang=Math.max(-1.4,Math.min(1.4,Math.atan2(n0[0]*v[1]-n0[1]*v[0], n0[0]*v[0]+n0[1]*v[1]))); const nn=measNorm(h.u,M); M.hl=Math.max(36,Math.min(3000,(v[0]*nn[0]+v[1]*nn[1])*measZ().s)); measDraw(); measHint(); measCtl(); } }
+    if(down.rot){ const h=measHandle(M), G=measGeo(M), q=measN(e); if(h){ const M0=Object.assign({},M,{ang:0}), n0=measNorm(h.u,M0), v=[(q[0]*G.W-h.F[0])*h.sg, (q[1]*G.H-h.F[1])*h.sg]; M.ang=Math.max(-1.4,Math.min(1.4,Math.atan2(n0[0]*v[1]-n0[1]*v[0], n0[0]*v[0]+n0[1]*v[1]))); measDraw(); measHint(); measCtl(); } }
     else if(M.pts.length>=2){ footAt(e); measDraw(); measHint(); measCtl(); }
     else { const S=measSec(); if(S ? (S.z.s>1 && (S.z.x+=dx, S.z.y+=dy, fsSecApply(S), true)) : fsPan(dx,dy)){ down.x=e.clientX; down.y=e.clientY; if(S) measDraw(); } } });
-  const up=e=>{ const M=SA.meas, d=down; down=null; if(!M||!d||d.moved||d.rot||d.pt!=null) return;
+  const up=e=>{ const M=SA.meas, d=down; down=null; if(M) delete M._hsg; if(M && d && d.rot){ measDraw(); } if(!M||!d||d.moved||d.rot||d.pt!=null) return;
     if(M.pts.length<2){ M.pts.push(measN(e)); if(M.pts.length===2){ const G=measGeo(M); if(G.len<10){ M.pts=[]; } else M.foot=0.5; } }
     else footAt(e);
     measDraw(); measHint(); measCtl(); };
-  cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",()=>{ down=null; }); }
+  cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",()=>{ down=null; if(SA.meas) delete SA.meas._hsg; }); }
 // Anleitung verschieben
 function measTipClamp(){ const tp=$("sMeasTip"), bx=$("sBox"); if(!tp||tp.hidden) return; const W=bx.clientWidth, H=bx.clientHeight;
   const x=Math.min(Math.max(0,W-tp.offsetWidth), Math.max(0,parseFloat(tp.style.left)||8)), y=Math.min(Math.max(0,H-tp.offsetHeight), Math.max(0,parseFloat(tp.style.top)||8)); tp.style.left=x+"px"; tp.style.top=y+"px"; }
