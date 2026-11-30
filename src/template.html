@@ -441,7 +441,7 @@ body.xh-on #xhair{display:block}
 @keyframes qkflash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 3px var(--accent)}}.qkcard.flash{animation:qkflash 1.3s ease 2}
 .qkcard .qktimes{margin:2px 0 2px}.qkcard .qkkd{margin:2px 0 4px}.qkcard .qkqt{margin:6px 0 2px}.qkcard .qkseg{margin:2px 0}
 .qkcard .qkbtns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}.qkcard .qkbtns .testbtn{width:100%;margin:0;justify-content:center;text-align:center}
-.qkcard .qkpsel{margin:6px 0 4px}.qkcard .qkpsel .pkbtn{flex:1}.qkask{margin:8px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}.qkask .qt{margin:0 0 4px;font-weight:600}.qkseg{display:flex;flex-wrap:wrap;margin:4px 0}.qkseg button{flex:1 1 auto;padding:7px 10px}.qksw{margin:6px 0}.qkkd{margin:6px 0 8px;font-size:.85rem}.qkkd summary{cursor:pointer;color:var(--accent)}.qkpers{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.qkpsel{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);margin:0 0 8px}
+.pksearch{margin:0 0 6px}.qkcard .qkpsel{margin:6px 0 4px}.qkcard .qkpsel .pkbtn{flex:1}.qkask{margin:8px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}.qkask .qt{margin:0 0 4px;font-weight:600}.qkseg{display:flex;flex-wrap:wrap;margin:4px 0}.qkseg button{flex:1 1 auto;padding:7px 10px}.qksw{margin:6px 0}.qkkd{margin:6px 0 8px;font-size:.85rem}.qkkd summary{cursor:pointer;color:var(--accent)}.qkpers{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.qkpsel{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);margin:0 0 8px}
 .pklab{font-size:.82rem;color:var(--muted)}
 .mso{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;cursor:pointer}.mso:hover{background:rgba(47,111,224,.08)}
 .dclcode{font:600 .95rem ui-monospace,Menlo,monospace;letter-spacing:.06em;background:rgba(47,111,224,.1);padding:2px 6px;border-radius:6px}
@@ -484,7 +484,7 @@ body.xh-on #xhair{display:block}
 .drsel{position:absolute;top:10px;right:64px;z-index:9;width:min(270px,calc(100% - 80px));display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:rgba(10,24,32,.88);color:#fff;font-size:.85rem;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .drsrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.drsrow>span{flex:1}
 .drsel button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:8px;min-width:30px;height:30px;padding:0 10px;font:600 .85rem system-ui;cursor:pointer}
-.drsel .drsx{margin-left:auto;min-width:28px;height:28px;padding:0}.drsel .drsdel{color:#ff9a9a}.drsel [aria-pressed="true"]{background:#c0392b;border-color:#c0392b}
+.drsel>.drsrow:first-child{cursor:grab}.drsel .drsx{margin-left:auto;min-width:28px;height:28px;padding:0}.drsel .drsdel{color:#ff9a9a}.drsel [aria-pressed="true"]{background:#c0392b;border-color:#c0392b}
 .drsanim{cursor:pointer}.drshint{margin:0;font-size:.78rem;opacity:.85;line-height:1.35}
 .umrole{display:flex;flex-direction:column;gap:4px;min-width:200px}
 .langwrap{display:flex;justify-content:center;margin-top:12px}.langbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:9px 14px;font:600 .95rem var(--body);cursor:pointer}
@@ -813,6 +813,7 @@ body.fs-on{overflow:hidden}
   --fg:#F2F7FA;--muted:#B9CDD7;--line:rgba(255,255,255,.18);--surface:rgba(255,255,255,.08);--bg:transparent}
 #fsBox .wcard{background:transparent;border:0;box-shadow:none;padding:0;color:#fff}
 #fsBox .wcard h3,#fsBox .wcard p{color:#fff}
+#fsBox .seg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}#fsBox .seg button{color:#fff}#fsBox .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}#fsBox .qkqt,#fsBox .qksw{color:#fff}#fsBox .wbig{color:#fff}
 #fsBox .wnav{margin:6px 0 12px}
 .wiz>.wnav{margin:0 0 10px}
 .wnav #wNext[hidden]{display:inline-flex!important;visibility:hidden}
@@ -3598,12 +3599,15 @@ function measDraw(){ const cv=$("sMeas"), r=cv.getBoundingClientRect(), dpr=devi
 { const cv=$("sMeas"); let down=null;
   const footAt=e=>{ const M=SA.meas, G=measGeo(M), r=cv.getBoundingClientRect(), q=measN(e), C=[q[0]*G.W,q[1]*G.H]; if(G.len<1) return; M.foot=((C[0]-G.A[0])*G.ab[0]+(C[1]-G.A[1])*G.ab[1])/(G.len*G.len); };
   cv.addEventListener("pointerdown",e=>{ const M=SA.meas; if(!M) return; e.preventDefault(); down={x:e.clientX,y:e.clientY,moved:false,pan:false,rot:false}; cv.setPointerCapture(e.pointerId);
+    // gesetzte Punkte lassen sich greifen und verschieben
+    { const r=$("sMeas").getBoundingClientRect(), q=measN(e); const hit=M.pts.findIndex(pt=>Math.hypot((pt[0]-q[0])*r.width,(pt[1]-q[1])*r.height)<14/measZ().s); if(hit>=0){ down.pt=hit; return; } }
     if(M.pts.length>=2 && M.foot!=null){ const h=measHandle(M), G=measGeo(M), q=measN(e); if(h && Math.hypot(q[0]*G.W-h.H[0], q[1]*G.H-h.H[1])<18/measZ().s) down.rot=true; } });
   cv.addEventListener("pointermove",e=>{ const M=SA.meas; if(!M||!down) return; const dx=e.clientX-down.x, dy=e.clientY-down.y; if(!down.moved && Math.hypot(dx,dy)<6) return; down.moved=true;
+    if(down.pt!=null){ M.pts[down.pt]=measN(e); measDraw(); measHint(); measCtl(); return; }
     if(down.rot){ const h=measHandle(M), G=measGeo(M), q=measN(e); if(h){ const M0=Object.assign({},M,{ang:0}), n0=measNorm(h.u,M0), v=[q[0]*G.W-h.F[0], q[1]*G.H-h.F[1]]; M.ang=Math.max(-1.4,Math.min(1.4,Math.atan2(n0[0]*v[1]-n0[1]*v[0], n0[0]*v[0]+n0[1]*v[1]))); const nn=measNorm(h.u,M); M.hl=Math.max(36,Math.min(3000,(v[0]*nn[0]+v[1]*nn[1])*measZ().s)); measDraw(); measHint(); measCtl(); } }
     else if(M.pts.length>=2){ footAt(e); measDraw(); measHint(); measCtl(); }
     else { const S=measSec(); if(S ? (S.z.s>1 && (S.z.x+=dx, S.z.y+=dy, fsSecApply(S), true)) : fsPan(dx,dy)){ down.x=e.clientX; down.y=e.clientY; if(S) measDraw(); } } });
-  const up=e=>{ const M=SA.meas, d=down; down=null; if(!M||!d||d.moved||d.rot) return;
+  const up=e=>{ const M=SA.meas, d=down; down=null; if(!M||!d||d.moved||d.rot||d.pt!=null) return;
     if(M.pts.length<2){ M.pts.push(measN(e)); if(M.pts.length===2){ const G=measGeo(M); if(G.len<10){ M.pts=[]; } else M.foot=0.5; } }
     else footAt(e);
     measDraw(); measHint(); measCtl(); };
@@ -5490,7 +5494,8 @@ function relaySteps(e,det){ const touch={id:"sig",k:"time",t:()=>L("Anschlag des
   if(e.relayFirst==null) out.push({id:"rfirst",k:"rask",q:"first",t:()=>L("Ersten Start mit auswerten?","Also analyse the first start?"),x:()=>""});
   legs.forEach(k=>{
     if(k===0){ (det?full():quickStart()).forEach(st=>out.push(tag(st,0))); return; }
-    let S = det ? full().filter(x=>x.id!=="sig") : []; if(!S.some(x=>x.id==="off")) S.unshift(off); S=[touch].concat(S);
+    // beim Wechsel keine Reaktionszeit und kein Lösen der Hände (Bezug ist der Anschlag, nicht ein Signal)
+    let S = det ? full().filter(x=>!["sig","move","hands"].includes(x.id)) : []; if(!S.some(x=>x.id==="off")) S.unshift(off); S=[touch].concat(S);
     S.forEach(st=>out.push(tag(Object.assign({}, st, {sig:false}),k))); });
   // Frage nach dem letzten Wechsel: noch einer?
   const n=relayN(e); if(n<RELAY_MAX) out.push({id:"rmore",k:"rask",q:"more",leg:n,t:()=>L("Weiteren Wechsel auswerten?","Analyse another changeover?"),x:()=>""});
@@ -5747,7 +5752,7 @@ function qkSumHTML(){
     legs.forEach(lg=>{ const rows=relayLegRows(lg,QK.det,p,sel); let cur=null; h+=`${multi?`<h4 class="relleg">${esc(legLab(lg.leg))}</h4>`:""}<table class="restbl">`;
       rows.forEach(r=>{ if(r.ph!==cur){ cur=r.ph; h+=hd(r.ph); } h+=row(r.l,r.v); }); h+=`</table>`; });
     h+=`<p class="hint" style="margin:6px 2px 8px">${L("Negativ heißt: Die Füße haben den Block vor dem Anschlag verlassen. Nach den Wettkampfregeln muss der Fuß den Block berühren, bis angeschlagen wird; elektronische Wechselkontrollanlagen werten mit einer Toleranz von −0,03 s. Sprintz bewertet genauso. Die Bildrate des Videos begrenzt die Genauigkeit (bei 30 Bildern pro Sekunde ±0,03 s).","Negative means the feet left the block before the touch. Under the competition rules the foot must touch the block until the touch; electronic relay take-off equipment uses a tolerance of −0.03 s. Sprintz rates the same way. The video's frame rate limits the accuracy (±0.03 s at 30 frames per second).")}</p>`;
-    if(QK.det) h+=`<p class="hint" style="margin:0 2px 8px">${L("Bei jedem Wechsel zählen alle Zeiten ab dem Anschlag. Die Reaktionszeit ist die erste Bewegung bezogen auf den Anschlag (negativ = vor dem Anschlag).","For each changeover all times count from the touch. The reaction time is the first movement relative to the touch (negative = before the touch).")}</p>`; }
+    if(QK.det) h+=`<p class="hint" style="margin:0 2px 8px">${L("Bei jedem Wechsel zählen alle Zeiten ab dem Anschlag.","For each changeover all times count from the touch.")}</p>`; }
   else if(e.kind==="finish"){ h+=`<table class="restbl">`+hd(L("Anschlag","Finish"))+row(L("Zeit letzte 5 m","Time last 5 m"),evFmt(o.tF5,"s"))+row(L("Zeit letzte 10 m","Time last 10 m"),evFmt(o.tF10,"s"))+row(L("Geschwindigkeit letzte 5 m","Velocity last 5 m"),evFmt(o.vF5,"m/s"))+row(L("Geschwindigkeit 10–5 m","Velocity 10–5 m"),evFmt(o.vF105,"m/s"))+(QK.det?row(L("Letzter Armzug bis Anschlag","Last arm pull to touch"),evFmt(o.lastT,"s")):"")+`</table>`; }
   else if(QK.det || e.kind==="turn"){ const p=qkP(e), sel=QK.det?evSel(p):new Set(["tIn5","t55","tOut5"]); let cur=null;
     h+=`<table class="restbl">`;
@@ -5850,7 +5855,7 @@ function lupeHide(){ const lp=$("sLupe"); if(lp) lp.hidden=true; if(LUPE.on && L
    Schmale senkrechte Werkzeugleiste am rechten Rand im Vollbild. Koordinaten relativ zum (ungezoomten) Videofeld, damit Zoom und Größe stimmen. --- */
 const DR={tool:null, col:0, cur:null, show:true};
 const DRCOL=["#FFD24A","#FF5A5A","#3FD07A","#4FC3FF","#FFFFFF"];
-const DRTOOLS=()=>[["sel","⤧",L("Auswählen, verschieben und animieren","Select, move and animate")],["pen","✎",L("Stift","Pen")],["line","╱",L("Linie","Line")],["arrow","➚",L("Pfeil","Arrow")],["circle","◯",L("Kreis","Circle")],["angle","∠",L("Winkel (3 Punkte)","Angle (3 points)")],["hang","⦦",L("Winkel zur Waagerechten","Angle to the horizontal")],["chain",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l4 7 7 2 3 7"/><circle cx="5" cy="4" r="1.6" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="currentColor"/><circle cx="16" cy="13" r="1.6" fill="currentColor"/><circle cx="19" cy="20" r="1.6" fill="currentColor"/></svg>',L("Mehrgelenkiger Winkel (Punkte nacheinander, Doppelklick beendet)","Multi-joint angle (points one after another, double-click to finish)")]];
+const DRTOOLS=()=>[["sel","⤧",L("Auswählen, verschieben und animieren","Select, move and animate")],["pen","✎",L("Stift","Pen")],["line","╱",L("Linie","Line")],["arrow","➚",L("Pfeil","Arrow")],["circle","◯",L("Kreis","Circle")],["timer","⏱",L("Stoppuhr: läuft im Video und im Ergebnisvideo mit","Stopwatch: runs in the video and in the result video")],["angle","∠",L("Winkel (3 Punkte)","Angle (3 points)")],["hang","⦦",L("Winkel zur Waagerechten","Angle to the horizontal")],["chain",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l4 7 7 2 3 7"/><circle cx="5" cy="4" r="1.6" fill="currentColor"/><circle cx="9" cy="11" r="1.6" fill="currentColor"/><circle cx="16" cy="13" r="1.6" fill="currentColor"/><circle cx="19" cy="20" r="1.6" fill="currentColor"/></svg>',L("Mehrgelenkiger Winkel (Punkte nacheinander, Doppelklick beendet)","Multi-joint angle (points one after another, double-click to finish)")]];
 function drShapes(){ return SA.draw||(SA.draw=[]); }
 function drPx(p){ const cv=$("sDraw"), z=measZ(), dpr=devicePixelRatio||1; return [(p[0]*cv.clientWidth*z.s+z.x)*dpr, (p[1]*cv.clientHeight*z.s+z.y)*dpr]; }
 function drAng(a,b,c){ const W=$("sDraw").clientWidth, H=$("sDraw").clientHeight, v1=[(a[0]-b[0])*W,(a[1]-b[1])*H], v2=[(c[0]-b[0])*W,(c[1]-b[1])*H];
@@ -5872,6 +5877,9 @@ function drPaint(g, all, map, k, zs){ const lw=2.5*k, bw=$("sDraw").clientWidth|
       if(s.t==="arrow"){ const an=Math.atan2(b[1]-a[1],b[0]-a[0]), h=14*k; g.beginPath(); g.moveTo(b[0],b[1]); g.lineTo(b[0]-h*Math.cos(an-0.45),b[1]-h*Math.sin(an-0.45)); g.lineTo(b[0]-h*Math.cos(an+0.45),b[1]-h*Math.sin(an+0.45)); g.closePath(); g.fill(); }
       if(s.t==="hang"){ const len=Math.max(40*k,Math.abs(b[0]-a[0])); g.setLineDash([5*k,4*k]); g.lineWidth=1.5*k; g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(a[0]+(b[0]>=a[0]?1:-1)*len,a[1]); g.stroke(); g.setLineDash([]);
         const d=drHang(s.pts[0],s.pts[1]), r=26*k, a0=b[0]>=a[0]?0:Math.PI, a1=Math.atan2(b[1]-a[1],b[0]-a[0]); g.beginPath(); g.arc(a[0],a[1],r,Math.min(a0,a1),Math.max(a0,a1)); g.stroke(); label(a[0]+(b[0]>=a[0]?r+6*k:-r-60*k), a[1]-6*k, drDeg(d), col); } }
+    else if(s.t==="timer"){ const tt=drTimerTxt(s, sCurT()), fsz=Math.round(22*k*(s.sz||1)); g.font=`700 ${fsz}px system-ui,sans-serif`; g.textBaseline="middle"; g.textAlign="left";
+      const tw=g.measureText(tt).width, bx=P[0][0], by=P[0][1], bw2=tw+fsz*0.9, bh=fsz*1.45; g.fillStyle="rgba(0,0,0,.62)"; g.beginPath(); if(g.roundRect) g.roundRect(bx,by,bw2,bh,fsz*0.3); else g.rect(bx,by,bw2,bh); g.fill();
+      g.strokeStyle=col; g.lineWidth=2*k; g.stroke(); g.fillStyle=col; g.fillText(tt, bx+fsz*0.45, by+bh/2+1*k); }
     else if(s.t==="circle"){ if(P.length>=2){ const r=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]); g.beginPath(); g.arc(P[0][0],P[0][1],r,0,7); g.stroke(); } }
     else if(s.t==="chain"){ g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke(); P.forEach(p=>{ g.beginPath(); g.arc(p[0],p[1],3.5*k,0,7); g.fill(); });
       for(let i=1;i<P.length-1;i++){ const [a,b,c]=[P[i-1],P[i],P[i+1]], r=22*k, a1=Math.atan2(a[1]-b[1],a[0]-b[0]), a2=Math.atan2(c[1]-b[1],c[0]-b[0]); let d=a2-a1; while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI;
@@ -5919,6 +5927,8 @@ function drSetTool(t){ if(t && SA.meas) measEnd(); DR.tool=t; DR.cur=null; if(t!
   const q=e=>{ const r=cv.getBoundingClientRect(), z=measZ(); return [((e.clientX-r.left)-z.x)/z.s/r.width, ((e.clientY-r.top)-z.y)/z.s/r.height]; };
   cv.addEventListener("pointerdown",e=>{ if(!DR.tool) return; e.preventDefault(); e.stopPropagation(); const p=q(e), c=DRCOL[DR.col];
     if(DR.tool==="sel"){ drSelDown(e,p); if(DR.ed) cv.setPointerCapture(e.pointerId); return; }
+    if(DR.tool==="timer"){ const s={t:"timer", c, pts:[p], sz:1, hold:1.5}; s.tv=Math.round(sCurT()*1e5)/1e5; s.id=Date.now()+"-"+Math.round(Math.random()*1e4); drShapes().push(s); DR.tool="sel"; drSelect(s.id); drToolbar(); drRender();
+      toast(L("Stoppuhr gesetzt: Sie startet hier. Spring zum Ende und drück „Hier stoppen“.","Stopwatch placed: it starts here. Jump to the end and press “Stop here”."),4000); return; }
     if(DR.tool==="chain"){ if(!DR.cur) DR.cur={t:"chain", c, pts:[p]}; else { const q0=DR.cur.pts[DR.cur.pts.length-1], W=cv.clientWidth, H=cv.clientHeight; if(Math.hypot((q0[0]-p[0])*W,(q0[1]-p[1])*H)>4) DR.cur.pts.push(p); } drRender(); return; }
     if(DR.tool==="angle"){ if(!DR.cur) DR.cur={t:"angle", c, pts:[p]}; else DR.cur.pts.push(p);
       if(DR.cur.pts.length===3){ drAdd(DR.cur); const d=drAng(...DR.cur.pts); DR.cur=null; drToolbar(); toast(L(`Winkel: ${drDeg(d)}`,`Angle: ${drDeg(d)}`),2200); } drRender(); return; }
@@ -6425,15 +6435,21 @@ function pkOpen(btn){ const key=btn.dataset.pk, R=PK.r[key]; if(!R) return; cons
   const d=document.createElement("div"); d.id="pkPop"; d.className="pkpop"; d.dataset.k=key; document.body.appendChild(d); PK.pop=d;
   const place=()=>{ const r=btn.getBoundingClientRect(), w=Math.min(window.innerWidth-16, Math.min(460, Math.max(300, r.width))); d.style.width=w+"px"; d.style.left=Math.max(8, Math.min(r.left, window.innerWidth-w-8))+"px";
     const below=window.innerHeight-r.bottom-12, above=r.top-12; if(below>=260 || below>=above){ d.style.top=(r.bottom+4)+"px"; d.style.bottom=""; d.style.maxHeight=Math.max(160,below)+"px"; } else { d.style.top=""; d.style.bottom=(window.innerHeight-r.top+4)+"px"; d.style.maxHeight=above+"px"; } };
-  const draw=()=>{ const all=PERS.list(), list=pkSort(pkFilter(all), PK.st.sort), cnt=R.o.count, cur=R.cur;
-    d.innerHTML=`<div class="pkbar">${pkClubSel("pkClub", all)}${pkSortSeg("pkSort")}</div><div class="pklist" role="listbox">
-      ${R.o.all?`<button type="button" role="option" data-v="all" aria-selected="${cur==="all"}"><span>${L("Alle","All")}</span>${cnt?`<small>${cnt("all")}</small>`:""}</button>`:""}
-      ${list.map(x=>`<button type="button" role="option" data-v="${x.id}" aria-selected="${cur===x.id}"><span>${esc(persName(x))}</span><small>${[x.birth||"", persClubNames(x), cnt?cnt(x.id):""].filter(v=>v!==""&&v!=null).map(v=>esc(String(v))).join(" · ")}</small></button>`).join("")||`<p class="hint" style="margin:6px 8px">${all.length?L("Keine Athlet*innen in diesem Verein.","No athletes in this club."):L("Noch keine Athlet*innen.","No athletes yet.")}</p>`}
-      ${R.o.none?`<button type="button" role="option" data-v="none" aria-selected="${cur==="none"||!cur}"><span>${esc(R.o.noneLab||L("Ohne Zuordnung","Not assigned"))}</span>${cnt?`<small>${cnt("none")}</small>`:""}</button>`:""}</div>`;
+  PK.q="";
+  const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const listHTML=()=>{ const all=PERS.list(), q=norm(PK.q).trim(), list=pkSort(pkFilter(all), PK.st.sort).filter(x=>!q || q.split(/\s+/).every(w=>norm([persName(x), x.nick||"", x.birth||"", persClubNames(x)].join(" ")).includes(w))), cnt=R.o.count, cur=R.cur;
+    return `${R.o.all&&!q?`<button type="button" role="option" data-v="all" aria-selected="${cur==="all"}"><span>${L("Alle","All")}</span>${cnt?`<small>${cnt("all")}</small>`:""}</button>`:""}
+      ${list.map(x=>`<button type="button" role="option" data-v="${x.id}" aria-selected="${cur===x.id}"><span>${esc(persName(x))}</span><small>${[x.birth||"", persClubNames(x), cnt?cnt(x.id):""].filter(v=>v!==""&&v!=null).map(v=>esc(String(v))).join(" · ")}</small></button>`).join("")||`<p class="hint" style="margin:6px 8px">${q?L("Keine Treffer.","No matches."):all.length?L("Keine Athlet*innen in diesem Verein.","No athletes in this club."):L("Noch keine Athlet*innen.","No athletes yet.")}</p>`}
+      ${R.o.none&&!q?`<button type="button" role="option" data-v="none" aria-selected="${cur==="none"||!cur}"><span>${esc(R.o.noneLab||L("Ohne Zuordnung","Not assigned"))}</span>${cnt?`<small>${cnt("none")}</small>`:""}</button>`:""}`; };
+  const bindList=()=>{ d.querySelectorAll(".pklist [data-v]").forEach(b=>b.onclick=()=>{ pkClose(); const v=b.dataset.v; R.cur=v; if(R.o.pick) R.o.pick(v); }); };
+  const drawList=()=>{ const l=d.querySelector(".pklist"); if(l){ l.innerHTML=listHTML(); bindList(); } };
+  const draw=()=>{ const all=PERS.list();
+    d.innerHTML=`<div class="athsearch pksearch"><span aria-hidden="true">🔍</span><input type="search" id="pkQ" placeholder="${L("Athlet*in suchen","Search athlete")}" value="${esc(PK.q)}" autocomplete="off"></div><div class="pkbar">${pkClubSel("pkClub", all)}${pkSortSeg("pkSort")}</div><div class="pklist" role="listbox">${listHTML()}</div>`;
     $("pkClub").onchange=e=>{ PK.st.club=e.target.value; pkSave(); draw(); };
     $("pkSort").querySelectorAll("button").forEach(b=>b.onclick=()=>{ PK.st.sort=b.dataset.s; pkSave(); draw(); });
-    d.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ pkClose(); const v=b.dataset.v; R.cur=v; if(R.o.pick) R.o.pick(v); });
-    place(); };
+    const qi=$("pkQ"); qi.oninput=()=>{ PK.q=qi.value; drawList(); };
+    qi.onkeydown=e=>{ e.stopPropagation(); if(e.key==="Enter"){ e.preventDefault(); const f=d.querySelector('.pklist [data-v]:not([data-v="all"]):not([data-v="none"])'); if(f) f.click(); } else if(e.key==="Escape"){ pkClose(); } };
+    bindList(); place(); setTimeout(()=>{ try{ qi.focus(); }catch(x){} },0); };
   draw(); }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-pk]"); if(b){ e.preventDefault(); pkOpen(b); return; } const m=e.target.closest&&e.target.closest("[data-ms]"); if(m){ e.preventDefault(); msOpen(m); } });
 document.addEventListener("pointerdown",e=>{ if(PK.pop && !e.target.closest("#pkPop") && !e.target.closest("[data-pk],[data-ms]")) pkClose(); },true);
@@ -7257,7 +7273,7 @@ function kinoEvents(C){ const M=SA.marks||{}, o=C.o||{}, cat=C.p?METCAT(C.p):[],
     const tl=after(G.tv), dv=n2(Math.max(0,v),spUnitD()), lab=`${st.t()}: ${dv}`+(tl?` · ${tl}`:""); let e=out.find(x=>near(x.t,G.tv));
     if(!e){ e={t:G.tv, step:st.t(), lab:st.t(), val:dv, notes:[], pn:[], geo:[], sub:tl?[tl]:[]}; out.push(e); } else e.sub.push(`${st.t()}: ${dv}`); e.geo.push({G,lab}); });
   // Zeichnungen: Halt in jedem Bild, in dem gezeichnet wurde
-  const seen=new Set(); drShapes().filter(s=>s.tv!=null && !s.kf).forEach(s=>{ const fk=drFk(s.tv); if(seen.has(fk)) return; seen.add(fk);
+  const seen=new Set(); drShapes().filter(s=>s.tv!=null && !s.kf && s.t!=="timer").forEach(s=>{ const fk=drFk(s.tv); if(seen.has(fk)) return; seen.add(fk);
     const nt=(SA.notes||[]).filter(n=>n.k==="draw" && Math.abs(n.fk-fk)<=1 && !(nlShape(n)&&nlShape(n).kf)); let e=out.find(x=>near(x.t,s.tv));
     if(!e){ e={t:s.tv, step:"", lab:"", val:"", notes:[], pn:[], geo:[], sub:[]}; out.push(e); }
     e.dr=true; nt.forEach(n=>{ if(n.pos){ if(!e.pn.includes(n)) e.pn.push(n); } else if(!e.notes.includes(n.txt)) e.notes.push(n.txt); }); });
@@ -7265,7 +7281,7 @@ function kinoEvents(C){ const M=SA.marks||{}, o=C.o||{}, cat=C.p?METCAT(C.p):[],
 function kinoWrap(g,txt,maxW){ const words=String(txt).split(/\s+/), lines=[]; let l=""; words.forEach(w=>{ const t=l?l+" "+w:w; if(g.measureText(t).width>maxW && l){ lines.push(l); l=w; } else l=t; }); if(l) lines.push(l); return lines; }
 async function kinoExport(){
   if(KINO.on || !SA.active) return; if(!sVid.videoWidth){ blog("warn","kinoExport: Video nicht geladen"); toast(L("Das Video ist noch nicht geladen. Warte kurz oder lade es erneut hoch.","The video hasn't loaded yet. Wait a moment or upload it again."),5000); return; } const C=resCtx(), ev=kinoEvents(C);
-  if(!ev.length && !drShapes().some(x=>x.kf&&x.kf.length>1)){ toast(L("Setz zuerst Markierungen, dann gibt es Stellen zum Anhalten.","Set marks first, then there are points to pause at.")); return; }
+  if(!ev.length && !drShapes().some(x=>(x.kf&&x.kf.length>1) || x.t==="timer")){ toast(L("Setz zuerst Markierungen, dann gibt es Stellen zum Anhalten.","Set marks first, then there are points to pause at.")); return; }
   const canRec=window.MediaRecorder&&MediaRecorder.isTypeSupported, AU=["video/mp4;codecs=avc1.640033,mp4a.40.2","video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus"], VO=["video/mp4;codecs=avc1.640033","video/mp4;codecs=avc1.640028","video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"];
   const amime=canRec?AU.find(m=>MediaRecorder.isTypeSupported(m)):null, vmime=canRec?VO.find(m=>MediaRecorder.isTypeSupported(m)):null, mime0=amime||vmime;
   if(!mime0){ toast(L("Dieser Browser kann keine Videos erstellen. Nutze das Desktop-Programm oder Chrome.","This browser can't create videos. Use the desktop program or Chrome.")); return; }
@@ -7276,7 +7292,7 @@ async function kinoExport(){
   const ofps=Math.min(60,Math.max(30,Math.round(f))), vbr=Math.round(Math.min(100e6,Math.max(30e6,W*H*ofps*0.5)));
   // animierte Abschnitte: [a, b] je Zeichnung, überlappende zusammengefasst
   const secs=[]; drShapes().filter(x=>x.kf&&x.kf.length>1).map(x=>({a:drRange(x)[0], b:drRange(x)[1], shapes:[x]})).sort((p,q)=>p.a-q.a).forEach(x=>{ const l=secs[secs.length-1]; if(l && x.a<=l.b+0.5/f){ l.b=Math.max(l.b,x.b); l.shapes.push(...x.shapes); } else secs.push(x); });
-  const evT=ev.map(e=>e.t).concat(secs.flatMap(x=>[x.a,x.b]));
+  const evT=ev.map(e=>e.t).concat(secs.flatMap(x=>[x.a,x.b])).concat(drShapes().filter(x=>x.t==="timer").flatMap(x=>[x.tv, x.t1!=null?x.t1+(x.hold||0):x.tv]));
   const t0=Math.max(0, SA.marks.sig!=null ? Math.min(SA.marks.sig, ...evT)-2 : Math.min(...evT)-2), t1=Math.min(sVid.duration, Math.max(...evT)+1.5), base=0.5;
   const ov=$("kinoOv"), ovHome=ov.parentNode, fsEl=document.fullscreenElement||document.webkitFullscreenElement||(FS.on?$("fsOv"):null); if(fsEl) fsEl.appendChild(ov); // im Vollbild sonst unsichtbar
   ov.hidden=false; $("kinoStop").textContent=L("Abbrechen","Cancel"); KINO.on=true; KINO.stop=false;
@@ -7287,7 +7303,7 @@ async function kinoExport(){
   const cr0=resCrop(), bw0=$("sDraw").clientWidth, bh0=$("sDraw").clientHeight, kk=W/cr0.w, mapK=p=>[(p[0]*bw0-cr0.x)*kk, (p[1]*bh0-cr0.y)*kk];
   const drawAnim=()=>{ const t=sCurT(), hf=0.6/f, sh=anim.shapes.filter(x=>{ const r=drRange(x); return t>=r[0]-hf && t<=r[1]+hf; }); drPaint(g, sh.map(x=>drAt(x,t)), mapK, kk, 1);
     sh.forEach(x=>{ const n=drNoteOf(x); if(n) kinoNote(g, {txt:n.txt, pos:nlPos(n,t)||{x:0.03,y:0.62,w:0.42,fs:0.034}}, W, H); }); };
-  const draw=()=>{ g.drawImage(sVid,0,0,W,H); if(anim) drawAnim(); if(cur){ if(cur.ovl) g.drawImage(cur.ovl,0,0); cur.geo.forEach(x=>kinoGeo(g,x.G,W,H,x.lab)); (cur.pn||[]).forEach(n=>kinoNote(g,n,W,H)); }
+  const draw=()=>{ g.drawImage(sVid,0,0,W,H); if(anim) drawAnim(); { DR.noTimer=false; const tm=drShapes().filter(x=>x.t==="timer" && drVisible(x)); DR.noTimer=true; if(tm.length) drPaint(g, tm, mapK, kk, 1); } if(cur){ if(cur.ovl) g.drawImage(cur.ovl,0,0); cur.geo.forEach(x=>kinoGeo(g,x.G,W,H,x.lab)); (cur.pn||[]).forEach(n=>kinoNote(g,n,W,H)); }
     let tw=0; g.textBaseline="middle";
     if(SA.marks.sig!=null){ const r=relR(RT(sVid.currentTime)); if(r!=null){ const tt=(r<0?"−":"")+evFmt(Math.abs(r),"s"); g.font=`700 ${fs}px system-ui,sans-serif`; const w=g.measureText(tt).width; tw=w+pad*2; g.fillStyle="rgba(0,0,0,.45)"; g.fillRect(W-w-pad*1.6,pad*0.6,w+pad,fs*1.3); g.fillStyle="#FFD24A"; g.fillText(tt,W-w-pad*1.1,pad*0.6+fs*0.65); } }
     { g.font=`600 ${Math.round(fs*0.7)}px system-ui,sans-serif`; const head=[C.ath,C.name].filter(Boolean).join(" · "), hl=kinoWrap(g,head,Math.max(fs*4,W-tw-pad*2.6)).slice(0,3), hw=Math.max(...hl.map(l=>g.measureText(l).width)), lh=fs*0.85;
@@ -7313,7 +7329,7 @@ async function kinoExport(){
   const audio=()=>{ if(!gn) return; let v=1; if(MK.sig!=null && isStart){ if(fast()) v=Math.min(1,Math.max(0,(RT(sVid.currentTime)-RT(MK.p15))/0.5)); else { const r=relR(RT(sVid.currentTime)); if(r!=null && r>2) v=Math.max(0,1-(r-2)/0.5); } } try{ gn.gain.setTargetAtTime(v,KAUD.ac.currentTime,0.03); }catch(e){} };
   try{
     msg(L("Ergebnisvideo wird erstellt … Das Video läuft dabei in halber Geschwindigkeit durch.","Creating the result video … The video plays through at half speed."));
-    await resSeek(t0); rec.start(250); loop();
+    DR.noTimer=true; await resSeek(t0); rec.start(250); loop();
     // Ablauf: Ereignisse (anhalten) und animierte Abschnitte (¼ Geschwindigkeit). Liegt ein Ereignis im Abschnitt, kommt der Abschnitt danach noch einmal ganz von vorn.
     const plan=ev.map(e=>({k:"ev", t:e.t, e})); secs.forEach(x=>{ const inside=ev.some(e=>e.t>=x.a-0.5/f && e.t<=x.b+0.5/f); plan.push(inside?{k:"anim", t:x.b, x, replay:true}:{k:"anim", t:x.a, x}); });
     plan.sort((p,q)=>p.t-q.t || (p.k==="ev"?-1:1));
@@ -7321,11 +7337,14 @@ async function kinoExport(){
       await new Promise(res=>{ const chk=()=>{ if(KINO.stop || sVid.currentTime>=target-0.5/f || sVid.ended){ res(); return; } SA.curBase=rate||baseAt(); smoRate(); audio(); $("kinoMsg").textContent=mtxt+pct(); requestAnimationFrame(chk); }; chk(); }); sVid.pause(); };
     DR.noAnim=true; let ei=0;
     for(let i=0;i<=plan.length && !KINO.stop;i++){ const P=plan[i], target = P ? P.t : t1; cur=null; await playTo(target);
-      if(P && P.k==="anim" && !KINO.stop){ const x=P.x; if(P.replay) await resSeek(x.a); anim=x; msg(L("Ergebnisvideo: animierte Markierung (¼ Geschwindigkeit)","Result video: animated marking (¼ speed)")); await playTo(x.b+0.5/f, 0.25); await new Promise(r=>setTimeout(r,700)); anim=null; continue; }
+      if(P && P.k==="anim" && !KINO.stop){ const x=P.x; if(P.replay) await resSeek(x.a); anim=x; msg(L("Ergebnisvideo: animierte Markierung (⅛ Geschwindigkeit)","Result video: animated marking (⅛ speed)"));
+        // Text an der Markierung: am Anfang anhalten, damit er gelesen werden kann
+        const txt=x.shapes.map(s=>drNoteOf(s)).filter(Boolean).map(n=>n.txt).join(" "); if(txt) await new Promise(r=>setTimeout(r,Math.min(8000,2200+txt.length*45)));
+        await playTo(x.b+0.5/f, 0.125); await new Promise(r=>setTimeout(r,txt?1500:700)); anim=null; continue; }
       if(P && P.k==="ev" && !KINO.stop){ const e=P.e; ei++; await resSeek(e.t+0.5/f); e.ovl=e.dr?resOverlay(W,H):null; cur=e; msg(L(`Ergebnisvideo: ${ei} von ${ev.length} Stellen`,`Result video: ${ei} of ${ev.length} points`));
         const chars=e.notes.join(" ").length+e.sub.join(" ").length+(e.pn||[]).map(n=>n.txt).join(" ").length; await new Promise(r=>setTimeout(r,Math.min(8000,2600+chars*45+(e.geo.length?1200:0)))); } }
     cur=null; await new Promise(r=>setTimeout(r,500));
-  }finally{ DR.noAnim=false; anim=null; cancelAnimationFrame(raf); sVid.pause(); try{ rec.stop(); }catch(e){} await done; kinoAudioEnd(dst); sVid.muted=wasMuted; ov.hidden=true; if(ov.parentNode!==ovHome) ovHome.appendChild(ov); KINO.on=false; await resSeek(back); }
+  }finally{ DR.noAnim=false; DR.noTimer=false; anim=null; cancelAnimationFrame(raf); sVid.pause(); try{ rec.stop(); }catch(e){} await done; kinoAudioEnd(dst); sVid.muted=wasMuted; ov.hidden=true; if(ov.parentNode!==ovHome) ovHome.appendChild(ov); KINO.on=false; await resSeek(back); }
   if(KINO.stop){ toast(L("Abgebrochen.","Cancelled.")); return; }
   let blob=new Blob(chunks,{type:mime.split(";")[0]});
   if(ext==="mp4"){ try{ toast(L("Ergebnisvideo wird gespeichert …","Saving the result video …"),4000); const o=await mp4Defrag(blob); if(o) blob=o; blog("video","Ergebnisvideo",{mb:Math.round(blob.size/1e6), umgebaut:!!o, mime}); }catch(e){ blog("warn","mp4Defrag: "+(e&&e.message||e)); } }
@@ -7337,7 +7356,8 @@ function resName(pre, e){ const C=e?null:resCtx(), v=(e?e.vid:(SA.trialRef&&SA.t
   const kd=e?e.kind:(C.kind||(C.p&&C.p.tech)||null), kind=kd?qkKindName(kd):"";
   return [pre,base,ds,kind].filter(Boolean).join(" ").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim(); }
 // muss direkt beim Klick aufgerufen werden (vor längeren Wartezeiten), sonst blockiert der Browser die Rückfrage
-async function fileAsk(name, mime, ext, desc){ if(window.sprintzDesktop) return {h:null, name}; if(typeof window.showSaveFilePicker==="function"){ try{ const h=await window.showSaveFilePicker({suggestedName:name, types:[{description:desc, accept:{[mime]:["."+ext]}}]}); return {h, name}; }catch(e){ blog("warn","fileAsk: "+(e&&e.name)+" "+(e&&e.message||"")); if(e && e.name==="AbortError") return null; } } return {h:null, name}; }
+// Speicherort erfragen. Auch im Desktop-Programm über den Speichern-Dialog des Browsers, damit die Datei danach nicht automatisch geöffnet wird.
+async function fileAsk(name, mime, ext, desc){ if(typeof window.showSaveFilePicker==="function"){ try{ const h=await window.showSaveFilePicker({suggestedName:name, types:[{description:desc, accept:{[mime]:["."+ext]}}]}); return {h, name}; }catch(e){ blog("warn","fileAsk: "+(e&&e.name)+" "+(e&&e.message||"")); if(e && e.name==="AbortError") return null; } } return {h:null, name}; }
 async function fileWrite(ask, blob, title){ const name=ask.name;
   if(ask.h){ try{ const w=await ask.h.createWritable(); await w.write(blob); await w.close(); toast(L(`Gespeichert: ${ask.h.name||name}`,`Saved: ${ask.h.name||name}`),3000); return; }catch(e){ blog("warn","fileWrite: "+(e&&e.message||e)); } }
   await evSaveFile(blob, name, title); }
@@ -7419,8 +7439,11 @@ function xdSumHTML(){ const rows=xdRows(); if(!rows.length) return ""; return `<
 
 /* ---------- Zeichnungen gehören zu dem Bild, in dem sie gezeichnet wurden; Notiz je Bild ---------- */
 const drFk=t=>Math.round(t*1000);
+// Stoppuhr: läuft von s.tv (Start) bis s.t1 (Stopp, sonst bis Videoende) in Echtzeit (Zeitlupe berücksichtigt)
+function drTimerVal(s,t){ const a=RT(s.tv), e=s.t1!=null?Math.min(RT(t),RT(s.t1)):RT(t); return Math.max(0,e-a); }
+function drTimerTxt(s,t){ const v=drTimerVal(s,t), m=Math.floor(v/60), sec=v-m*60, d=LANG==="en"?".":","; const ss=(m?String(Math.floor(sec)).padStart(2,"0"):String(Math.floor(sec)))+d+String(Math.floor((sec%1)*100)).padStart(2,"0"); return (m?m+":":"")+ss+" s"; }
 function drAdd(s){ s.tv=Math.round(sCurT()*1e5)/1e5; s.id=Date.now()+"-"+Math.round(Math.random()*1e4); drShapes().push(s); drNoteAsk(s.tv, s.id); }
-function drVisible(s){ const t=sCurT(); if(s.kf&&s.kf.length){ const r=drRange(s), hf=0.6/sFps(); return t>=r[0]-hf && t<=r[1]+hf; } if(s.tv==null) return true; return Math.abs(s.tv-t)<=0.6/sFps(); }
+function drVisible(s){ const t=sCurT(); if(s.t==="timer"){ const hf=0.6/sFps(); return !DR.noTimer && t>=s.tv-hf && (s.t1==null || t<=s.t1+hf+(s.hold||0)); } if(s.kf&&s.kf.length){ const r=drRange(s), hf=0.6/sFps(); return t>=r[0]-hf && t<=r[1]+hf; } if(s.tv==null) return true; return Math.abs(s.tv-t)<=0.6/sFps(); }
 function drNoteAsk(tv, sid){ const fk=drFk(tv); if((SA.notes||[]).some(n=>n.k==="draw" && n.fk===fk)) return; let bx=$("drNote");
   if(!bx){ bx=document.createElement("div"); bx.id="drNote"; bx.className="drnote"; $("sBox").appendChild(bx); }
   if(!bx.hidden && bx.dataset.fk===String(fk)) return; bx.dataset.fk=String(fk); bx.hidden=false;
@@ -7493,7 +7516,8 @@ function drSelect(id){ DR.sel=id||null; DR.rec=false; drSelPanel(); drRender(); 
 function drHitTest(p){ const cv=$("sDraw"), W=cv.clientWidth, H=cv.clientHeight, t=sCurT(), d=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*H), tol=12/measZ().s;
   const segD=(p,a,b)=>{ const ax=a[0]*W, ay=a[1]*H, bx=b[0]*W, by=b[1]*H, px=p[0]*W, py=p[1]*H, l=(bx-ax)**2+(by-ay)**2; let u=l?((px-ax)*(bx-ax)+(py-ay)*(by-ay))/l:0; u=Math.max(0,Math.min(1,u)); return Math.hypot(px-(ax+u*(bx-ax)), py-(ay+u*(by-ay))); };
   const list=drShapes().filter(x=>drVisible(x) || x.id===DR.sel).map(x=>drAt(x,t)).reverse();
-  for(const S of list){ if(S.t==="lupe"){ const R=(S.r||0.08)*W, c=S.pts[0], rim=[c[0]+R*0.7071/W, c[1]-R*0.7071/H]; if(d(p,rim)<tol) return {id:S.id, mode:"r"}; if(d(p,c)<=R) return {id:S.id, mode:"all"}; continue; }
+  for(const S of list){ if(S.t==="timer"){ const a=S.pts[0], w=(110*(S.sz||1))/W, h=(34*(S.sz||1))/H; if(p[0]>=a[0]-tol/W && p[0]<=a[0]+w && p[1]>=a[1]-tol/H && p[1]<=a[1]+h) return {id:S.id, mode:"pt", i:0}; continue; }
+    if(S.t==="lupe"){ const R=(S.r||0.08)*W, c=S.pts[0], rim=[c[0]+R*0.7071/W, c[1]-R*0.7071/H]; if(d(p,rim)<tol) return {id:S.id, mode:"r"}; if(d(p,c)<=R) return {id:S.id, mode:"all"}; continue; }
     if(S.t!=="pen"){ const i=S.pts.findIndex(q=>d(p,q)<tol); if(i>=0) return {id:S.id, mode:"pt", i}; }
     if(S.t==="circle" && S.pts.length>1){ const R=d(S.pts[0],S.pts[1]); if(Math.abs(d(p,S.pts[0])-R)<tol || d(p,S.pts[0])<R) return {id:S.id, mode:"all"}; continue; }
     for(let i=0;i<S.pts.length-1;i++) if(segD(p,S.pts[i],S.pts[i+1])<tol) return {id:S.id, mode:"all"}; }
@@ -7513,21 +7537,33 @@ function drAnimToggle(S){ if(S.kf){ const k0=drAt(S,sCurT()); S.pts=k0.pts.map(p
 function drAnimEnd(S){ if(!S.kf) return; const t=sCurT()+drHf(); S.kf=S.kf.filter(k=>k.t<=t); if(!S.kf.length) delete S.kf; DR.rec=false; drSelPanel(); drRender(); }
 function drNoteOf(S){ return (SA.notes||[]).find(n=>n.k==="draw" && (n.sid===S.id || (!n.sid && S.tv!=null && n.fk===drFk(S.tv)))); }
 function drSelPanel(){ let p=$("drSel"); const S=DR.sel&&drShapes().find(x=>x.id===DR.sel);
-  if(!S || !SA.active){ if(p) p.hidden=true; return; } if(!p){ p=document.createElement("div"); p.id="drSel"; p.className="drsel"; $("sBox").appendChild(p); ["pointerdown","click","wheel"].forEach(ev=>p.addEventListener(ev,e=>e.stopPropagation())); }
-  const nm={chain:L("Mehrgelenkiger Winkel","Multi-joint angle"), lupe:L("Lupe","Magnifier"), pen:L("Stift","Pen"), line:L("Linie","Line"), arrow:L("Pfeil","Arrow"), circle:L("Kreis","Circle"), angle:L("Winkel","Angle"), hang:L("Winkel zur Waagerechten","Angle to the horizontal")}[S.t]||"";
+  if(!S || !SA.active){ if(p) p.hidden=true; return; } if(!p){ p=document.createElement("div"); p.id="drSel"; p.className="drsel"; $("sBox").appendChild(p); ["pointerdown","click","wheel"].forEach(ev=>p.addEventListener(ev,e=>e.stopPropagation()));
+    // am Kopf (oder freien Flächen) greifen und verschieben
+    let d=null; p.addEventListener("pointerdown",e=>{ if(e.target.closest("button,input,label,textarea,table")) return; const b=p.parentNode.getBoundingClientRect(), r=p.getBoundingClientRect(); d={x:e.clientX,y:e.clientY,l:r.left-b.left,t:r.top-b.top}; p.setPointerCapture(e.pointerId); p.style.cursor="grabbing"; });
+    p.addEventListener("pointermove",e=>{ if(!d) return; const b=p.parentNode.getBoundingClientRect(), l=Math.max(0,Math.min(b.width-p.offsetWidth, d.l+e.clientX-d.x)), t=Math.max(0,Math.min(b.height-40, d.t+e.clientY-d.y)); p.style.left=l+"px"; p.style.top=t+"px"; p.style.right="auto"; });
+    const up=()=>{ if(!d) return; d=null; p.style.cursor=""; }; p.addEventListener("pointerup",up); p.addEventListener("pointercancel",up); }
+  const nm={timer:L("Stoppuhr","Stopwatch"), chain:L("Mehrgelenkiger Winkel","Multi-joint angle"), lupe:L("Lupe","Magnifier"), pen:L("Stift","Pen"), line:L("Linie","Line"), arrow:L("Pfeil","Arrow"), circle:L("Kreis","Circle"), angle:L("Winkel","Angle"), hang:L("Winkel zur Waagerechten","Angle to the horizontal")}[S.t]||"";
   const cur=drAt(S,sCurT()), n=drNoteOf(S), rg=drRange(S), f=sFps(), nfr=S.kf?Math.round((rg[1]-rg[0])*f)+1:1;
   p.hidden=false; p.innerHTML=`<div class="drsrow"><b>${esc(nm)}</b><button type="button" class="drsx" id="drsClose" aria-label="${L("Fertig","Done")}">✕</button></div>
     ${S.t==="lupe"?`<div class="drsrow"><span>${L("Vergrößerung","Magnification")}</span><button type="button" data-dl="mag|-1">−</button><b>${xdFmt(S.mag||3)}×</b><button type="button" data-dl="mag|1">+</button></div>
       <div class="drsrow"><span>${L("Größe","Size")}</span><button type="button" data-dl="r|-1">−</button><b>${Math.round((cur.r||0.08)*100)}</b><button type="button" data-dl="r|1">+</button></div>`:""}
-    <label class="drsrow drsanim"><input type="checkbox" id="drsAnim"${S.kf?" checked":""}> <span>${L("Über mehrere Bilder animieren","Animate over several frames")}</span></label>
-    ${S.kf?`<p class="drshint">${L(`${nfr} Bilder. Mit → ein Bild weiter, dann die Markierung (und ihren Text) verschieben. Im Ergebnisvideo läuft der Abschnitt in ¼ Geschwindigkeit.`,`${nfr} frames. Step one frame forward with →, then move the marking (and its text). In the result video this section plays at ¼ speed.`)}</p>
+    ${S.t==="timer"?`<p class="drshint">${L(`Start bei ${fmtS(S.tv)}`,`Starts at ${fmtS(S.tv)}`)}${S.t1!=null?" · "+L(`Stopp bei ${fmtS(S.t1)} (${drTimerTxt(S,S.t1)})`,`Stops at ${fmtS(S.t1)} (${drTimerTxt(S,S.t1)})`):" · "+L("läuft bis zum Ende","runs to the end")}</p>
+      <div class="drsrow"><button type="button" class="drsb" data-tm="start">${L("Hier starten","Start here")}</button>${SA.marks&&SA.marks.sig!=null?`<button type="button" class="drsb" data-tm="sig">${relayNow()?L("Am Anschlag","At the touch"):L("Am Startsignal","At the start signal")}</button>`:""}</div>
+      <div class="drsrow"><button type="button" class="drsb" data-tm="stop">${L("Hier stoppen","Stop here")}</button>${S.t1!=null?`<button type="button" class="drsb" data-tm="nostop">${L("Ohne Stopp","No stop")}</button>`:""}</div>
+      <div class="drsrow"><span>${L("Größe","Size")}</span><button type="button" data-tm="sz|-1">−</button><button type="button" data-tm="sz|1">+</button></div>`
+    :`<label class="drsrow drsanim"><input type="checkbox" id="drsAnim"${S.kf?" checked":""}> <span>${L("Über mehrere Bilder animieren","Animate over several frames")}</span></label>`}
+    ${S.kf?`<p class="drshint">${L(`${nfr} Bilder. Mit → ein Bild weiter, dann die Markierung (und ihren Text) verschieben. Im Ergebnisvideo läuft der Abschnitt in ⅛ Geschwindigkeit; hat die Markierung einen Text, hält das Video vorher kurz an.`,`${nfr} frames. Step one frame forward with →, then move the marking (and its text). In the result video this section plays at ⅛ speed; if the marking has a text, the video pauses briefly first.`)}</p>
       <div class="drsrow"><button type="button" class="drsb" id="drsRec" aria-pressed="${!!DR.rec}">${DR.rec?L("● Aufnahme an","● Recording on"):L("○ Aufnahme aus","○ Recording off")}</button><button type="button" class="drsb" id="drsEnd">${L("Hier enden","End here")}</button></div>`:""}
     ${S.kf&&["angle","chain","hang"].includes(S.t)?drAngTableHTML(S):""}
-    <div class="drsrow"><button type="button" class="drsb" id="drsTxt">${n?L("Text ändern","Edit text"):L("+ Text","+ Text")}</button><button type="button" class="drsb drsdel" id="drsDel">${L("Löschen","Delete")}</button></div>`;
-  $("drsClose").onclick=()=>{ drSelect(null); if(!FS.on) drSetTool(null); }; $("drsAnim").onchange=()=>drAnimToggle(S);
+    <div class="drsrow">${S.t==="timer"?"":`<button type="button" class="drsb" id="drsTxt">${n?L("Text ändern","Edit text"):L("+ Text","+ Text")}</button>`}<button type="button" class="drsb drsdel" id="drsDel">${L("Löschen","Delete")}</button></div>`;
+  $("drsClose").onclick=()=>{ drSelect(null); if(!FS.on) drSetTool(null); }; const an=$("drsAnim"); if(an) an.onchange=()=>drAnimToggle(S);
+  p.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{ const a=b.dataset.tm, t=Math.round(sCurT()*1e5)/1e5;
+    if(a==="start"){ S.tv=t; if(S.t1!=null && S.t1<=t) delete S.t1; } else if(a==="sig"){ S.tv=SA.marks.sig; if(S.t1!=null && S.t1<=S.tv) delete S.t1; } else if(a==="stop"){ if(t>S.tv) S.t1=t; else toast(L("Der Stopp muss nach dem Start liegen.","The stop must be after the start."),2500); } else if(a==="nostop") delete S.t1;
+    else if(a.startsWith("sz|")) S.sz=Math.max(0.6,Math.min(3,Math.round(((S.sz||1)*(+a.split("|")[1]>0?1.2:1/1.2))*100)/100));
+    drSelPanel(); drRender(); });
   p.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{ const [w,d]=b.dataset.dl.split("|"); drLupeSet(S,w,+d); });
   const rc=$("drsRec"); if(rc) rc.onclick=()=>{ DR.rec=!DR.rec; drSelPanel(); }; const en=$("drsEnd"); if(en) en.onclick=()=>drAnimEnd(S);
-  $("drsTxt").onclick=()=>drNoteEdit(S); const ac=$("drsCsv"); if(ac) ac.onclick=()=>drAngCsv(S);
+  const tx=$("drsTxt"); if(tx) tx.onclick=()=>drNoteEdit(S); const ac=$("drsCsv"); if(ac) ac.onclick=()=>drAngCsv(S);
   $("drsDel").onclick=()=>{ SA.draw=drShapes().filter(x=>x.id!==S.id); SA.notes=(SA.notes||[]).filter(x=>x.sid!==S.id); drNotesClean(); drSelect(null); drToolbar(); }; }
 function drNoteEdit(S){ const n=drNoteOf(S); let bx=$("drNote"); if(!bx){ bx=document.createElement("div"); bx.id="drNote"; bx.className="drnote"; $("sBox").appendChild(bx); ["pointerdown","click"].forEach(ev=>bx.addEventListener(ev,e=>e.stopPropagation())); }
   bx.hidden=false; bx.dataset.fk="";
@@ -8029,6 +8065,7 @@ function evExplHTML(){ const p=EV.cur;
 
 /* --- Datei an den Nutzer geben: Claude-Vorschau, Teilen-Menü oder Download --- */
 async function evSaveFile(blob, name, title){
+  if(DSK && typeof window.showSaveFilePicker==="function"){ try{ const h=await window.showSaveFilePicker({suggestedName:name}); const w=await h.createWritable(); await w.write(blob); await w.close(); toast(L(`Gespeichert: ${h.name||name}`,`Saved: ${h.name||name}`),3000); return; }catch(e){ if(e && e.name==="AbortError") return; blog("warn","evSaveFile: "+(e&&e.message||e)); } }
   if(DSK && await deskSave(name, blob)) return;
   const file=new File([blob], name, {type:blob.type});
   if(window.claude && window.claude.use){ try{ const dl=await window.claude.use("downloads"); if(dl){ try{ await dl.save({filename:name, data:blob}); }catch(e){} return; } }catch(e){} }
@@ -8052,7 +8089,7 @@ function pdfTarget(name){
 function pdfAbort(tg){ try{ if(tg && tg.w && !tg.w.closed && tg.w.location.href==="about:blank") tg.w.close(); }catch(e){} }
 async function pdfDeliver(tg, blob, name, title){
   tg=tg||{mode:"desk"};
-  if(tg.mode==="dsk" && await deskSave(name, blob)) return;
+  if(tg.mode==="dsk"){ await evSaveFile(blob, name, title); return; }
   if(tg.mode==="claude"){ try{ const dl=await window.claude.use("downloads"); if(dl){ try{ await dl.save({filename:name, data:blob}); }catch(e){} return; } }catch(e){} }
   const file=new File([blob], name, {type:"application/pdf"});
   if(tg.mode==="share"){ try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:title||name}); return; } }catch(e){ if(e && e.name==="AbortError") return; } }
@@ -8281,7 +8318,7 @@ async function evExport(p){
   const txt=JSON.stringify(evExportObj(p),null,1), slug=(p.name||"projekt").replace(/[^\w\-äöüÄÖÜß]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"projekt";
   const file=new File([txt], `${slug}.sprintz.json`, {type:"application/json"});
   // In der Claude-Vorschau: Download über die Plattform (der Nutzer bestätigt)
-  if(DSK && await deskSave(file.name, txt)) return;
+  if(DSK){ await evSaveFile(new Blob([txt],{type:"application/json"}), file.name, p.name); return; }
   if(window.claude && window.claude.use){ try{ const dl=await window.claude.use("downloads"); if(dl){ try{ await dl.save({filename:file.name, data:txt}); }catch(e){} return; } }catch(e){} }
   try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:p.name}); return; } }catch(e){ if(e && e.name==="AbortError") return; }
   const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
@@ -8869,7 +8906,8 @@ async function drlLoad(){ try{ const c=JSON.parse(localStorage.getItem(drlKey())
     DRL.list=base.map(b=>{ const o=byRef.get(b.id); return o ? Object.assign({}, o, {base:true, ref:b.id, row:o.id}) : b; }).filter(x=>!x.deleted).concat(rows.filter(x=>!x.ref && !x.deleted).map(x=>Object.assign(x,{row:x.id})));
     DRL.err=null; try{ localStorage.setItem(drlKey(), JSON.stringify(DRL.list)); }catch(e){} }
   catch(e){ DRL.err=clubMissing(e)?"setup":"net"; } }
-async function drillEnter(){ DRL.cat=[]; DRL.lvl=[]; DRL.eqIn=[]; DRL.eqOut=[]; drillRender(); await drlLoad(); if(appMode==="drills") drillRender(); }
+// beim Programmstart (Übungskatalog zuletzt offen) läuft setMode, bevor dieser Teil des Skripts geladen ist
+async function drillEnter(){ await new Promise(r=>setTimeout(r,0)); if(appMode!=="drills") return; DRL.cat=[]; DRL.lvl=[]; DRL.eqIn=[]; DRL.eqOut=[]; drillRender(); await drlLoad(); if(appMode==="drills") drillRender(); }
 function drlMatch(x){ const q=DRL.q.trim().toLowerCase(), eq=exArr(x.equip), cat=exCatArr(x), lv=exArr(x.level);
   if(q){ const hay=[x.name,x.desc,x.goal,x.errors,x.prog,x.equipOther,...exCats(x.sport||sport).filter(c=>cat.includes(c[0])).map(c=>c[1])].join(" ").toLowerCase(); if(!q.split(/\s+/).every(w=>hay.includes(w))) return false; }
   if(DRL.cat.length && !DRL.cat.some(c=>cat.includes(c))) return false;

@@ -226,7 +226,7 @@ ipcMain.handle('save-file', async (e, name, data) => {
   const r = await dialog.showSaveDialog(win, { defaultPath: path.join(app.getPath('downloads'), name) });
   if (r.canceled || !r.filePath) return false;
   fs.writeFileSync(r.filePath, Buffer.from(data));
-  if (/\.pdf$/i.test(r.filePath)) shell.openPath(r.filePath); else shell.showItemInFolder(r.filePath);
+  // nicht automatisch öffnen (Wunsch 11/2026)
   return true;
 });
 ipcMain.handle('version', () => app.getVersion());

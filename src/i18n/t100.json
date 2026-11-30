@@ -1,0 +1,17 @@
+[
+["For each changeover all times count from the touch.","Her değişimde tüm süreler dokunuştan itibaren sayılır.","При каждой смене все времена отсчитываются от касания.","Bij elke wissel tellen alle tijden vanaf het aantikken."],
+["Stopwatch: runs in the video and in the result video","Kronometre: videoda ve sonuç videosunda birlikte çalışır","Секундомер: идёт на видео и в итоговом видео","Stopwatch: loopt mee in de video en in de resultaatvideo"],
+["Stopwatch placed: it starts here. Jump to the end and press “Stop here”.","Kronometre yerleştirildi: burada başlar. Sona atla ve “Burada durdur”a bas.","Секундомер установлен: он стартует здесь. Перейди к концу и нажми «Остановить здесь».","Stopwatch geplaatst: hij start hier. Spring naar het einde en druk op ‘Hier stoppen’."],
+["No matches.","Sonuç yok.","Ничего не найдено.","Geen resultaten."],
+["Result video: animated marking (⅛ speed)","Sonuç videosu: animasyonlu işaret (⅛ hız)","Итоговое видео: анимированная отметка (⅛ скорости)","Resultaatvideo: geanimeerde markering (⅛ snelheid)"],
+["Stopwatch","Kronometre","Секундомер","Stopwatch"],
+["Starts at {0}","{0} itibarıyla başlar","Старт в {0}","Start bij {0}"],
+["Stops at {0} ({1})","{0} itibarıyla durur ({1})","Стоп в {0} ({1})","Stopt bij {0} ({1})"],
+["runs to the end","sonuna kadar çalışır","идёт до конца","loopt tot het einde"],
+["At the touch","Dokunuşta","При касании","Bij het aantikken"],
+["At the start signal","Start sinyalinde","По стартовому сигналу","Bij het startsignaal"],
+["Stop here","Burada durdur","Остановить здесь","Hier stoppen"],
+["No stop","Durdurma yok","Без остановки","Geen stop"],
+["{0} frames. Step one frame forward with →, then move the marking (and its text). In the result video this section plays at ⅛ speed; if the marking has a text, the video pauses briefly first.","{0} kare. → ile bir kare ilerle, sonra işareti (ve metnini) kaydır. Sonuç videosunda bu bölüm ⅛ hızla oynar; işaretin metni varsa video önce kısa bir süre durur.","{0} кадров. Стрелкой → перейди на кадр вперёд, затем сдвинь отметку (и её текст). В итоговом видео этот фрагмент идёт со скоростью ⅛; если у отметки есть текст, видео сначала ненадолго останавливается.","{0} beelden. Ga met → één beeld verder en verschuif dan de markering (en de tekst). In de resultaatvideo loopt dit stuk op ⅛ snelheid; heeft de markering een tekst, dan pauzeert de video eerst even."],
+["The stop must be after the start.","Durdurma, başlangıçtan sonra olmalıdır.","Остановка должна быть после старта.","De stop moet na de start liggen."]
+]
