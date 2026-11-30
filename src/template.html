@@ -3430,7 +3430,7 @@ function wizProgress(){ const vis=SA.steps.filter(sVisible), vi=vis.indexOf(SA.s
   $("wProg").innerHTML=vis.map((_,k)=>`<i class="${k<=vi?"on":""}"></i>`).join(""); $("wPrev").disabled = vi<=0; $("wNext").hidden = SA.steps[SA.i].k==="sum"; }
 function wizRender(){
   if(!SA.active) return; xdSync(); const st=SA.steps[SA.i], c=$("wCard"), vis=SA.steps.filter(sVisible), vi=vis.indexOf(st), nT=vis.length-1;
-  let h=`<div class="wn">${st.k==="sum" ? L("Ergebnis","Result") : L(`Schritt ${vi+1} von ${nT}`,`Step ${vi+1} of ${nT}`)}</div><h3>${st.k==="time"?L("Markiere: ","Mark: "):""}${st.t()}</h3>`;
+  let h=`<div class="wn">${st.k==="sum" ? L("Ergebnis","Result") : st.k==="kask" ? L("Vorbereitung","Setup") : L(`Schritt ${vi+1} von ${nT}`,`Step ${vi+1} of ${nT}`)}</div><h3>${st.k==="time"?L("Markiere: ","Mark: "):""}${st.t()}</h3>`;
   if(st.k==="time"){
     const v=SA.marks[st.id];
     if(st.sig){ h+=`<p>${SA.sigAuto==="found" ? L(`Gefunden bei ${fmtS(v)}. Prüf die Stelle in der Tonspur.`,`Found at ${fmtS(v)}. Check the spot in the audio track.`) : SA.sigAuto==="est" ? L(`Aus dem Ablauf berechnet: ${fmtS(v)}. Prüf die Stelle und korrigiere sie notfalls.`,`Calculated from the sequence: ${fmtS(v)}. Check it and correct it if needed.`) : SA.sigAuto==="manual" ? L(`Selbst gesetzt bei ${fmtS(v)}.`,`Set manually at ${fmtS(v)}.`) : L("Wird gesucht …","Searching …")}</p>
@@ -3447,11 +3447,11 @@ function wizRender(){
       ${st.seg && ta!=null && tb!=null && tb>ta ? `<button type="button" class="testbtn wmeasb" id="wSeg">▶ ${L("Abschnitt in Zeitlupe abspielen","Play this section in slow motion")}</button>` : ""}
       <div class="wnum"><input id="wNum" type="number" inputmode="decimal" step="${st.step||(st.unit==="×"?1:0.1)}" min="0" value="${SA.vals[st.id]??""}" placeholder="0"><span>${st.unit}</span></div>
       <button type="button" class="wbig" id="wTake">${L("Übernehmen","Confirm")}</button><button type="button" class="wskip" id="wSkip">${L("Weiß ich nicht – überspringen","Don't know – skip")}</button>`;
-  } else if(st.k==="rask"){ h+=relayAskHTML(st); } else if(st.k==="more"){ h+=xdMoreHTML(); } else h+= SA.mode==="eval" ? evSumHTML() : SA.mode==="train" ? trainSumHTML() : SA.mode==="quick" ? qkSumHTML() : spSumHTML();
-  if(st.k==="more"||st.k==="rask"){} else if(st.k!=="sum") h+=noteUI(st)+(st.k==="time"&&!st.sig?xdPlusHTML():""); else h+=resActHTML()+xdSumHTML()+wtSumHTML()+tagSumHTML()+xdPlusHTML()+notesSumHTML();
+  } else if(st.k==="rask"){ h+=relayAskHTML(st); } else if(st.k==="kask"){ h+=kindAskHTML(); } else if(st.k==="more"){ h+=xdMoreHTML(); } else h+= SA.mode==="eval" ? evSumHTML() : SA.mode==="train" ? trainSumHTML() : SA.mode==="quick" ? qkSumHTML() : spSumHTML();
+  if(st.k==="more"||st.k==="rask"||st.k==="kask"){} else if(st.k!=="sum") h+=noteUI(st)+(st.k==="time"&&!st.sig?xdPlusHTML():""); else h+=resActHTML()+xdSumHTML()+wtSumHTML()+tagSumHTML()+xdPlusHTML()+notesSumHTML();
   // Hinweis bei unrealistischen Zeiten schon während der Auswertung (Start)
   if((SA.mode==="eval"||SA.mode==="train"||(SA.mode==="quick"&&(qkE(QK.cur)||{}).kind==="start")) && !(SA.mode==="eval"&&isTurn(EV.cur))){ try{ slowAutoFix(); }catch(e){} }
-  c.innerHTML=h; wizProgress(); try{ nlRender(); }catch(e){} if(st.k==="rask") relayAskBind(st); else if(st.k!=="sum") noteBind(st); else resActBind(); if(st.k==="more") xdMoreBind(); xdPlusBind();
+  c.innerHTML=h; wizProgress(); try{ nlRender(); }catch(e){} if(st.k==="rask") relayAskBind(st); else if(st.k==="kask") kindAskBind(); else if(st.k!=="sum") noteBind(st); else resActBind(); if(st.k==="more") xdMoreBind(); xdPlusBind();
   const adv=()=>setTimeout(()=>wizGo(SA.i+1,1),380);
   camRefBind(st);
   const mk=$("wMark"); if(mk) mk.onclick=()=>{ SA.navT=performance.now(); if(st.sig) SA.sigOk=true; SA.marks[st.id]=camMarkT(); if(!st.sig && camN()>1){ SA.markCam=SA.markCam||{}; SA.markCam[st.id]=SA.camRef||0; } if(st.sig) SA.sigAuto="manual"; spDraw(); wizRender(); adv(); };
@@ -5562,7 +5562,7 @@ function qkBindKind(root,pre,getE,after){ root.querySelectorAll(`[data-${pre}]`)
   if(b.type==="checkbox") b.onchange=()=>{ const e=getE(b); qkKindSet(e,k,b.checked); after(e); };
   else b.onclick=()=>{ const e=getE(b); qkKindSet(e,k,b.dataset.v); after(e); }; }); }
 
-function qkResHTML(e){ const m=e.m||{}, tm=v=>v!=null&&isFinite(v)?evFmt(v,"s"):"–", sp=(l,v)=>`<span>${l} <b>${tm(v)}</b></span>`;
+function qkResHTML(e){ if(!e.kind) return ""; const m=e.m||{}, tm=v=>v!=null&&isFinite(v)?evFmt(v,"s"):"–", sp=(l,v)=>`<span>${l} <b>${tm(v)}</b></span>`;
   if(e.kind==="turn") return sp(L("5 m an","5 m in"),m.tIn5)+sp("5 + 5 m",m.t55)+sp(L("5 m ab","5 m out"),m.tOut5);
   if(e.kind==="finish") return sp(L("letzte 5 m","last 5 m"),m.tF5)+sp(L("letzte 10 m","last 10 m"),m.tF10);
   if(e.kind==="relay"){ const ks=[1,2,3,4,5,6,7].filter(k=>m["wt"+k]!=null); return ks.length>1 ? ks.map(k=>sp(L(`${k}. Wechsel`,`Changeover ${k}`),m["wt"+k])).join("") : sp(L("Wechselzeit","Changeover time"),m.wt); }
@@ -5578,7 +5578,7 @@ function qkList(){
   const pg=$("qkPage"); if(!pg || appMode!=="quick") return; const p=QK.p; pg.hidden=false;
   if(T()){ pg.innerHTML=`<h2 class="big">${L("Technikauswertung","Technique analysis")}</h2><div class="card evnote"><p>${L("Die Technikauswertung gibt es vorerst nur fürs Schwimmen. Wechsle im Menü die Sportart.","Technique analysis is only available for swimming for now. Switch sport in the menu.")}</p></div>`; return; }
   if(QK.pf!=="all" && QK.pf!=="none" && !PERS.name(QK.pf)) QK.pf="all";
-  const ord=qkOrd(), open=ord.filter(e=>e.status==="open" && e.kind && qkHasVid(e)).length, noKind=ord.filter(e=>!e.kind).length, cp=canPersons(), pl=cp?PERS.list():[];
+  const ord=qkOrd(), open=ord.filter(e=>e.status==="open" && qkHasVid(e)).length, noKind=ord.filter(e=>!e.kind).length, cp=canPersons(), pl=cp?PERS.list():[];
   const st=e=>e.status==="det"?L("Detailliert ausgewertet","Analysed in detail"):e.status==="quick"?L("Schnell bewertet","Quick rating done"):L("Offen","Open");
   pg.innerHTML=`<h2 class="big">${L("Technikauswertung","Technique analysis")}</h2>
     <p class="evlead">${L("Videos ohne Projekt hochladen, in Zeitlupe sichten und schnell bewerten. Die Markierungen bleiben gespeichert, die detaillierte Auswertung machst du später. Videos speichert Sprintz nicht.","Upload videos without a project, view them in slow motion and rate them quickly. The marks are saved; you do the detailed analysis later. Sprintz doesn't store videos.")}</p>
@@ -5590,11 +5590,8 @@ function qkList(){
       return `<div class="evcard qkcard" data-id="${e.id}"><div class="qkmain"><b class="qkname">${esc(qkName(e))}</b> <button type="button" class="evren qkren" data-ren="${e.id}" aria-label="${L("Umbenennen","Rename")}">✎</button>
         <small>${e.vid&&e.vid.t?fmtDate(new Date(e.vid.t).toISOString())+" · ":""}${e.kind?qkKindName(e.kind)+(qkSub(e)?" · "+qkSub(e):"")+" · ":""}${st(e)}${(e.vids2||[]).length?" · "+L(`${e.vids2.length+1} Kameras`,`${e.vids2.length+1} cameras`):""}${has?"":` · <span class="qkmiss">${L("Video erneut hochladen","Upload the video again")}</span>`}</small>
         <div class="qktimes">${qkResHTML(e)}</div>
-        ${e.kind ? `<details class="qkkd"${QK.openK===e.id?" open":""}><summary>${L("Was wird ausgewertet?","What is analysed?")}</summary><div data-kid="${e.id}">${qkKindHTML(e,"ek")}</div></details>`
-          : `<div class="qkask"><p class="qt">${L("Was wird in diesem Video ausgewertet?","What is analysed in this video?")}</p><div data-kid="${e.id}">${qkKindHTML(e,"ek")}</div></div>`}
-        ${e.kind && noKind && QK.openK===e.id ? `<button type="button" class="testbtn ghost small" data-kall="${e.id}">${L(`Auch für die ${noKind} Videos ohne Angabe übernehmen`,`Also apply to the ${noKind} videos without a choice`)}</button>`:""}
         ${cp?`<div class="qkpsel"><span class="pklab">${L("Athlet*in","Athlete")}</span>${pkHTML("qkp-"+e.id, e.person&&PERS.name(e.person)?e.person:"", {none:true, noneLab:L("– keine Zuordnung –","– not assigned –"), pick:v=>{ const q=qkE(e.id); if(!q) return; q.person=v==="none"?null:v; qkSave(); qkList(); }})}</div>`:""}
-        <div class="qkbtns"><button type="button" class="testbtn small" data-qa="${e.id}"${has&&e.kind?"":" disabled"}>${e.kind==="tech"?L("Ansehen","View"):e.status==="open"?L("Schnell bewerten","Quick rating"):L("Zeiten ansehen","View times")}</button>${e.kind==="tech"?"":`<button type="button" class="testbtn small ghost" data-qd="${e.id}"${has&&e.kind?"":" disabled"}>${L("Detailliert auswerten","Analyse in detail")}</button>`}${e.kind && e.status!=="open" && has?`<button type="button" class="testbtn small ghost" data-qpdf="${e.id}">📄 ${L("Ergebnis-PDF","Result PDF")}</button>`:""}</div></div>
+        <div class="qkbtns"><button type="button" class="testbtn small" data-qa="${e.id}"${has?"":" disabled"}>${e.kind==="tech"?L("Ansehen","View"):e.status==="open"?L("Schnell bewerten","Quick rating"):L("Zeiten ansehen","View times")}</button>${e.kind==="tech"?"":`<button type="button" class="testbtn small ghost" data-qd="${e.id}"${has?"":" disabled"}>${L("Detailliert auswerten","Analyse in detail")}</button>`}${e.kind && e.status!=="open" && has?`<button type="button" class="testbtn small ghost" data-qpdf="${e.id}">📄 ${L("Ergebnis-PDF","Result PDF")}</button>`:""}</div></div>
         <button type="button" class="evdel" data-del="${e.id}" aria-label="${L("Eintrag löschen","Delete entry")}">×</button></div>`; })}
     ${ord.some(e=>e.m)?`<button type="button" class="testbtn ghost" id="qkCsv" style="margin-top:14px">${L("Zeiten herunterladen (CSV)","Download times (CSV)")}</button>`:""}
     <details class="card qkdet"${QK.detOpen?" open":""}><summary><b>${L("Kennwerte für die detaillierte Auswertung","Parameters for the detailed analysis")}</b></summary>
@@ -5654,6 +5651,7 @@ function finSteps(det){ const {S1,t}=mkSteps(); S1.length=0;
   t("ftouch","Anschlag","Touch","Das erste Bild, in dem deine Hand (bei Brust und Schmetterling: beide Hände) die Wand berührt.","The first frame in which your hand (breaststroke and butterfly: both hands) touches the wall.");
   S1.push({id:"sum",k:"sum",t:()=>L("Deine Auswertung","Your analysis"),x:()=>""}); return S1; }
 function qkSteps(e,det){ e=e||{kind:"start"};
+  if(e.id && (!e.kind || e._ask)) return [{id:"kind",k:"kask",t:()=>L("Was wird in diesem Video ausgewertet?","What is analysed in this video?"),x:()=>""}];
   if(e.kind==="tech") return [{id:"sum",k:"sum",t:()=>L("Notizen und Zeichnungen","Notes and drawings"),x:()=>""}];
   if(e.kind==="finish") return finSteps(det);
   if(e.kind==="relay") return relaySteps(e,det);
@@ -5671,7 +5669,7 @@ function qkMetrics(){ const e=qkE(QK.cur)||{}; return e.kind==="finish" ? finMet
 async function qkAnalyze(e, det){
   if(!e) return; const blob=await evBlob(e);
   if(!blob){ const m=$("qkMsg"); if(m) m.textContent=L("Sprintz speichert keine Videos, nur die Daten daraus. Lade das Video erneut hoch, es wird automatisch wieder diesem Eintrag zugeordnet.","Sprintz doesn't store videos, only the data from them. Upload the video again; it is automatically matched to this entry again."); return; }
-  if(typeof trainHome==="function") trainHome(); QK.cur=e.id; QK.det=!!det && e.kind!=="tech"; SA.trialRef=e; finishBack(); $("qkPage").hidden=true;
+  if(typeof trainHome==="function") trainHome(); QK.cur=e.id; QK.detReq=!!det; QK.det=!!det && e.kind!=="tech"; SA.trialRef=e; finishBack(); $("qkPage").hidden=true;
   SA.active=true; SA.mode="quick"; SA.upload=true; SA.slow=1; const ss=(SA.sess=(SA.sess||0)+1); VG.loadT=performance.now(); VG.cmdT=VG.loadT; VG.exp=null; SA.sigOk=false; SA.sigJump=null;
   SA.marks={}; SA.vals={ spk: camDist() }; SA.i=0; SA.steps=qkSteps(e,QK.det); SA.frameT=null; SA.rate=null; SA.note=""; SA.playTo=null; SA.meas=null; SA.vel=null; SA.mgeo=null; SA.notes=[]; SA.tags=[]; SA.smo=null; SA.smoChecked=false; SA.fpsKnown=false; SA.draw=[];
   SA.meta={hornT:0, sig:[]}; SA.events=[]; SA.recT0=0; SA.sigType=null; SA.cands=null; SA.fps=e.fps||30;
@@ -5694,6 +5692,20 @@ async function qkAnalyze(e, det){
     .catch(()=>{ if(ss!==SA.sess) return; if(SA.marks.sig==null && qkNeedSig(e)){ SA.marks.sig=0; SA.sigAuto="est"; } wizRender(); });
   wizRender();
 }
+// Fragen zur Art vor der ersten Markierung (direkt in der Auswertung)
+function qkKindDone(e){ const q=e.q||[], k=e.kind; if(!k) return false; if(!e.q) return true;
+  const need = k==="start" ? (e.start==="back"?["start"]:["start","uw"]) : k==="turn" ? (e.turn==="open"?["turn","uw"]:["turn"]) : k==="finish" ? ["stroke"] : k==="relay" ? ["uw"] : [];
+  return need.every(x=>q.includes(x)); }
+function kindAskHTML(){ const e=qkE(QK.cur)||{};
+  return `<p class="hint" style="margin:0 0 8px">${L("Bevor es losgeht: Wähle aus, was du in diesem Video auswerten willst. Danach kommen die passenden Markierungen.","Before you start: choose what you want to analyse in this video. The matching marks follow.")}</p><div id="wKind">${qkKindHTML(e,"wk")}</div>
+    ${qkKindDone(e)?`<button type="button" class="wbig" id="kGo">${L("Weiter","Continue")}</button>`:""}`; }
+function kindAskBind(){ const e=qkE(QK.cur), box=$("wKind"); if(!e || !box) return; let key=null;
+  box.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-wk]"); key=b?b.dataset.wk:null; },true);
+  qkBindKind(box,"wk",()=>e,()=>{ qkSave(); if(key!=="turnDetail" && key!=="kind" && qkKindDone(e)) return kindApply(e); if(key==="kind" && e.kind==="tech") return kindApply(e); wizRender(); });
+  const go=$("kGo"); if(go) go.onclick=()=>kindApply(e); }
+function kindApply(e){ delete e._ask; if(!e.q) e.q=[]; QK.det = QK.detReq && e.kind!=="tech"; SA.steps=qkSteps(e,QK.det); SA.i=0; qkSave(); qkAnaHead();
+  if(qkNeedSig(e) && SA.marks.sig==null && SA.pcm){ evFindSig().then(()=>{ if(!SA.active) return; if(SA.marks.sig!=null) sSeekTo(SA.marks.sig); spDraw(); wizRender(); }); }
+  spDraw(); wizRender(); }
 function qkNeedSig(e){ return e.kind==="start" || (e.kind==="relay" && !!e.relayFirst); }
 /* Ergebnis-PDF direkt aus der Videoliste: Auswertung öffnen, zur Zusammenfassung springen, PDF erstellen */
 async function qkPdf(e){ if(!e) return; const ask=await fileAsk(resName(L("Ergebnisblatt","Result sheet"),e)+".pdf","application/pdf","pdf",L("Ergebnisblatt","Result sheet")); if(!ask) return; await qkAnalyze(e, e.kind!=="tech"); if(QK.cur!==e.id || !SA.active) return; const ss=SA.sess;
@@ -5701,8 +5713,9 @@ async function qkPdf(e){ if(!e) return; const ask=await fileAsk(resName(L("Ergeb
   await new Promise(r=>{ if(sVid.readyState>=2) return r(); const f=()=>{ sVid.removeEventListener("loadeddata",f); r(); }; sVid.addEventListener("loadeddata",f); setTimeout(r,8000); });
   if(ss!==SA.sess) return; await resPdf(ask); }
 function qkAnaHead(){ const h=$("evAnaHead"), e=qkE(QK.cur); if(!e){ h.hidden=true; return; } h.hidden=false; const ord=qkOrd(), k=ord.indexOf(e)+1;
-  h.innerHTML=`<span><b>${esc(qkName(e))}</b> · ${qkKindName(e.kind)}${qkSub(e)?" ("+qkSub(e)+")":""} · ${QK.det?L("Detaillierte Auswertung","Detailed analysis"):e.kind==="tech"?L("Sichten","Viewing"):L("Schnelle Bewertung","Quick rating")} · ${L(`Video ${k} von ${ord.length}`,`Video ${k} of ${ord.length}`)} ${QK.det?spInfoBtn():""}</span><span class="evhr"><button type="button" class="testbtn ghost small" id="qkAnaBack">${L("‹ Übersicht","‹ Overview")}</button></span>`;
-  $("qkAnaBack").onclick=()=>{ qkCloseAna(); qkList(); }; }
+  h.innerHTML=`<span><b>${esc(qkName(e))}</b>${e.kind?` · ${qkKindName(e.kind)}${qkSub(e)?" ("+qkSub(e)+")":""}`:""} · ${QK.det?L("Detaillierte Auswertung","Detailed analysis"):e.kind==="tech"?L("Sichten","Viewing"):L("Schnelle Bewertung","Quick rating")} · ${L(`Video ${k} von ${ord.length}`,`Video ${k} of ${ord.length}`)} ${QK.det?spInfoBtn():""}</span><span class="evhr">${e.kind && !(SA.steps&&SA.steps[0]&&SA.steps[0].k==="kask")?`<button type="button" class="testbtn ghost small" id="qkKindEd">${L("Auswahl ändern","Change selection")}</button>`:""}<button type="button" class="testbtn ghost small" id="qkAnaBack">${L("‹ Übersicht","‹ Overview")}</button></span>`;
+  $("qkAnaBack").onclick=()=>{ qkCloseAna(); qkList(); };
+  const ke=$("qkKindEd"); if(ke) ke.onclick=()=>{ e._ask=true; SA.steps=qkSteps(e,QK.det); SA.i=0; qkAnaHead(); wizRender(); }; }
 // Hinweis bei unrealistischen Zeiten: wahrscheinlich ein Video mit fester Zeitlupe
 /* Automatische Korrektur, wenn die Zeiten physiologisch nicht passen (Start): Blockzeit 0,45–1,25 s, Reaktion bis 0,5 s, 15 m unter 12 s.
    Der Faktor wird aus dem Verhältnis zum typischen Wert bestimmt und auf die üblichen Zeitlupen (2, 4, 5, 8, 10) gerundet. */
