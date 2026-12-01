@@ -7265,7 +7265,7 @@ async function resPdf(pre){
     await fileWrite(ask, blob, L("Ergebnisblatt","Result sheet"));
   }catch(err){ console.error(err); toast(L("Das PDF ließ sich nicht erstellen.","The PDF couldn't be created.")); }
 }
-/* Kino-Video: das Original läuft ab 2 s vor dem Startsignal; an jedem Ereignis hält es kurz an und zeigt den Kennwert, Notizen und Zeichnungen */
+/* Kino-Video (ohne Namen der Athlet*innen, die Videos werden weitergegeben): das Original läuft ab 2 s vor dem Startsignal; an jedem Ereignis hält es kurz an und zeigt den Kennwert, Notizen und Zeichnungen */
 const KINO={on:false, stop:false};
 function kinoEvents(C){ const M=SA.marks||{}, o=C.o||{}, cat=C.p?METCAT(C.p):[], out=[], f=sFps(), near=(a,b)=>Math.abs(a-b)<=0.6/f;
   const after=t=>{ if(M.sig==null) return ""; const r=relR(RT(t)); return r==null?"":relayNow()?L(`${evFmt(r,"s")} nach dem Anschlag`,`${evFmt(r,"s")} after the touch`):L(`${evFmt(r,"s")} nach dem Startsignal`,`${evFmt(r,"s")} after the start signal`); };
@@ -7390,7 +7390,7 @@ async function kinoExport(){
   const draw=()=>{ g.drawImage(sVid,0,0,W,H); if(anim) drawAnim(); { DR.noTimer=false; const tm=drShapes().filter(x=>x.t==="timer" && drVisible(x)); DR.noTimer=true; if(tm.length) drPaint(g, tm, mapK, kk, 1); } if(cur){ if(cur.ovl) g.drawImage(cur.ovl,0,0); cur.geo.forEach(x=>kinoGeo(g,x.G,W,H,x.lab)); (cur.pn||[]).forEach(n=>kinoNote(g,n,W,H)); }
     let tw=0; g.textBaseline="middle";
     if(SA.marks.sig!=null){ const r=relR(RT(sVid.currentTime)); if(r!=null){ const tt=(r<0?"−":"")+evFmt(Math.abs(r),"s"); g.font=`700 ${fs}px system-ui,sans-serif`; const w=g.measureText(tt).width; tw=w+pad*2; g.fillStyle="rgba(0,0,0,.45)"; g.fillRect(W-w-pad*1.6,pad*0.6,w+pad,fs*1.3); g.fillStyle="#FFD24A"; g.fillText(tt,W-w-pad*1.1,pad*0.6+fs*0.65); } }
-    { g.font=`600 ${Math.round(fs*0.7)}px system-ui,sans-serif`; const head=[C.ath,C.name].filter(Boolean).join(" · "), hl=kinoWrap(g,head,Math.max(fs*4,W-tw-pad*2.6)).slice(0,3), hw=Math.max(...hl.map(l=>g.measureText(l).width)), lh=fs*0.85;
+    { g.font=`600 ${Math.round(fs*0.7)}px system-ui,sans-serif`; const head=[C.name].filter(Boolean).join(" · "), hl=kinoWrap(g,head,Math.max(fs*4,W-tw-pad*2.6)).slice(0,3), hw=Math.max(...hl.map(l=>g.measureText(l).width)), lh=fs*0.85;
       g.fillStyle="rgba(0,0,0,.45)"; g.fillRect(pad*0.6,pad*0.6,hw+pad,lh*hl.length+fs*0.3); g.fillStyle="#fff"; hl.forEach((l,i)=>g.fillText(l,pad*1.1,pad*0.6+fs*0.15+lh*(i+0.5))); }
     if(cur){ const F1=`700 ${Math.round(fs*1.25)}px system-ui,sans-serif`, F2=`400 ${Math.round(fs*0.8)}px system-ui,sans-serif`, F3=`600 ${Math.round(fs*0.85)}px system-ui,sans-serif`;
       const big=cur.val?`${cur.lab}: ${cur.val}`:cur.lab; g.font=F1; const bl=big?kinoWrap(g,big,MW):[]; g.font=F2; const nl=cur.notes.flatMap(n=>kinoWrap(g,n,MW)); g.font=F3; const sl=cur.sub.flatMap(x=>kinoWrap(g,x,MW));
@@ -7645,7 +7645,7 @@ sVid.addEventListener("seeked",()=>{ if(TAGS.open) tagPanel(); });
 async function stillShare(){ if(!SA.active || !sVid.videoWidth) return; const ask=window.sprintzDesktop||!navigator.canShare ? await fileAsk(resName(L("Standbild","Still image"))+".png","image/png","png",L("Standbild","Still image")) : {h:null, name:resName(L("Standbild","Still image"))+".png"}; if(!ask) return;
   const vw=sVid.videoWidth, vh=sVid.videoHeight, k=Math.min(1,3840/Math.max(vw,vh)), W=Math.round(vw*k), H=Math.round(vh*k), c=document.createElement("canvas"); c.width=W; c.height=H; const g=c.getContext("2d");
   g.drawImage(sVid,0,0,W,H); g.drawImage(resOverlay(W,H),0,0); const now=sCurT(); nlNotes().forEach((n,i)=>kinoNote(g,{txt:n.txt, pos:nlPos(n,now)||{x:0.03,y:Math.max(0.05,0.62-i*0.12),w:0.42,fs:0.034}},W,H));
-  const U=Math.min(W,H), fs=Math.round(U/34), C=resCtx(), r=SA.marks&&SA.marks.sig!=null?relR(RT(now)):null, cap=[C.ath, C.name, r!=null?(r<0?"−":"")+evFmt(Math.abs(r),"s"):""].filter(Boolean).join(" · ");
+  const U=Math.min(W,H), fs=Math.round(U/34), C=resCtx(), r=SA.marks&&SA.marks.sig!=null?relR(RT(now)):null, cap=[C.name, r!=null?(r<0?"−":"")+evFmt(Math.abs(r),"s"):""].filter(Boolean).join(" · ");
   g.font=`600 ${fs}px system-ui,sans-serif`; const tw=g.measureText(cap).width; g.fillStyle="rgba(0,0,0,.5)"; g.fillRect(fs*0.6,H-fs*2.2,tw+fs,fs*1.5); g.fillStyle="#fff"; g.textBaseline="middle"; g.fillText(cap,fs*1.1,H-fs*1.45);
   g.font=`600 ${Math.round(fs*0.6)}px system-ui,sans-serif`; g.fillStyle="rgba(255,255,255,.75)"; g.textAlign="right"; g.fillText("Sprintz",W-fs*0.8,H-fs*0.8);
   const blob=await new Promise(res=>c.toBlob(res,"image/png")); if(!blob) return; const file=new File([blob], ask.name, {type:"image/png"});
