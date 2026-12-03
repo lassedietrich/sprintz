@@ -1,0 +1,18 @@
+[
+["Stopwatch","Kronometre","Секундомер","Stopwatch"],
+["No. {0}","No. {0}","№ {0}","Nr. {0}"],
+["Name (optional)","Ad (isteğe bağlı)","Имя (необязательно)","Naam (optioneel)"],
+["first start","ilk start","первый старт","eerste start"],
+["Stop this swimmer now (overtaken)","Bu yüzücüyü şimdi durdur (geçildi)","Остановить этого пловца сейчас (его обогнали)","Deze zwemmer nu stoppen (ingehaald)"],
+["Start area","Start alanı","Зона старта","Startzone"],
+["Finish area","Bitiş alanı","Зона финиша","Finishzone"],
+["Tap Stop at every touch. The time goes to the next swimmer in starting order. If someone was overtaken, stop them in their row.","Her duvara dokunuşta Durdur'a dokun. Süre, start sırasına göre sıradaki yüzücüye yazılır. Biri geçildiyse onu kendi satırında durdur.","Нажимай «Стоп» при каждом касании. Время записывается следующему пловцу в порядке старта. Если кого-то обогнали, останови его в его строке.","Tik bij elke aantik op Stop. De tijd hoort bij de volgende zwemmer in startvolgorde. Is iemand ingehaald, stop die dan in zijn eigen rij."],
+["Tap Start for every swimmer leaving the wall, as often as needed for everyone in this lane. Then switch to the finish area.","Duvardan çıkan her yüzücü için Start'a dokun; bu kulvarda başlayan herkes için istediğin kadar. Sonra bitiş alanına geç.","Нажимай «Старт» при каждом отплытии – сколько угодно раз для всех, кто стартует на этой дорожке. Затем перейди в зону финиша.","Tik op Start voor elke zwemmer die vertrekt, zo vaak als nodig voor iedereen op deze baan. Ga daarna naar de finishzone."],
+["{0} in the water","{0} kişi suda","В воде: {0}","{0} in het water"],
+["Everyone has finished","Herkes bitirdi","Все финишировали","Iedereen is binnen"],
+["To the finish area","Bitiş alanına","В зону финиша","Naar de finishzone"],
+["New round","Yeni tur","Новый заплыв","Nieuwe ronde"],
+["Previous rounds","Önceki turlar","Предыдущие заплывы","Vorige rondes"],
+["Not everyone has finished – tap again","Henüz herkes bitirmedi – tekrar dokun","Ещё не все финишировали – нажми ещё раз","Nog niet iedereen is binnen – tik nogmaals"],
+["Several starts in one lane","Bir kulvarda birden fazla start","Несколько стартов на одной дорожке","Meerdere starts op één baan"]
+]
