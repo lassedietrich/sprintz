@@ -1550,7 +1550,7 @@ async function sbLogin(u,pw){ sbTake(await sbFetch("/auth/v1/token?grant_type=pa
 let sbRef=null;
 async function sbReady(){ if(!SESS || SESS.offline) throw new Error("offline"); if(Date.now() < SESS.expires_at-60000) return;
   if(!sbRef) sbRef=(async()=>{ try{ sbTake(await sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST", noAuth:true, body:{refresh_token:SESS.refresh_token}})); }
-    catch(e){ if(!e.net){ SESS=null; sbSave(); setTimeout(()=>{ USER=null; userUI(); showLogin(L("Bitte melde dich erneut an.","Please log in again.")); },0); } throw e; } finally{ sbRef=null; } })();
+    catch(e){ if(!e.net && !(e.status>=500)){ SESS=null; sbSave(); setTimeout(()=>{ USER=null; userUI(); showLogin(L("Bitte melde dich erneut an.","Please log in again.")); },0); } throw e; } finally{ sbRef=null; } })();
   return sbRef; }
 async function sbLogout(){ try{ if(SESS && !SESS.offline) await sbFetch("/auth/v1/logout",{method:"POST"}); }catch(e){} SESS=null; sbSave(); }
 // Sprachen (Eigenbezeichnung). Fehlt eine Übersetzung, erscheint der englische Text.
@@ -9716,14 +9716,14 @@ function lgMigrate(u){ const MIG={host289:"lasse289"}; const o=MIG[u]; if(!o) re
 $("lgForm").onsubmit=async e=>{ e.preventDefault(); const u=$("lgUser").value.trim().toLowerCase(), pw=$("lgPass").value, er=$("lgErr"), go=$("lgGo");
   if(!u || !pw) return; go.disabled=true; er.textContent=L("Anmeldung läuft …","Logging in …");
   try{ await sbLogin(u,pw); await CRED.save(u,pw); lgDone(u); }
-  catch(err){ if(err.net){
-      // kein Netz: mit den auf dem Gerät gespeicherten Anmeldedaten weiter
+  catch(err){ const down=!err.net && err.status>=500; if(err.net || down){
+      // kein Netz oder Störung beim Server (5xx): mit den auf dem Gerät gespeicherten Anmeldedaten weiter
       const ok=await CRED.check(u,pw);
       if(ok){ const keep = SESS && SESS.refresh_token && SESS.uid && SESS.uid===(CRED.all()[u]||{}).uid; if(!keep){ SESS={offline:true, u}; sbSave(); } lgDone(u); }
       else if(ok===false){ er.textContent=L("Benutzername oder Passwort ist falsch.","Wrong username or password."); $("lgPass").select(); }
-      else er.textContent=L("Kein Internet. Die erste Anmeldung auf einem Gerät braucht eine Verbindung, danach geht es auch offline.","No internet. The first login on a device needs a connection; after that it also works offline.");
+      else er.textContent=down?L(`Der Anmeldeserver hat gerade eine Störung (HTTP ${err.status}). Versuch es in ein paar Minuten noch einmal. Auf Geräten, auf denen du schon angemeldet warst, geht es auch ohne Server.`,`The login server is having a problem right now (HTTP ${err.status}). Try again in a few minutes. On devices where you've signed in before, it also works without the server.`):L("Kein Internet. Die erste Anmeldung auf einem Gerät braucht eine Verbindung, danach geht es auch offline.","No internet. The first login on a device needs a connection; after that it also works offline.");
       // Vorschau außerhalb der eigentlichen Seite (z. B. in Claude): dort ist der Server gesperrt, Testen nur lokal
-      if(!ok && !/github\.io$/.test(location.hostname) && !window.sprintzDesktop){ er.textContent=L("In dieser Vorschau ist der Server nicht erreichbar. Du kannst Sprintz hier ohne Server testen; alles bleibt nur in diesem Browser.","The server can't be reached in this preview. You can test Sprintz here without the server; everything stays in this browser only."); $("lgPrev").hidden=false; }
+      if(!ok && !down && !/github\.io$/.test(location.hostname) && !window.sprintzDesktop){ er.textContent=L("In dieser Vorschau ist der Server nicht erreichbar. Du kannst Sprintz hier ohne Server testen; alles bleibt nur in diesem Browser.","The server can't be reached in this preview. You can test Sprintz here without the server; everything stays in this browser only."); $("lgPrev").hidden=false; }
     }
     else { er.textContent = err.status===400 || err.status===401 ? L("Benutzername oder Passwort ist falsch.","Wrong username or password.") : L(`Anmeldung fehlgeschlagen (${err.message}).`,`Login failed (${err.message}).`); $("lgPass").select(); } }
   finally{ go.disabled=false; } };
