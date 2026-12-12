@@ -8796,6 +8796,7 @@ create policy "Übungsvorschläge lesen" on storage.objects for select to authen
 -- Ernährungsprotokoll: Freischaltung je Konto (account_roles.features) und Tagesprotokolle.
 -- Lesen dürfen nur die Person selbst und die Trainer*innen des Vereins, mit dessen Athlet*in ihr Konto verbunden ist.
 alter table public.account_roles add column if not exists features text[] not null default '{}';
+grant select on public.account_roles to authenticated;
 create or replace function public.sprintz_has_feature(f text) returns boolean language sql stable security definer set search_path = public as $$
   select public.sprintz_is_dev() or coalesce((select f = any(features) from account_roles where user_id = auth.uid()), false) $$;
 create or replace function public.sprintz_dev_set_features(p_user uuid, p_account text, p_features text[]) returns json language plpgsql security definer set search_path = public as $$
