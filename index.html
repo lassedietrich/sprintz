@@ -1522,8 +1522,11 @@ async function sbReady(){ if(!SESS || SESS.offline) throw new Error("offline"); 
 async function sbLogout(){ try{ if(SESS && !SESS.offline) await sbFetch("/auth/v1/logout",{method:"POST"}); }catch(e){} SESS=null; sbSave(); }
 // Sprachen (Eigenbezeichnung). Fehlt eine Übersetzung, erscheint der englische Text.
 // Vorabfunktionen (Vereine, Rollen, Registrierung, „Mein Bereich“, weitere Sprachen) nur in den Testversionen des Desktop-Programms
-const BETA=(()=>{ try{ if(localStorage.getItem("sprintz-beta")==="1") return true; if(localStorage.getItem("sprintz-beta")==="0") return false; }catch(e){} return /\/(test-[\w-]+|local)\.html$/.test(location.pathname); })();
-const LANGS=[["de","Deutsch"],["en","English"],["fr","Français"],["es","Español"],["it","Italiano"],["nl","Nederlands"],["pl","Polski"],["cs","Čeština"],["da","Dansk"],["nb","Norsk"],["sv","Svenska"],["ro","Română"],["hr","Hrvatski"],["sr","Српски"],["sq","Shqip"],["uk","Українська"],["ru","Русский"],["tr","Türkçe"],["ku","Kurdî (Kurmancî)"],["ar","العربية"]].filter(l=>BETA||["de","en","nl","ru","tr"].includes(l[0]));
+// Vereine, Rollen, Registrierung mit Verein und „Mein Bereich“ sind seit 12/2026 überall an (mit localStorage["sprintz-beta"]="0" aus).
+// Die weiteren Sprachen bleiben Vorabfunktion der Testversionen (XLANG), bis sie übersetzt und freigegeben sind.
+const BETA=(()=>{ try{ if(localStorage.getItem("sprintz-beta")==="0") return false; }catch(e){} return true; })();
+const XLANG=(()=>{ try{ if(localStorage.getItem("sprintz-beta")==="1") return true; if(localStorage.getItem("sprintz-beta")==="0") return false; }catch(e){} return /\/(test-[\w-]+|local)\.html$/.test(location.pathname); })();
+const LANGS=[["de","Deutsch"],["en","English"],["fr","Français"],["es","Español"],["it","Italiano"],["nl","Nederlands"],["pl","Polski"],["cs","Čeština"],["da","Dansk"],["nb","Norsk"],["sv","Svenska"],["ro","Română"],["hr","Hrvatski"],["sr","Српски"],["sq","Shqip"],["uk","Українська"],["ru","Русский"],["tr","Türkçe"],["ku","Kurdî (Kurmancî)"],["ar","العربية"]].filter(l=>XLANG||["de","en","nl","ru","tr"].includes(l[0]));
 const RTL=["ar"];
 let LANG="de"; try{ LANG=localStorage.getItem("startz-lang")||"de"; }catch(e){} if(!LANGS.some(l=>l[0]===LANG)) LANG="de";
 // Weitere Sprachen: Schlüssel ist der englische Text, Werte [Türkisch, Russisch, Niederländisch]
