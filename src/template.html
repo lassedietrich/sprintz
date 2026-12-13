@@ -346,7 +346,7 @@ button.nutchip{cursor:pointer}
 .nutchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:-2px}.nutchips button{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 .88rem var(--body);cursor:pointer}
 .nutsc{display:flex;gap:6px}.nutsc button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:600 1rem var(--body);cursor:pointer}.nutsc button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .nutdays{display:flex;flex-direction:column;gap:4px;max-height:45vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.nutdays label{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:4px 0;text-transform:capitalize}
-.umfeat{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.88rem;white-space:nowrap}
+.umdiag{margin:12px 0}.umdiag summary{cursor:pointer;font-weight:600}.umdiag ul{margin:6px 0 8px;padding-left:18px}.umdiag li{margin:4px 0}.umfeat{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.88rem;white-space:nowrap}
 body.mode-other #tabsNav,body.mode-other #tab-train,body.mode-other #tab-stats,body.mode-other #tab-video,body.mode-other:not(.mode-sprint) #startbar{display:none!important}
 /* Sprinttraining */
 #spPage{margin-top:18px}
@@ -6993,6 +6993,15 @@ const usageSoon=()=>{ clearTimeout(usageT); usageT=setTimeout(()=>usageReport(),
 // Verwaltung (nur Entwickler): Konto → Person und Organisation, eigene Zeile „accmeta“
 const UM={meta:{accounts:{}, orgs:[]}, rows:[], open:null, err:null};
 const umOrgs=a=> Array.isArray(a&&a.orgs) ? a.orgs : (a&&a.org ? [a.org] : []);
+// Warum fehlt jemand bei „mit Athlet*in verbinden“? Dort stehen nur Athlet*innen, die in der Vereinsdatenbank (club_athletes) sind.
+function umAthMiss(x){ const inDb=new Set((DRO.ath||[]).map(a=>a.id)), cl=persClubs(x), m=[];
+  if(!cl.length) m.push(L("kein Verein zugeordnet","no club assigned")); if(!x.first||!x.last) m.push(L("Vor- oder Nachname fehlt","first or last name missing")); if(!x.birth) m.push(L("Geburtsjahr fehlt","year of birth missing")); if(!x.consent) m.push(L("Einwilligung fehlt","consent missing"));
+  const up=!m.length && cl.length && cl.every(c=>c.cid && (!DRO.ok || inDb.has(c.cid))); return {m, ok:!m.length && !up, up}; }
+function umAthDiagHTML(){ if(!DRO.ok || !canPersons()) return ""; const L0=PERS.get().list.map(x=>({x, r:umAthMiss(x)})).filter(o=>!o.r.up); if(!L0.length) return "";
+  return `<details class="card umdiag"${L0.some(o=>o.r.ok)?" open":""}><summary>${L(`Nicht in der Vereinsdatenbank (${L0.length}) – deshalb nicht verbindbar`,`Not in the club database (${L0.length}) – so they can't be linked`)}</summary>
+    <p class="hint">${L("Beim Verbinden erscheinen nur Athlet*innen, die einem Verein zugeordnet sind und Vorname, Nachname, Geburtsjahr und Einwilligung haben. Ergänze die fehlenden Angaben auf der Seite „Vereine und Athlet*innen“ (✎ Athlet*in bearbeiten).","Only athletes assigned to a club with first name, last name, year of birth and consent appear when linking. Add the missing details on the “Clubs and athletes” page (✎ Edit athlete).")}</p>
+    <ul>${L0.map(({x,r})=>`<li><b>${esc(persName(x)||L("Ohne Namen","No name"))}</b>${persClubs(x).length?` · ${esc(x.club||"")}`:""}: ${r.ok?`${L("Angaben vollständig, aber noch nicht hochgeladen","Details complete, but not uploaded yet")}${x.pushErr?` (${esc(x.pushErr)})`:""} <button type="button" class="testbtn ghost small" data-uapush="${escA(x.id)}">${L("Jetzt hochladen","Upload now")}</button>`:esc(r.m.join(", "))}</li>`).join("")}</ul>
+    ${L0.some(o=>o.r.ok)?`<button type="button" class="testbtn ghost small" data-uapush="">${L("Alle vollständigen hochladen","Upload all complete ones")}</button>`:""}</details>`; }
 function umFeatHTML(r){ if(!DRO.ok || !r.uid) return ""; const on=r.account==="host289" || (roleOf(r.uid).features||[]).includes("nutrition");
   return `<label class="umfeat"><input type="checkbox" data-ufeat="${escA(r.uid)}"${on?" checked":""}${r.account==="host289"?" disabled":""}> ${L("Ernährungsprotokoll","Nutrition log")}</label>`; }
 function umRoleHTML(r){ if(!DRO.ok || !r.uid) return `<small>${L("Einrichtung unten nötig","Setup below needed")}</small>`; const R=roleOf(r.uid), RC=L("Trainer*in","Coach"), RA=L("Athlet*in","Athlete");
@@ -7037,8 +7046,10 @@ function usersList(){ const pg=$("usersPage"); if(!pg || appMode!=="users") retu
         ${open?`<tr class="umdet"><td colspan="5"><div class="umgrid"><span>${L("Zuletzt genutzt","Last used")}<b>${rel(r.lastUsed)}</b></span><span>${L("Programm","App")}<b>${r.app==="desktop"?L("Desktop","Desktop"):L("Web","Web")}</b></span>
           <span>${L("Videos hochgeladen","Videos uploaded")}<b>${c.uploaded??"–"}</b></span><span>${L("Auswertung begonnen","Analysis started")}<b>${c.started??"–"}</b></span><span>${L("Fertig ausgewertet","Analysis finished")}<b>${c.done??"–"}</b></span><span>${L("Projekte","Projects")}<b>${c.projects??"–"}</b></span><span>${L("Trainingsmessungen","Training measurements")}<b>${c.training??"–"}</b></span></div>
           <p class="umath"><b>${L("Angelegte Athlet*innen","Athletes created")}:</b> ${(r.athletes||[]).length?(r.athletes||[]).map(esc).join(", "):"–"}</p></td></tr>`:""}`; }).join("")}</tbody></table></div>
-    ${devClubsHTML()}`;
+    ${umAthDiagHTML()}${devClubsHTML()}`;
   devClubsBind(pg);
+  pg.querySelectorAll("[data-uapush]").forEach(b=>b.onclick=async()=>{ b.disabled=true; b.textContent=L("Wird hochgeladen …","Uploading …"); const id=b.dataset.uapush;
+    if(id) await clubAthPush(id); else { for(const x of PERS.get().list) if(umAthMiss(x).ok) await clubAthPush(x.id); } await devRolesLoad(); usersList(); });
   pg.querySelectorAll("[data-ufeat]").forEach(i=>i.onchange=async()=>{ const r=UM.rows.find(q=>q.uid===i.dataset.ufeat); if(!r) return; const cur=(roleOf(r.uid).features||[]).filter(f=>f!=="nutrition"), f=i.checked?cur.concat(["nutrition"]):cur;
     try{ await sbReady(); await sbFetch("/rest/v1/rpc/sprintz_dev_set_features",{method:"POST", body:{p_user:r.uid, p_account:r.account, p_features:f}}); DRO.roles[r.uid]=Object.assign({user_id:r.uid, account:r.account, coach:true, athlete:false, athlete_ids:[]}, DRO.roles[r.uid]||{}, {features:f}); toast(i.checked?L("Ernährungsprotokoll freigeschaltet.","Nutrition log enabled."):L("Ernährungsprotokoll gesperrt.","Nutrition log disabled.")); }
     catch(e){ i.checked=!i.checked; toast(/sprintz_dev_set_features|schema cache|does not exist/i.test(e.message||"")?L("Dafür fehlt noch die Supabase-Einrichtung (Entwicklermodus → Supabase-Einrichtung).","The Supabase setup for this is still missing (developer mode → Supabase setup)."):L("Das hat nicht geklappt.","That didn't work.")+" "+(e.message||""),5000); } });
