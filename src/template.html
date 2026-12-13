@@ -7000,7 +7000,7 @@ function umAthMiss(x){ const inDb=new Set((DRO.ath||[]).map(a=>a.id)), cl=persCl
 function umAthDiagHTML(){ if(!DRO.ok || !canPersons()) return ""; const L0=PERS.get().list.map(x=>({x, r:umAthMiss(x)})).filter(o=>!o.r.up); if(!L0.length) return "";
   return `<details class="card umdiag"${L0.some(o=>o.r.ok)?" open":""}><summary>${L(`Nicht in der Vereinsdatenbank (${L0.length}) – deshalb nicht verbindbar`,`Not in the club database (${L0.length}) – so they can't be linked`)}</summary>
     <p class="hint">${L("Beim Verbinden erscheinen nur Athlet*innen, die einem Verein zugeordnet sind und Vorname, Nachname, Geburtsjahr und Einwilligung haben. Ergänze die fehlenden Angaben auf der Seite „Vereine und Athlet*innen“ (✎ Athlet*in bearbeiten).","Only athletes assigned to a club with first name, last name, year of birth and consent appear when linking. Add the missing details on the “Clubs and athletes” page (✎ Edit athlete).")}</p>
-    <ul>${L0.map(({x,r})=>`<li><b>${esc(persName(x)||L("Ohne Namen","No name"))}</b>${persClubs(x).length?` · ${esc(x.club||"")}`:""}: ${r.ok?`${L("Angaben vollständig, aber noch nicht hochgeladen","Details complete, but not uploaded yet")}${x.pushErr?` (${esc(x.pushErr)})`:""} <button type="button" class="testbtn ghost small" data-uapush="${escA(x.id)}">${L("Jetzt hochladen","Upload now")}</button>`:esc(r.m.join(", "))}</li>`).join("")}</ul>
+    <ul>${L0.map(({x,r})=>`<li><b>${esc(persName(x)||L("Ohne Namen","No name"))}</b>${persClubs(x).length?` · ${esc(x.club||"")}`:""}: ${r.ok?`${L("Angaben vollständig, aber noch nicht hochgeladen","Details complete, but not uploaded yet")}${x.pushErr?` (${esc(x.pushErr)})`:""} <button type="button" class="testbtn ghost small" data-uapush="${escA(x.id)}">${L("Jetzt hochladen","Upload now")}</button>`:esc(r.m.join(", "))+` <button type="button" class="testbtn ghost small" data-uaedit="${escA(x.id)}">✎ ${L("Ergänzen","Complete")}</button>`}</li>`).join("")}</ul>
     ${L0.some(o=>o.r.ok)?`<button type="button" class="testbtn ghost small" data-uapush="">${L("Alle vollständigen hochladen","Upload all complete ones")}</button>`:""}</details>`; }
 function umFeatHTML(r){ if(!DRO.ok || !r.uid) return ""; const on=r.account==="host289" || (roleOf(r.uid).features||[]).includes("nutrition");
   return `<label class="umfeat"><input type="checkbox" data-ufeat="${escA(r.uid)}"${on?" checked":""}${r.account==="host289"?" disabled":""}> ${L("Ernährungsprotokoll","Nutrition log")}</label>`; }
@@ -7031,7 +7031,7 @@ async function usersSaveMeta(){ try{ await sbReady(); await sbFetch("/rest/v1/us
 async function usersEnter(){ ["spPage","evPage","qkPage","modeSoon","athPage","mePage"].forEach(k=>{ const e=$(k); if(e) e.hidden=true; }); const pg=$("usersPage"); pg.hidden=false;
   pg.innerHTML=`<h2 class="big">${L("Nutzende Personen","Users")}</h2><p class="hint">${L("Wird geladen …","Loading …")}</p>`;
   if(!STORE.online()){ pg.innerHTML=`<h2 class="big">${L("Nutzende Personen","Users")}</h2><div class="card evnote"><p>${L("Dafür musst du online angemeldet sein.","You need to be signed in online for this.")}</p></div>`; return; }
-  await Promise.all([usersLoad(), devClubsLoad()]); await devRolesLoad(); usersList(); }
+  await Promise.all([usersLoad(), devClubsLoad(), persSync().catch(()=>{})]); await devRolesLoad(); usersList(); }
 function usersList(){ const pg=$("usersPage"); if(!pg || appMode!=="users") return; const M=UM.meta, orgs=M.orgs||[];
   const rel=iso=>{ if(!iso) return L("noch nie angemeldet","never signed in"); const d=(Date.now()-Date.parse(iso))/864e5; return fmtDate(iso)+" ("+(d<1?L("heute","today"):L(`vor ${Math.round(d)} Tagen`,`${Math.round(d)} days ago`))+")"; };
   const rows=UM.rows.slice().sort((a,b)=>Date.parse(b.lastUsed||0)-Date.parse(a.lastUsed||0)), onlyMe = rows.length<=1;
@@ -7048,6 +7048,7 @@ function usersList(){ const pg=$("usersPage"); if(!pg || appMode!=="users") retu
           <p class="umath"><b>${L("Angelegte Athlet*innen","Athletes created")}:</b> ${(r.athletes||[]).length?(r.athletes||[]).map(esc).join(", "):"–"}</p></td></tr>`:""}`; }).join("")}</tbody></table></div>
     ${umAthDiagHTML()}${devClubsHTML()}`;
   devClubsBind(pg);
+  pg.querySelectorAll("[data-uaedit]").forEach(b=>b.onclick=()=>{ const x=PERS.get().list.find(q=>q.id===b.dataset.uaedit); if(!x) return; if((x.sport||"swim")!==sport && typeof setSport==="function") setSport(x.sport||"swim"); ATH.open=x.id; ATH.edit=x.id; setMode("ath"); });
   pg.querySelectorAll("[data-uapush]").forEach(b=>b.onclick=async()=>{ b.disabled=true; b.textContent=L("Wird hochgeladen …","Uploading …"); const id=b.dataset.uapush;
     if(id) await clubAthPush(id); else { for(const x of PERS.get().list) if(umAthMiss(x).ok) await clubAthPush(x.id); } await devRolesLoad(); usersList(); });
   pg.querySelectorAll("[data-ufeat]").forEach(i=>i.onchange=async()=>{ const r=UM.rows.find(q=>q.uid===i.dataset.ufeat); if(!r) return; const cur=(roleOf(r.uid).features||[]).filter(f=>f!=="nutrition"), f=i.checked?cur.concat(["nutrition"]):cur;
