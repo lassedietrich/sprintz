@@ -8567,7 +8567,9 @@ const FEAT={ key:()=>"sprintz-feat-"+(USER||""), get(){ try{ return JSON.parse(l
 const nutOn=()=>!!USER && (USER==="host289" || (FEAT.get().f||[]).includes("nutrition"));
 async function featLoad(){ if(!USER || !STORE.online() || !SESS || !SESS.uid || !navigator.onLine) return;
   try{ await sbReady(); const r=await sbFetch(`/rest/v1/account_roles?select=features,athlete,athlete_ids&user_id=eq.${SESS.uid}`), x=(r&&r[0])||{}, o={f:x.features||[], ids:x.athlete?(x.athlete_ids||[]):[], ok:true}, old=JSON.stringify(FEAT.get());
-    if(old!==JSON.stringify(o)){ FEAT.set(o); if(typeof coachUI==="function") coachUI(); if(appMode==="nutri") nutRender(); } }
+    if(old!==JSON.stringify(o)){ FEAT.set(o); if(typeof coachUI==="function") coachUI(); if(appMode==="nutri") nutRender(); }
+    // Einträge, die noch nicht hochgeladen sind (offline, Einrichtung fehlte, noch nicht freigeschaltet), beim Start nachreichen – nicht erst beim Öffnen des Protokolls
+    if(nutOn() && (NUT.get().dirty||[]).length) nutSyncSoon(); }
   catch(e){ /* Spalte fehlt noch (Einrichtung) oder offline: Stand auf dem Gerät behalten */ } }
 setTimeout(()=>featLoad(), 3000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") featLoad(); });
 
@@ -8830,6 +8832,23 @@ create table if not exists public.nutrition_logs(
   updated_at timestamptz not null default now());
 create index if not exists nutrition_logs_user on public.nutrition_logs (user_id, day);
 create index if not exists nutrition_logs_ath on public.nutrition_logs using gin (athlete_ids);
+-- Verknüpfung kommt immer vom Server: athlete_ids einer Zeile = aktuelle Verknüpfung des Kontos (account_roles).
+-- So sehen Trainer*innen auch Tage, die vor dem Verbinden eingetragen wurden, und ein veralteter Stand auf dem Handy kann nichts überschreiben.
+create or replace function public.sprintz_nutri_ids() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  new.athlete_ids := coalesce((select case when r.athlete then r.athlete_ids end from account_roles r where r.user_id = new.user_id), '{}');
+  return new;
+end $$;
+drop trigger if exists sprintz_nutri_ids on public.nutrition_logs;
+create trigger sprintz_nutri_ids before insert or update on public.nutrition_logs for each row execute function public.sprintz_nutri_ids();
+create or replace function public.sprintz_nutri_relink() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  update nutrition_logs set athlete_ids = case when new.athlete then coalesce(new.athlete_ids, '{}') else '{}' end where user_id = new.user_id;
+  return new;
+end $$;
+drop trigger if exists sprintz_nutri_relink on public.account_roles;
+create trigger sprintz_nutri_relink after insert or update of athlete, athlete_ids on public.account_roles for each row execute function public.sprintz_nutri_relink();
+update public.nutrition_logs n set athlete_ids = coalesce((select case when r.athlete then r.athlete_ids end from public.account_roles r where r.user_id = n.user_id), '{}');
 create or replace function public.sprintz_coach_of(ids uuid[]) returns boolean language sql stable security definer set search_path = public as $$
   select exists(select 1 from club_athletes a where a.id = any(ids) and public.sprintz_club_coach(a.club_id)) $$;
 revoke all on function public.sprintz_has_feature(text), public.sprintz_dev_set_features(uuid, text, text[]), public.sprintz_coach_of(uuid[]) from public, anon;
