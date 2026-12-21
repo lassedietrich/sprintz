@@ -8655,7 +8655,7 @@ function nutForm(k, x){ const D=NUT.d(NUT.day), ed=!!x; x=x||{};
   let body="";
   if(k==="meal"||k==="snack") body=time+fld("nfX",what,x.x,{area:true, ph:L("z. B. 80 g Haferflocken, 200 ml Milch, 1 Banane","e.g. 80 g oats, 200 ml milk, 1 banana")});
   else if(k==="drink") body=time+fld("nfX",L("Getränk","Drink"),x.x,{ph:L("z. B. Wasser","e.g. water"), max:60})+`<div class="nutchips" data-nfill="nfX">${[L("Wasser","Water"),L("Tee","Tea"),L("Kaffee","Coffee"),L("Saftschorle","Juice spritzer"),L("Sportgetränk","Sports drink"),L("Milch","Milk")].map(s=>`<button type="button">${esc(s)}</button>`).join("")}</div>`
-      +fld("nfMl",L("Menge (ml)","Amount (ml)"),x.ml,{type:"number", im:"numeric"})+`<div class="nutchips" data-nfill="nfMl">${[150,200,250,330,500,750].map(s=>`<button type="button">${s}</button>`).join("")}</div>`;
+      +fld("nfMl",L("Menge (ml)","Amount (ml)"),x.ml,{type:"number", im:"numeric"})+`<div class="nutchips" data-nfill="nfMl">${[150,200,250,330,500,750,1000,1250,1500].map(s=>`<button type="button" data-v="${s}">${s<1000?s:(s/1000).toLocaleString(LANG)+" l"}</button>`).join("")}</div>`;
   else if(k==="train"){ const p=x.pre||{}, m=x.mid||{}, q=x.post||{};
     body=time+fld("nfC",L("Trainingsinhalt","Training content"),x.c,{ph:L("z. B. Schwimmen GA1, Sprints","e.g. swimming, endurance, sprints"), max:120})+fld("nfD",L("Dauer / Umfang","Duration / volume"),x.d,{ph:L("z. B. 90 min / 4,5 km","e.g. 90 min / 4.5 km"), max:60})
       +`<h4 class="nuth">${L("Davor","Before")}</h4>`+fld("nfPw",L("Wann vor der Einheit","When before the session"),p.w,{ph:L("z. B. 60 min vorher","e.g. 60 min before"), max:60})+fld("nfPx",what,p.x,{area:true, rows:2})
@@ -8669,7 +8669,7 @@ function nutForm(k, x){ const D=NUT.d(NUT.day), ed=!!x; x=x||{};
     <p class="hint" style="margin:0">${esc(nutDayLab(NUT.day))}</p><div class="nutform">${body}</div>
     <div class="testrow"><button type="button" class="testbtn" id="nfOk">${L("Speichern","Save")}</button>${del?`<button type="button" class="testbtn ghost" id="nfDel">${L("Löschen","Delete")}</button>`:""}</div>`);
   d.querySelector("[data-nux]").onclick=()=>{ d.hidden=true; };
-  d.querySelectorAll("[data-nfill]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{ $(g.dataset.nfill).value=b.textContent; }));
+  d.querySelectorAll("[data-nfill]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{ $(g.dataset.nfill).value=b.dataset.v||b.textContent; }));
   const SC={}; d.querySelectorAll("[data-nsc]").forEach(g=>{ const cur=g.querySelector('[aria-pressed="true"]'); SC[g.dataset.nsc]=cur?+cur.dataset.v:null;
     g.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const v=+b.dataset.v, on=SC[g.dataset.nsc]!==v; SC[g.dataset.nsc]=on?v:null; g.querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",String(on&&c===b))); }); });
   const v=id=>{ const e=$(id); return e?e.value.trim():""; };
