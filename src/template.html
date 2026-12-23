@@ -333,6 +333,7 @@ body.menu-open #drawerBg{opacity:1;pointer-events:auto}
 .moodbox{border:1px solid var(--line);border-left:4px solid var(--muted);background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 14px;line-height:1.45}.moodbox p{margin:4px 0 0}.moodbox.warn{border-left-color:var(--signal)}
 .moodfig{margin:0 0 12px}.moodline{fill:none;stroke:var(--accent);stroke-width:2}.moodbase{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}.moodpt{cursor:pointer;outline:none}.moodpt .dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}.moodpt:hover .dot,.moodpt:focus-visible .dot,.moodpt.cur .dot{stroke:var(--fg)}
 .moodinfo a{color:var(--accent)}.moodinfo summary{cursor:pointer;font-weight:600;padding:6px 0}.moodinfo p,.moodinfo ul{margin:6px 0;line-height:1.5;font-size:.93rem}.moodinfo ul{padding-left:1.2em}
+.moodgear{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--accent);cursor:pointer}.moodco{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:4px 12px 8px}.moodco legend{font-weight:600;padding:0 4px}.moodco legend small{font-weight:400;color:var(--muted)}
 .moodsec{margin:0 0 14px}.moodsec h3{margin:0 0 6px;font-size:1.05rem}.moodsec p{margin:0 0 8px;line-height:1.5}.moodshare{display:flex;align-items:center;gap:8px;min-height:36px}
 .moodgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.moodgrid li{display:flex;flex-direction:column;align-items:center;min-height:46px;padding:4px 0;border:1px solid var(--line);border-radius:8px;background:var(--soft)}.moodgrid small{font-size:.68rem;color:var(--muted)}.moodgrid b{font-size:1.1rem;line-height:1.3}.moodgrid .t-worse{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}.moodsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .moodsh{display:flex;flex-direction:column;gap:10px}.moodsh>div{display:flex;flex-direction:column;gap:3px;font-size:.93rem}
@@ -8587,7 +8588,7 @@ async function featLoad(){ if(!USER || !STORE.online() || !SESS || !SESS.uid || 
   try{ await sbReady(); const r=await sbFetch(`/rest/v1/account_roles?select=features,athlete,athlete_ids&user_id=eq.${SESS.uid}`), x=(r&&r[0])||{}, o={f:x.features||[], ids:x.athlete?(x.athlete_ids||[]):[], ok:true}, old=JSON.stringify(FEAT.get());
     if(old!==JSON.stringify(o)){ FEAT.set(o); if(typeof coachUI==="function") coachUI(); if(appMode==="nutri") nutRender(); }
     // Einträge, die noch nicht hochgeladen sind (offline, Einrichtung fehlte, noch nicht freigeschaltet), beim Start nachreichen – nicht erst beim Öffnen des Protokolls
-    if(nutOn() && (NUT.get().dirty||[]).length) nutSyncSoon(); if(jourOn() && moodDirty(MOOD.get()).length) moodSyncSoon(); }
+    if(nutOn() && (NUT.get().dirty||[]).length) nutSyncSoon(); if(jourOn() && (moodDirty(MOOD.get()).length || MOOD.get().accDirty)) moodSyncSoon(); }
   catch(e){ /* Spalte fehlt noch (Einrichtung) oder offline: Stand auf dem Gerät behalten */ } }
 setTimeout(()=>featLoad(), 3000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") featLoad(); });
 
@@ -8644,7 +8645,7 @@ function nutItemHTML(x,D){ const K=NUTK[x.k]||NUTK.meal; let t="", b="";
 function nutRender(){ const P=$("nutPage"); if(!P || appMode!=="nutri") return; if(!NUT.day) NUT.day=nutToday();
   const D=NUT.d(NUT.day), it=nutSort(D.it), ml=nutMl(D), today=NUT.day===nutToday(), sl=nutSlTxt(D.sl), jour=jourOn(), mood=jour && JR.view==="mood", view=v=>{ JR.view=v; nutRender(); scrollTo(0,0); };
   if(jour && JR.view==="home"){ P.innerHTML=jourHomeHTML(); P.querySelectorAll("[data-jt]").forEach(b=>b.onclick=()=>view(b.dataset.jt)); return; }
-  P.innerHTML=`${jour?`<button type="button" class="jback" id="jBack">‹ Journaling</button>`:""}<div class="nuthead"><h2>${mood?L("Befindlichkeit","Mood"):L("Ernährungsprotokoll","Nutrition log")}</h2>${mood?"":`<button type="button" class="testbtn ghost small" id="nutPdf">⤓ PDF</button>`}</div>
+  P.innerHTML=`${jour?`<button type="button" class="jback" id="jBack">‹ Journaling</button>`:""}<div class="nuthead"><h2>${mood?L("Befindlichkeit","Mood"):L("Ernährungsprotokoll","Nutrition log")}</h2>${mood?`<button type="button" class="moodgear" id="moodSet" aria-label="${escA(L("Einstellungen","Settings"))}" title="${escA(L("Einstellungen","Settings"))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.700 1.700 0 0 0 .3 1.800l.1.1a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.1a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.1a1.700 1.700 0 0 0 1.800.3h.1a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.1a1.700 1.700 0 0 0-.3 1.800v.1a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></svg></button>`:`<button type="button" class="testbtn ghost small" id="nutPdf">⤓ PDF</button>`}</div>
     <div class="nutday"><button type="button" class="nutnav" id="nutPrev" aria-label="${escA(L("Vorheriger Tag","Previous day"))}">‹</button>
       <label class="nutdl"><span>${esc(nutDayLab(NUT.day))}</span><input type="date" id="nutDate" value="${NUT.day}" aria-label="${escA(L("Datum","Date"))}"></label>
       <button type="button" class="nutnav" id="nutNext" aria-label="${escA(L("Nächster Tag","Next day"))}">›</button>${today?"":`<button type="button" class="testbtn ghost small" id="nutToday">${L("Heute","Today")}</button>`}</div>
@@ -8776,15 +8777,11 @@ function moodHTML(day,D){ const days=MOOD.get().days, E=days[day], T=moodState(d
   else prof=future?`<p class="hint nutempty">${L("Für kommende Tage kannst du noch nichts eintragen.","You can't enter anything for future days yet.")}</p>`
     :`<div class="moodempty"><p>${L("Zwölf kurze Aussagen dazu, wie es dir in den letzten 24 Stunden ging. Am besten füllst du sie immer zur gleichen Tageszeit aus, zum Beispiel morgens vor dem Training.","Twelve short statements about how you felt over the last 24 hours. It's best to fill them in at the same time of day, for example in the morning before training.")}</p><button type="button" class="testbtn" id="moodGo">${L("Befindlichkeit eintragen","Enter mood")}</button></div>`;
   const src=(u,t)=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`;
-  const tr=nutSort(D.it).filter(x=>x.k==="train"), sh=MOOD.get().share||{};
+  const tr=nutSort(D.it).filter(x=>x.k==="train");
   const train=`<section class="moodsec"><h3>${L("Training","Training")}</h3>${tr.length?`<ol class="nutline">${tr.map(x=>nutItemHTML(x,D)).join("")}</ol>`:""}
-      <p class="hint">${L("Einheiten, die du hier einträgst, stehen auch im Ernährungsprotokoll und umgekehrt.","Sessions you enter here also appear in the nutrition log, and vice versa.")}</p><button type="button" class="testbtn ghost small" data-nuadd="train">+ ${L("Trainingseinheit eintragen","Add training session")}</button></section>`;
-  const share=`<section class="moodsec"><h3>${L("Was deine Trainer*innen sehen","What your coaches can see")}</h3>
-      <p>${L("Sie sehen für jeden Tag mit Eintrag nur einen Trend: auffällig, stabil oder besser. Deine Antworten auf die einzelnen Aussagen bleiben auf diesem Gerät. Löschst du die Browserdaten, sind sie weg. Das Ernährungsprotokoll mit den Trainingseinheiten sehen sie wie bisher.","For each day with an entry they only see a trend: noticeable, stable or better. Your answers to the individual statements stay on this device. If you clear your browser data, they are gone. They can see the nutrition log with the training sessions as before.")}</p>
-      <p>${L("Du kannst zusätzlich freigeben:","You can also share:")}</p>
-      ${[["s",L("Gesamtwert","Total score")],["k",L("Werte der sechs Bereiche","Scores of the six areas")],["n",L("Notizen","Notes")]].map(([k,l])=>`<label class="moodshare"><input type="checkbox" data-msh="${k}"${sh[k]?" checked":""}> ${l}</label>`).join("")}
-      <p class="hint">${L("Die Freigabe gilt für alle Einträge auf diesem Gerät. Nimmst du sie zurück, werden die Werte auch online gelöscht.","Sharing applies to all entries on this device. If you withdraw it, the values are deleted online too.")}</p><p class="hint" id="moodSt" aria-live="polite"></p></section>`;
-  return `${prof}${future?"":box}${train}${moodChart(days,day,T.bm)}${share}
+      <button type="button" class="testbtn ghost small" data-nuadd="train">+ ${L("Trainingseinheit eintragen","Add training session")}</button></section>`;
+  return `${prof}${future?"":box}${train}${moodChart(days,day,T.bm)}
+    <p class="hint">🔒 ${L("Ohne deine Freigabe sehen Trainer*innen nur einen Trend. Das stellst du über das Zahnrad oben ein.","Unless you share more, coaches only see a trend. You can set this using the gear at the top.")}</p>
     <details class="moodinfo"><summary>${L("So funktioniert die Auswertung","How the evaluation works")}</summary>
       <p>${L("Die sechs Bereiche folgen dem Profile of Mood States (POMS), einem Fragebogen zur Stimmung. Die Aussagen sind eigene Formulierungen von Sprintz und nicht wissenschaftlich geprüft. Mit Normwerten des POMS darfst du die Ergebnisse deshalb nicht vergleichen.","The six areas follow the Profile of Mood States (POMS), a mood questionnaire. The statements are Sprintz's own wording and have not been scientifically validated, so don't compare the results with POMS norms.")}</p>
       <p>${L("Der Gesamtwert ist die Summe der fünf belastenden Bereiche minus Tatkraft. Ein Hinweis erscheint, wenn dein Mittel der letzten sieben Tage mindestens vier Punkte und mehr als deine übliche Schwankung über den vier Wochen davor liegt. Er erscheint auch, wenn deine Ermüdung dreimal hintereinander höher ist als deine Tatkraft. Diese Grenzen hat Sprintz festgelegt, sie stammen nicht aus einer Studie.","The total score is the sum of the five negative areas minus vigour. A notice appears when your average for the last seven days is at least four points, and more than your usual variation, above the four weeks before. It also appears when your fatigue is higher than your vigour three times in a row. Sprintz set these limits; they don't come from a study.")}</p>
@@ -8793,22 +8790,32 @@ function moodHTML(day,D){ const days=MOOD.get().days, E=days[day], T=moodState(d
 // Trend für Trainer*innen: „worse“ (auffällig), „stable“, „better“ oder „few“ (noch kein Vergleich)
 const moodTrend=T=>T.st==="up"||T.st==="inv"?"worse":T.diff==null?"few":T.diff<=-4&&-T.diff>T.sd?"better":"stable";
 /* Abgleich: Hochgeladen wird je Tag nur der Trend, dazu ausschließlich, was freigegeben ist (share: s = Gesamtwert, k = Bereiche, n = Notiz).
-   Nicht Freigegebenes verlässt das Gerät nie; beim Zurücknehmen wird die Zeile ohne die Werte neu geschrieben. */
+   Wer was sieht, steht je Trainer*in in o.acc = {Konto-ID: {s,k,n}} und in Supabase (mood_settings). Trainer*innen lesen nur über
+   sprintz_mood_for, das je Konto filtert. Hochgeladen wird ein Wert nur, wenn ihn mindestens eine Person sehen darf. */
+const MOODF=["s","k","n"], moodShare=o=>Object.fromEntries(MOODF.map(f=>[f, Object.values(o.acc||{}).some(a=>a&&a[f]===true)]));
+const moodMarkAll=o=>{ o.dirty=[...new Set([...moodDirty(o), ...Object.keys(o.days)])]; o.rev=(o.rev||0)+1; };
+// Freigaben abgleichen: eigene Änderung zuerst hochladen, sonst den Stand vom Server übernehmen (anderes Gerät)
+async function moodAcc(uid,key){ const o=MOOD.get();
+  if(o.accDirty){ const v=o.accDirty; await sbFetch("/rest/v1/mood_settings?on_conflict=user_id",{method:"POST", headers:{Prefer:"resolution=merge-duplicates,return=minimal"}, body:{user_id:uid, coaches:o.acc||{}, updated_at:new Date().toISOString()}});
+    if(MOOD.key()===key){ const o2=MOOD.get(); if(o2.accDirty===v){ delete o2.accDirty; MOOD.put(o2); } } }
+  else { const q=await sbFetch(`/rest/v1/mood_settings?select=coaches&user_id=eq.${uid}`), acc=(q&&q[0]&&q[0].coaches)||{};
+    if(MOOD.key()===key){ const o2=MOOD.get(); if(!o2.accDirty && JSON.stringify(o2.acc||{})!==JSON.stringify(acc)){ const a=JSON.stringify(moodShare(o2)); o2.acc=acc; if(JSON.stringify(moodShare(o2))!==a) moodMarkAll(o2); MOOD.put(o2); } } }
+  MOOD.pulled=key; }
 const moodDirty=o=>o.dirty||Object.keys(o.days);
 // Ein Eintrag verändert auch den Vergleich der folgenden 34 Tage
 function moodMark(o,day){ const to=nutShift(day,34); o.dirty=[...new Set([...moodDirty(o), day, ...Object.keys(o.days).filter(d=>d>day && d<=to)])]; o.rev=(o.rev||0)+1; }
 let moodT=null, moodBusy=false; const moodSyncSoon=()=>{ clearTimeout(moodT); moodT=setTimeout(()=>moodSync(), 1200); };
 async function moodSync(){ if(!jourOn()) return; if(moodBusy){ moodSyncSoon(); return; } if(!STORE.online() || !SESS || !SESS.uid || !navigator.onLine){ MOOD.st="local"; moodStatus(); return; }
   moodBusy=true; const uid=SESS.uid, key=MOOD.key();
-  try{ await sbReady(); const o=MOOD.get(), dirty=moodDirty(o), sh=o.share||{}, up=dirty.filter(d=>o.days[d]), del=dirty.filter(d=>!o.days[d]);
+  try{ await sbReady(); await moodAcc(uid,key); if(MOOD.key()!==key) return; const o=MOOD.get(), dirty=moodDirty(o), sh=moodShare(o), up=dirty.filter(d=>o.days[d]), del=dirty.filter(d=>!o.days[d]);
     if(up.length) await sbFetch("/rest/v1/mood_trends?on_conflict=user_id,day",{method:"POST", headers:{Prefer:"resolution=merge-duplicates,return=minimal"}, body:up.map(d=>{ const E=o.days[d], s=moodSc(E.a), data={}; if(sh.s) data.s=s.sum; if(sh.k) data.k=Object.fromEntries(MOODK.map(k=>[k,s[k]])); if(sh.n && E.n) data.n=E.n;
       return {user_id:uid, account:USER, day:d, trend:moodTrend(moodState(o.days,d)), data, updated_at:new Date().toISOString()}; })});
     if(del.length) await sbFetch(`/rest/v1/mood_trends?user_id=eq.${uid}&day=in.(${del.join(",")})`,{method:"DELETE"});
     // Wurde inzwischen etwas geändert oder das Konto gewechselt, bleibt die Liste stehen und wird erneut übertragen
-    if(MOOD.key()===key){ const o2=MOOD.get(); if((o2.rev||0)===(o.rev||0)){ o2.dirty=[]; MOOD.put(o2); MOOD.st=(FEAT.get().ids||[]).length?"coach":"own"; } else moodSyncSoon(); } }
+    if(MOOD.key()===key){ const o2=MOOD.get(); if((o2.rev||0)===(o.rev||0)){ o2.dirty=[]; MOOD.put(o2); MOOD.st=(FEAT.get().ids||[]).length?"coach":"own"; } else moodSyncSoon(); if(MOOD.get().accDirty) moodSyncSoon(); } }
   catch(e){ MOOD.st=(e.code==="42P01"||e.code==="PGRST205"||e.status===404)?"setup":(e.code==="42501"||/row-level|permission/i.test(e.message||""))?"denied":"local"; }
   finally{ moodBusy=false; } moodStatus(); }
-function moodStatus(){ const e=$("moodSt"); if(!e) return; const o=MOOD.get(), n=moodDirty(o).length; if(!n && !Object.keys(o.days).length){ e.textContent=""; return; }
+function moodStatus(){ const e=$("moodSt"); if(!e) return; const o=MOOD.get(), n=moodDirty(o).length+(o.accDirty?1:0); if(!n && !Object.keys(o.days).length){ e.textContent=""; return; }
   e.textContent = !n && MOOD.st!=="own" && (FEAT.get().ids||[]).length ? "✓ "+L("Der Trend ist für deine Trainer*innen gespeichert.","The trend is saved for your coaches.")
     : !n ? "✓ "+L("Der Trend ist in deinem Konto gespeichert. Dein Konto ist noch nicht mit deinem Eintrag im Verein verbunden, deshalb sehen deine Trainer*innen ihn noch nicht.","The trend is saved in your account. Your account isn't linked to your entry in the club yet, so your coaches can't see it yet.")
     : MOOD.st==="setup" ? L("Der Trend wird noch nicht übertragen, weil der Online-Speicher dafür noch nicht eingerichtet ist.","The trend isn't being transferred yet because online storage for it hasn't been set up.")
@@ -8819,7 +8826,7 @@ const MOODT={worse:["⚠",()=>L("auffällig","noticeable")], stable:["→",()=>L
 async function moodCoachDlg(x){ const ids=persCids(x); if(!ids.length) return; const head=`<div class="cmhead"><h3 style="margin:0">${L("Befindlichkeit","Mood")}: ${esc(persName(x))}</h3><button type="button" class="dclose" data-nux aria-label="${escA(L("Schließen","Close"))}">×</button></div>`;
   const d=nutDlgBox(head+`<p class="hint">${L("Wird geladen …","Loading …")}</p>`), show=h=>{ d.querySelector(".dlgbox").innerHTML=head+h; d.querySelector("[data-nux]").onclick=()=>{ d.hidden=true; }; }; d.querySelector("[data-nux]").onclick=()=>{ d.hidden=true; };
   const today=nutToday(), from=nutShift(today,-34); let rows;
-  try{ await sbReady(); rows=await sbFetch(`/rest/v1/mood_trends?select=day,trend,data,updated_at&athlete_ids=ov.%7B${ids.map(encodeURIComponent).join(",")}%7D&day=gte.${from}&day=lte.${today}&order=day.desc,updated_at.asc`)||[]; }
+  try{ await sbReady(); rows=await sbFetch("/rest/v1/rpc/sprintz_mood_for",{method:"POST", body:{p_ids:ids, p_from:from}})||[]; rows.sort((a,b)=>String(a.updated_at).localeCompare(String(b.updated_at))); }
   catch(e){ const setup=e.code==="42P01"||e.code==="PGRST205"||e.status===404; show(`<p class="everr">${setup?L("Der Online-Speicher für die Befindlichkeit ist in Supabase noch nicht eingerichtet (Entwicklermodus → Supabase-Einrichtung).","Online storage for mood isn't set up in Supabase yet (developer mode → Supabase setup)."):L("Der Trend ließ sich gerade nicht laden. Bist du online angemeldet?","The trend couldn't be loaded right now. Are you signed in online?")}</p>`); return; }
   const by={}; rows.forEach(r=>{ if(MOODT[r.trend]) by[r.day]=r; }); const list=Object.values(by).sort((a,b)=>b.day.localeCompare(a.day)), last=list[0], sd=s=>nutDate(s).toLocaleDateString(L("de-DE","en-GB"),{day:"2-digit",month:"2-digit"});
   if(!last){ show(`<p class="hint">${L("Aus den letzten fünf Wochen gibt es keine Einträge.","There are no entries from the last five weeks.")}</p>`); return; }
@@ -8830,10 +8837,24 @@ async function moodCoachDlg(x){ const ids=persCids(x); if(!ids.length) return; c
     <p class="hint">${L("Verglichen werden die letzten sieben Tage mit den vier Wochen davor. „Auffällig“ heißt: deutlich schlechter als sonst oder dreimal hintereinander mehr Ermüdung als Tatkraft. Das ist ein Anlass für ein Gespräch, keine Diagnose.","The last seven days are compared with the four weeks before. “Noticeable” means clearly worse than usual, or more fatigue than vigour three times in a row. It's a reason to talk, not a diagnosis.")}</p>
     ${shared.length?`<h4 class="nuth">${L("Freigegebene Werte","Shared values")}</h4><div class="moodsh">${shared.map(r=>`<div><b>${esc(nutDayLab(r.day))}</b>${r.data.s!=null?`<span>${L("Gesamtwert","Total score")}: ${num(r.data.s)}</span>`:""}${r.data.k?`<span>${MOODK.map(k=>`${esc(moodKN(k))} ${num(r.data.k[k])}`).join(" · ")}</span>`:""}${r.data.n?`<span class="moodnote">${esc(String(r.data.n))}</span>`:""}</div>`).join("")}</div>`:`<p class="hint">${L("Einzelne Werte sind nicht freigegeben.","Individual values haven't been shared.")}</p>`}`); }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-amood]"); if(!b || !jourOn()) return; const x=PERS.get().list.find(q=>q.id===b.dataset.amood); if(x) moodCoachDlg(x); });
-function moodWire(P,go){ moodStatus(); if(moodDirty(MOOD.get()).length) moodSyncSoon();
-  P.querySelectorAll("[data-msh]").forEach(i=>i.onchange=()=>{ const o=MOOD.get(); o.share=Object.assign({},o.share,{[i.dataset.msh]:i.checked}); o.dirty=[...new Set([...moodDirty(o), ...Object.keys(o.days)])]; o.rev=(o.rev||0)+1; if(MOOD.put(o)){ moodStatus(); moodSyncSoon(); } });
-   const b=$("moodGo"); if(b) b.onclick=()=>moodForm();
+function moodWire(P,go){ { const o=MOOD.get(); if(moodDirty(o).length || o.accDirty || MOOD.pulled!==MOOD.key()) moodSyncSoon(); } $("moodSet").onclick=()=>moodSetDlg();
+  const b=$("moodGo"); if(b) b.onclick=()=>moodForm();
   P.querySelectorAll("[data-mday]").forEach(g=>{ g.onclick=()=>go(g.dataset.mday); g.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(g.dataset.mday); } }; }); }
+// Einstellungen (Zahnrad): je Trainer*in festlegen, was zusätzlich zum Trend sichtbar ist
+async function moodSetDlg(){ const d=nutDlgBox(`<div class="cmhead"><h3 style="margin:0">${L("Einstellungen","Settings")}</h3><button type="button" class="dclose" data-nux aria-label="${escA(L("Schließen","Close"))}">×</button></div>
+    <section class="moodsec"><h3>${L("Was deine Trainer*innen sehen","What your coaches can see")}</h3>
+    <p>${L("Alle Trainer*innen in deinem Verein sehen für jeden Tag mit Eintrag einen Trend: auffällig, stabil oder besser. Was sie darüber hinaus sehen, legst du für jede Person einzeln fest.","All coaches in your club see a trend for each day with an entry: noticeable, stable or better. You decide for each person what else they can see.")}</p>
+    <div id="moodCo"><p class="hint">${L("Wird geladen …","Loading …")}</p></div><p class="hint" id="moodSt" aria-live="polite"></p></section>
+    <section class="moodsec"><h3>${L("Deine Daten","Your data")}</h3><p>${L("Deine Antworten auf die einzelnen Aussagen bleiben auf diesem Gerät. Löschst du die Browserdaten, sind sie weg. Das Ernährungsprotokoll mit den Trainingseinheiten sehen deine Trainer*innen unabhängig davon.","Your answers to the individual statements stay on this device. If you clear your browser data, they are gone. Your coaches can see the nutrition log with the training sessions regardless of this.")}</p></section>`);
+  d.querySelector("[data-nux]").onclick=()=>{ d.hidden=true; }; moodStatus(); const box=$("moodCo"), key=MOOD.key(); let list;
+  try{ if(!STORE.online() || !SESS || !SESS.uid || !navigator.onLine){ const e=new Error("net"); e.net=true; throw e; } await sbReady(); await moodAcc(SESS.uid,key); list=await sbFetch("/rest/v1/rpc/sprintz_my_coaches",{method:"POST", body:{}})||[]; }
+  catch(e){ if(!box.isConnected) return; box.innerHTML=`<p class="everr">${e.code==="42P01"||e.code==="PGRST202"||e.code==="PGRST205"||e.status===404?L("Freigaben sind noch nicht möglich, weil der Online-Speicher dafür noch nicht eingerichtet ist.","Sharing isn't possible yet because online storage for it hasn't been set up."):L("Deine Trainer*innen ließen sich gerade nicht laden. Bist du online angemeldet?","Your coaches couldn't be loaded right now. Are you signed in online?")}</p>`; return; }
+  if(!box.isConnected || MOOD.key()!==key) return; const acc=MOOD.get().acc||{};
+  box.innerHTML=list.length?list.map(c=>`<fieldset class="moodco"><legend>${esc(c.account||L("Ohne Namen","No name"))}${c.clubs?` <small>${esc(c.clubs)}</small>`:""}</legend>
+      ${[["s",L("Gesamtwert","Total score")],["k",L("Werte der sechs Bereiche","Scores of the six areas")],["n",L("Notizen","Notes")]].map(([f,l])=>`<label class="moodshare"><input type="checkbox" data-mco="${escA(c.user_id)}" data-mf="${f}"${(acc[c.user_id]||{})[f]===true?" checked":""}> ${l}</label>`).join("")}</fieldset>`).join("")
+    :`<p class="hint">${L("Es gibt noch keine Trainer*innen, die deine Einträge sehen können. Dafür muss dein Konto mit deinem Eintrag im Verein verbunden sein.","There are no coaches yet who can see your entries. For that, your account must be linked to your entry in the club.")}</p>`;
+  box.querySelectorAll("[data-mco]").forEach(i=>i.onchange=()=>{ const o=MOOD.get(), a=JSON.stringify(moodShare(o)), id=i.dataset.mco; o.acc=Object.assign({},o.acc,{[id]:Object.assign({},(o.acc||{})[id],{[i.dataset.mf]:i.checked})}); o.accDirty=Date.now()+Math.random();
+    if(JSON.stringify(moodShare(o))!==a) moodMarkAll(o); if(MOOD.put(o)){ moodStatus(); moodSyncSoon(); } else i.checked=!i.checked; }); moodStatus(); }
 function moodForm(){ const day=NUT.day, E=MOOD.get().days[day], A=E?E.a.slice():MOODQ.map(()=>null);
   const d=nutDlgBox(`<div class="cmhead"><h3 style="margin:0">${L("Wie ging es dir in den letzten 24 Stunden?","How did you feel over the last 24 hours?")}</h3><button type="button" class="dclose" data-nux aria-label="${escA(L("Schließen","Close"))}">×</button></div>
     <p class="hint" style="margin:0">${esc(nutDayLab(day))}<br>${[0,1,2,3,4].map(n=>`${n} = ${moodAL(n)}`).join(", ")}</p>
@@ -9030,6 +9051,7 @@ drop policy if exists "Ernährung löschen" on public.nutrition_logs;
 create policy "Ernährung löschen" on public.nutrition_logs for delete to authenticated using (user_id = auth.uid());
 grant select, insert, update, delete on public.nutrition_logs to authenticated;
 -- Befindlichkeit: je Tag nur der Trend, in data nur, was die Person selbst freigibt. Die einzelnen Antworten bleiben auf dem Gerät.
+-- Die Tabelle liest nur die Person selbst. Trainer*innen bekommen über sprintz_mood_for den Trend und genau die Werte, die für ihr Konto freigegeben sind.
 create table if not exists public.mood_trends(
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   day date not null, account text, athlete_ids uuid[] not null default '{}',
@@ -9047,7 +9069,7 @@ drop trigger if exists sprintz_mood_relink on public.account_roles;
 create trigger sprintz_mood_relink after insert or update of athlete, athlete_ids on public.account_roles for each row execute function public.sprintz_mood_relink();
 alter table public.mood_trends enable row level security;
 drop policy if exists "Befindlichkeit lesen" on public.mood_trends;
-create policy "Befindlichkeit lesen" on public.mood_trends for select to authenticated using (user_id = auth.uid() or public.sprintz_coach_of(athlete_ids));
+create policy "Befindlichkeit lesen" on public.mood_trends for select to authenticated using (user_id = auth.uid());
 drop policy if exists "Befindlichkeit eintragen" on public.mood_trends;
 create policy "Befindlichkeit eintragen" on public.mood_trends for insert to authenticated with check (user_id = auth.uid() and public.sprintz_has_feature('nutrition'));
 drop policy if exists "Befindlichkeit ändern" on public.mood_trends;
@@ -9055,14 +9077,43 @@ create policy "Befindlichkeit ändern" on public.mood_trends for update to authe
 drop policy if exists "Befindlichkeit löschen" on public.mood_trends;
 create policy "Befindlichkeit löschen" on public.mood_trends for delete to authenticated using (user_id = auth.uid());
 revoke all on public.mood_trends from anon;
-grant select, insert, update, delete on public.mood_trends to authenticated;`
+grant select, insert, update, delete on public.mood_trends to authenticated;
+-- Freigaben je Trainer*in: {"<Konto-ID>": {"s": Gesamtwert, "k": Bereiche, "n": Notizen}}
+create table if not exists public.mood_settings(
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  coaches jsonb not null default '{}'::jsonb, updated_at timestamptz not null default now());
+alter table public.mood_settings enable row level security;
+drop policy if exists "Freigaben lesen" on public.mood_settings;
+create policy "Freigaben lesen" on public.mood_settings for select to authenticated using (user_id = auth.uid());
+drop policy if exists "Freigaben anlegen" on public.mood_settings;
+create policy "Freigaben anlegen" on public.mood_settings for insert to authenticated with check (user_id = auth.uid() and public.sprintz_has_feature('nutrition'));
+drop policy if exists "Freigaben ändern" on public.mood_settings;
+create policy "Freigaben ändern" on public.mood_settings for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+revoke all on public.mood_settings from anon;
+grant select, insert, update on public.mood_settings to authenticated;
+-- Trainer*innen der Vereine, mit deren Athlet*in das eigene Konto verbunden ist
+create or replace function public.sprintz_my_coaches() returns table(user_id uuid, account text, clubs text) language sql stable security definer set search_path = public as $$
+  select m.user_id, max(m.account), string_agg(distinct c.name, ', ')
+    from club_members m join clubs c on c.id = m.club_id left join account_roles r on r.user_id = m.user_id
+    where m.role in ('admin','member') and coalesce(r.coach, true) and m.user_id <> auth.uid()
+      and m.club_id in (select a.club_id from club_athletes a where a.id = any(public.sprintz_my_athletes()))
+    group by m.user_id order by 2 $$;
+create or replace function public.sprintz_mood_for(p_ids uuid[], p_from date) returns table(day date, trend text, data jsonb, updated_at timestamptz) language sql stable security definer set search_path = public as $$
+  select t.day, t.trend,
+      (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) from jsonb_each(t.data) e
+        where e.key in ('s','k','n') and (s.coaches -> auth.uid()::text ->> e.key) = 'true'),
+      t.updated_at
+    from mood_trends t left join mood_settings s on s.user_id = t.user_id
+    where t.athlete_ids && p_ids and t.day >= p_from and public.sprintz_coach_of(t.athlete_ids) $$;
+revoke all on function public.sprintz_my_coaches(), public.sprintz_mood_for(uuid[], date) from public, anon;
+grant execute on function public.sprintz_my_coaches(), public.sprintz_mood_for(uuid[], date) to authenticated;`
 const SETUP_FN=[["sprintz_my_clubs",{}],["sprintz_my_codes",{}],["sprintz_club_search",{q:"zz"}],["sprintz_my_requests",{}],["sprintz_club_requests",{}],["sprintz_dev_clubs",{}],["sprintz_dev_roles",{}]];
 const SETUP_FN2=["sprintz_create_club","sprintz_join_club","sprintz_register","sprintz_request_join","sprintz_answer_request","sprintz_dev_member","sprintz_dev_create_club","sprintz_dev_set_role","sprintz_dev_athlete"];
 async function setupCheck(){ const out=[]; try{ await sbReady(); }catch(e){ return null; }
   // zuverlässig: die Datenbank selbst fragen; nur wenn die Prüffunktion noch fehlt, einzeln abtasten
-  try{ const have=new Set(await sbFetch("/rest/v1/rpc/sprintz_setup_status",{method:"POST", body:{}})||[]); const r=[...SETUP_FN.map(x=>x[0]), ...SETUP_FN2, "club_requests","bug_reports","account_roles","exercises","bucket:exercise-media","nutrition_logs","sprintz_dev_set_features","mood_trends"].map(n=>[n, have.has(n)]);
+  try{ const have=new Set(await sbFetch("/rest/v1/rpc/sprintz_setup_status",{method:"POST", body:{}})||[]); const r=[...SETUP_FN.map(x=>x[0]), ...SETUP_FN2, "club_requests","bug_reports","account_roles","exercises","bucket:exercise-media","nutrition_logs","sprintz_dev_set_features","mood_trends","mood_settings","sprintz_my_coaches","sprintz_mood_for"].map(n=>[n, have.has(n)]);
     // Leserechte auf den Tabellen (fehlen sie, meldet Supabase „permission denied“)
-    for(const t of ["club_athletes","club_results","club_members","account_roles","exercises","nutrition_logs","mood_trends"]){ try{ await sbFetch(`/rest/v1/${t}?select=*&limit=0`); r.push([L("Rechte: ","Rights: ")+t,true]); }catch(e){ r.push([L("Rechte: ","Rights: ")+t, !(e.code==="42501" || /permission denied/i.test(e.message||""))]); } }
+    for(const t of ["club_athletes","club_results","club_members","account_roles","exercises","nutrition_logs","mood_trends","mood_settings"]){ try{ await sbFetch(`/rest/v1/${t}?select=*&limit=0`); r.push([L("Rechte: ","Rights: ")+t,true]); }catch(e){ r.push([L("Rechte: ","Rights: ")+t, !(e.code==="42501" || /permission denied/i.test(e.message||""))]); } }
     return r; }catch(e){}
   // fehlt die Funktion ganz, meldet Supabase PGRST202 ohne Hinweis auf sie; mit falschen Angaben kommt ein Hinweis auf die vorhandene Funktion
   const probe=async(name,body)=>{ try{ await sbFetch("/rest/v1/rpc/"+name,{method:"POST", body}); return true; }catch(e){ if(e.code==="PGRST202"||e.status===404) return !!(e.hint && e.hint.includes(name+"(")); return true; } };
