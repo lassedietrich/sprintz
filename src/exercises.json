@@ -1,0 +1,3296 @@
+[
+ {
+  "id": "r-einarm-kraul",
+  "name": "Einarmiges Kraul",
+  "cat": [
+   "free",
+   "pull",
+   "breath",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst Kraul nur mit einem Arm, der andere Arm macht Pause. Variante A: Der Pausenarm liegt vorne gestreckt im Wasser. Variante B (schwerer): Der Pausenarm liegt hinten am Oberschenkel. Die Beine schlagen die ganze Zeit gleichmäßig weiter. Bei Variante A atmest du zur Seite des Zugarms, bei Variante B zur Seite des Pausenarms – so musst du auch ohne Stütze vorne sauber zur Seite rollen. Nach 25 m oder nach einigen Zügen wechselst du den Arm.",
+  "goal": "Du kannst dich ganz auf einen Arm konzentrieren: früh mit hohem Ellbogen Wasser fassen, mit Hand und Unterarm bis zur Hüfte nach hinten drücken und den Arm locker nach vorne zurückführen. Gleichzeitig lernst du, den Körper um die Längsachse zu drehen und zu atmen, ohne den Kopf anzuheben.",
+  "errors": "Der Körper knickt zur Seite ein und schlängelt.\nDer Kopf wird zum Atmen angehoben statt gedreht.\nDer Beinschlag hört auf, sobald der Arm zieht.\nDer Zug endet schon unter der Brust statt an der Hüfte.\nDer Pausenarm vorne sinkt ab oder kreuzt über die Körpermitte.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Danach schwimmst du 3 Züge links, 3 Züge rechts und 3 Züge ganze Lage. Fortgeschrittene nehmen Fingerpaddles. Schwimm zum Schluss immer ein Stück ganze Lage mit demselben Fokus, damit du das Gelernte in die richtige Bewegung übernimmst.",
+  "src": "Arellano, Domínguez-Castells & Pérez-Infantes (2010), Biomechanics and Medicine in Swimming XI; Gängige Trainingspraxis",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-abschlag",
+  "name": "Abschlagschwimmen",
+  "cat": [
+   "free",
+   "coord",
+   "pull"
+  ],
+  "level": [
+   "beg"
+  ],
+  "equip": [
+   "none",
+   "board"
+  ],
+  "desc": "Ein Arm bleibt vorne gestreckt liegen und wartet. Der andere Arm zieht, kommt über Wasser nach vorne zurück und „schlägt ab“ – er berührt kurz die wartende Hand. Erst dann beginnt der wartende Arm zu ziehen. Variante mit Brett: Ein Schwimmbrett wird vorne wie ein Staffelstab von einer Hand an die andere übergeben. Die Beine schlagen durchgehend weiter.",
+  "goal": "Für Einsteiger: lange, gestreckte Lage nach vorne, ein ruhiger Rhythmus und eine saubere Rückführung des Arms. Die Übung trennt die beiden Arme deutlich voneinander, sodass du jeden Zug einzeln spürst.",
+  "errors": "Der wartende Arm sinkt ab oder knickt im Handgelenk.\nDie Wartezeit wird zum Stillstand, weil die Beine aufhören.\nDer Kopf geht beim Atmen nach oben.\nWichtig für Trainer*innen: Im Sprint sollen sich die Arme überlappen (ein Arm zieht schon, bevor der andere fertig ist). Abschlag ist deshalb eine Einsteigerübung und sollte bei schnellen Schwimmer*innen nicht dauerhaft eingeschliffen werden.",
+  "prog": "Beginne mit Brett, danach ohne. Der nächste Schritt ist der „Dreiviertel-Abschlag“: Der wartende Arm startet schon, wenn die andere Hand am Kopf vorbeikommt. Zum Schluss schwimmst du die ganze Lage.",
+  "src": "Schnitzler, Seifert, Ernwein & Chollet (2008), Int J Sports Med 29, 480–487; Arellano, Domínguez-Castells & Pérez-Infantes (2010), Biomechanics and Medicine in Swimming XI",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "board"
+  ]
+ },
+ {
+  "id": "r-seitlage-wechsel",
+  "name": "Seitlage-Beinschlag-Wechsel (mit 3er-/5er-Rolle)",
+  "cat": [
+   "free",
+   "body",
+   "kick",
+   "coord",
+   "breath"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins",
+   "snork"
+  ],
+  "desc": "Du liegst auf der Seite: unterer Arm vorne gestreckt, oberer Arm hinten am Oberschenkel, die obere Schulter zeigt zur Decke. Das Gesicht ist im Wasser, zum Atmen drehst du nur den Kopf zur Seite. Du machst 6 Kraulbeinschläge, dann einen Armzug mit dem vorderen Arm und gleichzeitig führt der hintere Arm über Wasser nach vorne – dabei rollst du auf die andere Seite. Dort wieder 6 Beinschläge. Erweiterung 3er-/5er-Rolle: Statt eines Zuges machst du 3 (bzw. 5) Züge ganze Lage und gehst dann wieder in die Seitenlage. Durch die ungerade Zahl landest du automatisch auf der anderen Seite.",
+  "goal": "Eine stabile Seitenlage, eine Drehung, bei der Schultern und Hüfte zusammen rollen, und das Atmen zur Seite ohne Kopfheben. Mit der 3er-/5er-Rolle wird die Seitenlage Schritt für Schritt in die ganze Lage eingebaut.",
+  "errors": "Die Schultern drehen, aber die Hüfte bleibt flach liegen.\nDer Kopf wird zum Atmen angehoben.\nDer vordere Arm sinkt ab oder zeigt über die Körpermitte.\nDer Beinschlag wird breit wie eine Schere.\nBeim Wechsel wird die Seitenlage nicht ganz erreicht (du bleibst auf dem Bauch).",
+  "prog": "Beginne mit Flossen und lass sie später weg. Steigere dich von 6-1-6 über die 3er-Rolle zur 5er-Rolle und mach pro Seite weniger Beinschläge (erst 6, dann 3). Stört die Atmung noch, nimm einen Schnorchel. Am Ende schwimmst du ganze Lage mit Dreier-Atmung.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins",
+   "snork"
+  ]
+ },
+ {
+  "id": "r-vert-delfin",
+  "name": "Vertikaler Delfinbeinschlag",
+  "cat": [
+   "uw",
+   "kick",
+   "fly",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "other"
+  ],
+  "equipOther": "Zusatzgewicht (z. B. Hantelscheibe, Gewichtsweste)",
+  "desc": "Im tiefen Wasser, ohne den Boden zu berühren, hältst du dich aufrecht und machst Delfinbeinschläge. Die Bewegung kommt aus Rumpf und Hüfte, nicht nur aus den Knien. Arme je nach Stufe: erst an der Brust verschränkt, dann in Streamline über dem Wasser, zuletzt mit Gewicht über dem Kopf. Typisch sind kurze Abschnitte, z. B. 10 × 20 Sekunden mit Pause.",
+  "goal": "Höhere Schlagfrequenz, Gefühl für die Körperwelle und mehr Kraft im Vorwärts- und Rückwärtsschlag. Weil du im Stehen kickst, werden beide Schlagrichtungen gleich gefordert – das hilft, den Beinschlag gleichmäßiger zu machen.",
+  "errors": "Nur die Knie arbeiten („Fahrradfahren“).\nDer Oberkörper pendelt stark vor und zurück.\nKinn und Kopf gehen nach oben.",
+  "prog": "Halte die Arme zuerst an der Brust, dann in Streamline über Wasser und zuletzt mit einem Zusatzgewicht. Steigere Dauer und Frequenz. Schwimm direkt danach immer 15 m Delfinbeine in Streamline (Bauch-, Seiten- oder Rückenlage), denn im Stehen merkst du nicht, ob eine Bewegung bremst.",
+  "src": "Thompson (2023): Efficacy of training practices to develop underwater fly kick performance. Diss., Univ. Southampton; Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "link": "",
+  "equipOpt": [
+   "other"
+  ]
+ },
+ {
+  "id": "r-vert-kraul",
+  "name": "Vertikaler Kraulbeinschlag",
+  "cat": [
+   "kick",
+   "free",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "other"
+  ],
+  "equipOther": "Zusatzgewicht",
+  "desc": "Im tiefen Wasser hältst du dich aufrecht und machst Kraulbeinschläge, ohne den Boden zu berühren. Die Beine schlagen aus der Hüfte, die Knie sind nur leicht gebeugt, die Füße locker und gestreckt. Arme je nach Stufe: erst seitlich leicht paddelnd, dann an der Brust, zuletzt in Streamline über dem Wasser.",
+  "goal": "Kräftiger, schneller Beinschlag aus der Hüfte und lockere, gestreckte Fußgelenke. Die Übung zeigt schnell, ob der Beinschlag wirklich Vortrieb erzeugt – sonst sinkst du.",
+  "errors": "Radfahrbewegung mit stark gebeugten Knien.\nFüße angezogen statt gestreckt.\nHohlkreuz, Oberkörper kippt nach hinten.\nBeinschlag sehr breit und langsam.",
+  "prog": "Am Anfang helfen die Arme mit. Dann hältst du sie an der Brust, später in Streamline und zuletzt mit Zusatzgewicht. Verlängere die Abschnitte. Schwimm danach Kraulbeine in Streamline.",
+  "src": "",
+  "sport": "swim",
+  "link": "",
+  "equipOpt": [
+   "other"
+  ]
+ },
+ {
+  "id": "r-delfin-seite",
+  "name": "Delfinbeinschlag in Seitenlage",
+  "cat": [
+   "uw",
+   "kick",
+   "body",
+   "fly"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du liegst auf der Seite, die Arme in Streamline vor dem Kopf, und machst unter Wasser Delfinbeinschläge – die Welle geht also seitwärts statt auf und ab. Nach einer Bahn oder einer festen Zahl an Kicks wechselst du die Seite. Variante „Lagewechsel-Kicken“: Bauchlage – Seite – Rücken – andere Seite, z. B. je 4 Kicks.",
+  "goal": "In Seitenlage hilft oder stört der Auftrieb keine Schlagrichtung. Deshalb lernst du hier, Vorwärts- und Rückwärtsschlag gleich kräftig auszuführen. Außerdem bereitet die Übung den Abstoß nach der Kraulwende vor, der oft in Seitenlage beginnt.",
+  "errors": "Du rollst unbemerkt in die Bauchlage zurück.\nDie Welle kommt nur aus den Knien.\nDie Streamline öffnet sich, Kopf schaut nach vorne.\nEin Schlag ist deutlich kräftiger als der andere.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Übe erst an der Oberfläche, dann unter Wasser. Danach kommt das Lagewechsel-Kicken. Zum Schluss stößt du dich nach der Wende in Seitenlage ab und kickst weiter.",
+  "src": "Thompson (2023): Efficacy of training practices to develop underwater fly kick performance. Diss., Univ. Southampton; Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-kraul-seite",
+  "name": "Kraulbeinschlag in Seitenlage",
+  "cat": [
+   "kick",
+   "body",
+   "free",
+   "breath"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins",
+   "snork"
+  ],
+  "desc": "Du liegst auf der Seite: unterer Arm vorne gestreckt, oberer Arm am Oberschenkel, die obere Schulter zeigt zur Decke. Das Gesicht ist im Wasser, zum Atmen drehst du den Kopf zur Seite. Einsteiger dürfen anfangs mit dem Gesicht nach oben schwimmen. Die Beine machen schmale, schnelle Kraulbeinschläge.",
+  "goal": "Ein schmaler Beinschlag aus der Hüfte, auch wenn der Körper gedreht ist. Eine stabile Seitenlage als Grundlage für den Seitlage-Wechsel und für die Rotation in der ganzen Lage.",
+  "errors": "Die Beine scheren breit auseinander.\nDie Hüfte sinkt nach unten.\nDer Kopf wird angehoben statt gedreht.\nDu rollst in die Bauch- oder Rückenlage.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Am Anfang zeigt das Gesicht nach oben, später liegt es im Wasser und du atmest zur Seite. Weiter geht es mit dem Seitlage-Beinschlag-Wechsel.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins",
+   "snork"
+  ]
+ },
+ {
+  "id": "r-rueckenbeine-sl",
+  "name": "Rückenbeine in Streamline",
+  "cat": [
+   "back",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du liegst auf dem Rücken, die Arme in enger Streamline über dem Kopf (Hände übereinander, Oberarme hinter den Ohren). Die Beine machen Kraulbeinschläge in Rückenlage. Die Knie bleiben unter Wasser, die Zehen „kochen“ das Wasser an der Oberfläche. Der Blick geht senkrecht nach oben.",
+  "goal": "Hohe, gestreckte Wasserlage, Rumpfspannung und ein Beinschlag, der beim Hochschlagen kräftig ist. Die Haltung entspricht der Lage nach Rückenstart und Rückenwende.",
+  "errors": "Die Hüfte sackt ab (Sitzhaltung).\nDie Knie durchbrechen die Oberfläche (Radfahren).\nDie Arme gehen auseinander oder der Kopf hebt sich.\nHohlkreuz.",
+  "prog": "Lass die Arme zuerst am Körper, streck dann eine Hand nach vorne und geh zuletzt in Streamline. Beginne mit Flossen und lass sie später weg. Wechsle auch das Tempo, z. B. 12,5 m locker und 12,5 m schnell.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-kraulbeine-sl",
+  "name": "Kraulbeine in Streamline (ggf. mit Schnorchel)",
+  "cat": [
+   "free",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "snork",
+   "fins"
+  ],
+  "desc": "Bauchlage, Arme in enger Streamline vor dem Kopf, das Gesicht im Wasser. Die Beine machen Kraulbeinschläge. Ohne Schnorchel drehst du zum Atmen den Kopf kurz zur Seite und gehst sofort zurück. Mit Schnorchel bleibt der Kopf ruhig und du kannst dich ganz auf Lage und Beine konzentrieren.",
+  "goal": "Beinschlag in der gleichen gestreckten Lage wie beim echten Schwimmen. So lernst du, mit wenig Widerstand zu kicken, statt wie beim Brett mit erhobenem Kopf.",
+  "errors": "Kopf hebt sich, die Beine sinken.\nKnie stark gebeugt.\nArme öffnen sich.\nBeim Atmen ohne Schnorchel bricht die Streamline auseinander.",
+  "prog": "Beginne mit Schnorchel und Flossen und lass beides nach und nach weg. Danach kommen Tempowechsel und längere Strecken dazu.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "snork",
+   "fins"
+  ]
+ },
+ {
+  "id": "r-social-kick",
+  "name": "Kraulbeine mit Brett („Social Kick“)",
+  "cat": [
+   "free",
+   "kick"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "board"
+  ],
+  "desc": "Du hältst das Brett vorne mit gestreckten Armen und schwimmst Kraulbeine mit dem Kopf über Wasser. Weil der Kopf oben ist, kannst du dich dabei unterhalten – daher „Social Kick“. Gut zum Einschwimmen, Ausschwimmen oder als lockerer Umfang.",
+  "goal": "Lockeres Beintraining. Weil der Kopf oben ist, liegt die Hüfte tiefer als beim Schwimmen. Für die Technik der Wasserlage eignen sich die Streamline-Varianten besser.",
+  "errors": "Das Brett wird nach unten gedrückt.\nDie Beine hängen stark ab.\nRadfahrbewegung mit den Knien.\nEs wird nur noch geredet und kaum gekickt.",
+  "prog": "Bau Tempoabschnitte ein, z. B. 15 m locker und 10 m schnell. Leichter wird es mit Flossen. Danach wechselst du zu Kraulbeinen in Streamline.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-delfin-ruecken",
+  "name": "Delfinbeinschlag in Rückenlage",
+  "cat": [
+   "uw",
+   "kick",
+   "back",
+   "fly"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins",
+   "other"
+  ],
+  "equipOther": "Nasenklammer (optional)",
+  "desc": "Rückenlage, Arme in enger Streamline über dem Kopf. Du machst Delfinbeinschläge – erst an der Oberfläche, später unter Wasser. Unter Wasser atmest du langsam durch die Nase aus, damit kein Wasser eindringt (oder mit Nasenklammer).",
+  "goal": "In Rückenlage ist der Schlag nach oben (zur Oberfläche) der wichtige Schlag. Die Übung macht diesen Schlag kräftiger und schneller und den Beinschlag dadurch gleichmäßiger. Direkte Vorbereitung für Rückenstart und Rückenwende.",
+  "errors": "Wasser in der Nase, weil nicht ausgeatmet wird.\nDie Knie brechen durch die Oberfläche.\nKinn auf der Brust.\nDie Welle kommt nur aus den Knien.",
+  "prog": "Übe erst an der Oberfläche, dann unter Wasser und schließlich bis zur 15-m-Marke. Beginne mit Flossen und lass sie später weg. Danach kommt das Lagewechsel-Kicken (Bauch, Seite, Rücken).",
+  "src": "Thompson (2023): Efficacy of training practices to develop underwater fly kick performance. Diss., Univ. Southampton; Technische Ausdifferenzierung Rückenstart (L. Dietrich)",
+  "sport": "swim",
+  "link": "",
+  "equipOpt": [
+   "fins",
+   "other"
+  ]
+ },
+ {
+  "id": "r-wende-abstand",
+  "name": "Rollwende mit Variation des Anschwimmabstands",
+  "cat": [
+   "turn",
+   "free",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst mehrmals an die Wand und beginnst die Rolle bewusst aus unterschiedlichen Abständen: etwas früher, wie gewohnt und etwas später (z. B. über die Anzahl der Züge nach dem T am Beckenboden steuern). Ein Partner stoppt die Zeit von 5 m vor der Wand bis wieder 5 m nach der Wand (Kopf an der Markierung), oder du filmst und wertest mit Sprintz aus.",
+  "goal": "Den eigenen besten Abstand finden. Bist du zu nah, sind die Knie zu stark gebeugt und du bleibst lange an der Wand. Bist du zu weit weg, sind die Beine zu gestreckt und der Abdruck wird schwach. In einer Studie mit Nationalkaderschwimmer*innen lag das beste Ergebnis meist bei mittlerer Beugung, aber für jede Person etwas anders.",
+  "errors": "Nach der Rolle zu nah an der Wand, sehr kleiner Kniewinkel.\nZu weit weg, Füße treffen die Wand kaum.\nDu stößt dich ab, bevor die Streamline geschlossen ist.\nAtmung direkt vor der Wende bremst.",
+  "prog": "Übe zuerst mit festen Markierungen in ruhigem Tempo, dann im Wettkampftempo. Miss danach die Zeit über 5 m hin und zurück und werte das Video in Sprintz aus.",
+  "src": "David et al. (2022), Frontiers in Sports and Active Living 4: 936695",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-wende-flach",
+  "name": "Rollwende mit Platzbegrenzung (flacheres Wasser)",
+  "cat": [
+   "turn",
+   "free"
+  ],
+  "level": [
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du übst Rollwenden in einem flacheren Beckenbereich mit Wand (z. B. Lehrschwimmbecken). Weil nach unten wenig Platz ist, musst du die Rolle eng und schnell ausführen: Kinn zur Brust, Knie nah an den Körper, Füße zügig an die Wand. Danach stößt du flach nach vorne ab, nicht nach unten. Vorher prüfen, dass die Wassertiefe für eine Rolle sicher reicht.",
+  "goal": "Kompakte, schnelle Rolle mit kleinem Drehradius und ein flacher Abstoß in die richtige Richtung.",
+  "errors": "Die Rolle wird weit und langsam, die Beine schleudern über Wasser.\nAbstoß nach unten Richtung Boden.\nFüße setzen zu hoch oder zu tief an der Wand auf.\nSicherheit: Zu flaches Wasser oder zu viel Schwung nach unten – Kontakt mit dem Boden möglich.",
+  "prog": "Übe die Rolle zuerst ohne Wand im flachen Wasser, dann langsam an der Wand. Danach schwimmst du schneller an. Zum Schluss überträgst du die Wende ins tiefe Becken.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-sterne",
+  "name": "Sterne greifen (Rücken)",
+  "cat": [
+   "back",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst Rücken. In der Rückholphase hältst du den gestreckten Arm kurz an, wenn er senkrecht über der Schulter steht, und schiebst ihn dann ganz bewusst weiter nach oben Richtung Decke – als wolltest du einen Stern greifen. Dabei hebt sich die Schulter ein Stück aus dem Wasser. Danach führst du den Arm weiter und tauchst ihn mit dem kleinen Finger zuerst in Verlängerung der Schulter ein. Die Beine kicken gleichmäßig weiter.",
+  "goal": "Ein gestreckter, hoher Arm in der Rückholphase und eine aktive Schulter: Das Hochschieben unterstützt die Drehung um die Längsachse und bringt die Schulter aus dem Wasser, sodass sie weniger bremst. Außerdem lernst du, auf Schulterlinie einzutauchen.",
+  "errors": "Der Arm ist in der Rückholphase gebeugt.\nDie Pause ist zu lang, die Hüfte sackt ab.\nNur der Arm wird gestreckt, die Schulter bleibt passiv im Wasser.\nDie Hand taucht über der Kopfmitte oder weit seitlich ein.\nDer Kopf wackelt mit.",
+  "prog": "Mach oben zuerst eine lange Pause, dann eine kurze und schließlich keine mehr. Übe erst einarmig mit dem anderen Arm am Körper, dann im Wechsel.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-faust",
+  "name": "Faustschwimmen (Kraul)",
+  "cat": [
+   "free",
+   "feel",
+   "pull",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst Kraul mit geschlossenen Fäusten (Daumen außen). Weil die Handfläche fehlt, musst du das Wasser mit dem Unterarm fassen: Ellbogen hoch, Unterarm früh senkrecht nach unten stellen und dann nach hinten drücken. Beliebte Form: 25 m Faust, 25 m mit offener Hand.",
+  "goal": "Den Unterarm als Teil der Paddelfläche spüren und den hohen Ellbogen lernen. Beim Öffnen der Hand danach merkst du deutlich mehr „Griff“ am Wasser (Kontrast).",
+  "errors": "Der Ellbogen fällt nach unten und zieht voraus.\nDie Arme drehen schnell durch, ohne Vortrieb.\nDie Fäuste öffnen sich unbemerkt.\nDer Zug wird zu kurz.",
+  "prog": "Schwimm im Wechsel mit Faust, halb geöffneter und offener Hand. Danach kannst du mit Unterarm-Paddles oder Fingerpaddles weitermachen.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-badewanne-torpedo",
+  "name": "Badewanne / Torpedo",
+  "cat": [
+   "pull",
+   "feel",
+   "coord",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Zwei Skull-Figuren aus dem Synchronschwimmen in Rückenlage. Badewanne: Du liegst auf dem Rücken, ziehst die Knie zur Brust, die Unterschenkel liegen waagerecht an der Oberfläche – du sitzt wie in einer Badewanne. Mit kleinen Skullbewegungen der Hände neben der Hüfte hältst du dich, drehst dich auf der Stelle oder bewegst dich vorwärts. Torpedo: Du liegst gestreckt auf dem Rücken, die Arme liegen in Verlängerung über dem Kopf. Die Hände skullen über dem Kopf und schieben dich mit den Füßen voran durchs Wasser.",
+  "goal": "Gefühl für den Wasserdruck an Händen und Unterarmen. Die Badewanne schult die Hände bei kompakter Körperhaltung, der Torpedo schult Rumpfspannung und Streckung bei ungewohnter Bewegungsrichtung.",
+  "errors": "Badewanne: Knie fallen auseinander, Unterschenkel sinken, Arme schlagen statt zu skullen.\nTorpedo: Hüfte knickt ein, Hände machen große Bewegungen statt kleiner Achten, der Kopf hebt sich.",
+  "prog": "Badewanne: Bleib zuerst auf der Stelle, dreh dich dann und beweg dich zuletzt vorwärts. Torpedo: Beginne mit kurzen Strecken und verlängere sie. Danach wechselst du mit Rückenbeinen in Streamline ab.",
+  "src": "Grundfiguren des Synchronschwimmens",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-sculling",
+  "name": "Sculling (Skullen)",
+  "cat": [
+   "pull",
+   "feel",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "buoy"
+  ],
+  "desc": "Die Hände machen kleine, liegende Achten bzw. Hin-und-her-Bewegungen im Wasser. Dabei sind die Hände leicht angestellt, sodass sie wie ein Propeller Druck erzeugen. Du skullst in verschiedenen Positionen: vorne (Arme vor dem Kopf, Fingerspitzen leicht nach unten – wie der Anfang des Kraulzugs), in der Mitte (Ellbogen hoch, Hände unter der Brust) und hinten (Hände neben der Hüfte, Fingerspitzen zeigen nach unten). Die Beine bleiben ruhig, ein Pullbuoy hilft.",
+  "goal": "Wassergefühl: spüren, mit welcher Handstellung du am meisten Druck aufbaust. Vorne geschult hilft es beim Fassen des Wassers am Anfang des Armzugs, hinten beim Abdrücken.",
+  "errors": "Die Bewegungen sind zu groß und schnell, der Druck geht verloren.\nDie Hände sind flach statt angestellt.\nDer Ellbogen fällt nach unten.\nDie Beine kicken mit.",
+  "prog": "Beginne mit Pullbuoy und lass ihn später weg. Skulle zuerst vorne, dann in der Mitte und hinten. Danach wechselst du die Position nach Zeit. Schwerer wird es mit Fingerpaddles. Schwimm direkt danach ein paar Züge ganze Lage.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "buoy"
+  ]
+ },
+ {
+  "id": "r-blockjump",
+  "name": "Block Jump Variation (Strecksprünge vom Block)",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "blocks"
+  ],
+  "desc": "Du stehst auf dem Block oder am Beckenrand, die Füße hüftbreit, die Zehen über der Kante. Du machst 2–3 Kniebeugen mit Armschwung, um Schwung zu holen, und springst dann mit voll gestrecktem Körper fußwärts ins Wasser. Varianten: Arme an der Seite, Arme in Streamline, oder Streamline-Sprung mit anschließenden Delfinkicks vom Beckenboden.",
+  "goal": "Explosiver Beinabdruck, das richtige Timing des Abdrucks und die volle Streckung des Körpers – die Basis für jeden Startsprung.",
+  "errors": "Der Körper ist beim Absprung nicht ganz gestreckt.\nArme und Beine arbeiten nicht zusammen.\nDu springst mehr nach vorne als nach oben und landest unkontrolliert.",
+  "prog": "Spring zuerst mit Armschwung, dann mit den Armen an der Seite und danach mit den Armen in Streamline. Zum Schluss hängst du an den Streamline-Sprung Delfinkicks vom Boden an.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "blocks"
+  ]
+ },
+ {
+  "id": "r-hands-head",
+  "name": "Hands-Over-Head Start",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "blocks"
+  ],
+  "desc": "Du gehst in die normale Schrittstart-Position auf dem Block, legst die Hände aber an den Hinterkopf bzw. Nacken, statt die Kante zu greifen. Auf das Signal springst du nur durch das Strecken von Sprunggelenk, Knie und Hüfte ab. Die Arme schiebst du erst in der Luft nach vorne.",
+  "goal": "Den reinen Beinabdruck spüren, ohne Hilfe der Arme. Gleichzeitig lernst du, auf dem Block mit Keil das Gleichgewicht zu halten. Guter Zeitpunkt, um zu prüfen, welches Bein hinten auf dem Keil stehen sollte (meist das stärkere).",
+  "errors": "Du fällst schon vor dem Signal nach vorne.\nDas hintere Bein drückt kaum mit.\nDie Arme kommen zu spät nach vorne, sodass du mit offenen Armen eintauchst.",
+  "prog": "Übe zuerst ohne Signal, dann mit dem Startsignal aus Sprintz. Vergleiche danach Reaktions- und Blockzeit mit deinem normalen Start.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-single-leg",
+  "name": "Single Leg Dive / Superhero Dive",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "blocks"
+  ],
+  "desc": "Single Leg Dive: Du hebst den hinteren Fuß vom Keil ab und springst nur mit dem vorderen Bein. Superhero Dive (für Fortgeschrittene): Du stehst in einer Standwaage-Haltung – hinteres Bein waagerecht nach hinten gestreckt, ein Arm vorne, ein Arm hinten – und springst dann explosiv mit dem vorderen Bein ab, während die Arme nach vorne ziehen.",
+  "goal": "Das vordere Bein gezielt kräftigen und einbeinig explosiv werden. Außerdem werden Gleichgewicht, Rumpfspannung und die Oberschenkelrückseite gefordert.",
+  "errors": "Der Rumpf knickt ein oder dreht sich zur Seite.\nDer Absprung geht nach unten statt nach vorne.\nUnsicheres Wackeln vor dem Absprung.",
+  "prog": "Beginne mit dem Single Leg Dive, danach kommt der Superhero Dive. Übe beide Beine, auch wenn im Wettkampf immer dasselbe vorne steht.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-pullbuoy-dive",
+  "name": "Pull Buoy Dives",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "buoy",
+   "board",
+   "blocks"
+  ],
+  "desc": "Zwei Pullbuoys liegen direkt hinter deinen Händen auf der Blockkante. Beim Absprung schiebst du sie mit einem kräftigen Armzug so weit wie möglich nach hinten weg. Alternative: Ein Partner hält ein Schwimmbrett hinter deine Hände, gegen das du beim Absprung schlägst.",
+  "goal": "Die Arme aktiv in den Absprung einbauen. Sie sollen beim Start nicht nur mitgehen, sondern selbst Kraft erzeugen, indem sie den Körper nach vorne ziehen.",
+  "errors": "Die Arme lösen sich passiv, die Pullbuoys bleiben liegen.\nDer Armzug kommt zu früh, bevor die Beine arbeiten.\nDer Blick geht nach vorne, der Kopf hebt sich.",
+  "prog": "Übe zuerst ohne Signal, dann mit Startsignal. Mach danach normale Starts mit demselben Armgefühl.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "board"
+  ]
+ },
+ {
+  "id": "r-weight-slides",
+  "name": "Weight Slides / Med Ball Throws",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "exp"
+  ],
+  "equip": [
+   "other"
+  ],
+  "equipOther": "Hantelscheiben (z. B. 5 kg) oder Medizinball",
+  "desc": "Du gehst am Beckenrand in die Startposition. Die Hände greifen zwei Hantelscheiben oder einen Medizinball auf dem nassen Boden. Auf das Signal beschleunigst du explosiv und schiebst die Gewichte kräftig über den Rand nach vorne. (Vorher absprechen, dass nichts ins Becken oder auf andere fällt.)",
+  "goal": "Die Arme sollen beim Start als eigener Kraftimpuls arbeiten, nicht passiv mitlaufen. Die Übung korrigiert ein zu weiches Lösen der Hände vom Block.",
+  "errors": "Die Arme schieben nur, die Beine machen kaum mit.\nZu schwere Gewichte, die Bewegung wird langsam.\nRückenhaltung krumm beim Greifen.",
+  "prog": "Beginne mit leichtem Gewicht und steigere es langsam. Mach direkt danach normale Starts mit demselben Armgefühl.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-eddie",
+  "name": "Eddie the Eagle",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "blocks"
+  ],
+  "desc": "Aus der Starthaltung führst du die gestreckten Arme nach hinten, parallel zum Rumpf, die Handflächen zeigen nach oben – wie ein Skispringer. Beim Absprung schwingen die Arme gleichzeitig mit dem Beinabdruck nach vorne in die Streamline.",
+  "goal": "Die Arme als Schwungmasse nutzen, um weiter zu fliegen. Der Armschwung und der Beinabdruck müssen genau zusammenpassen. Hilft auch, die Körperhaltung im Flug zu verbessern.",
+  "errors": "Die Arme schwingen zu spät und sind beim Eintauchen noch offen.\nDer Armschwung reißt den Kopf nach oben.\nBeine und Arme arbeiten nacheinander statt gleichzeitig.",
+  "prog": "Übe zuerst langsam ohne Signal, dann mit Signal. Danach gehst du zum normalen Start mit weitem Armschwung (Flyover) über.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-arm-motion",
+  "name": "Arm-Motion Start (Flyover-Start)",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "exp"
+  ],
+  "equip": [
+   "blocks"
+  ],
+  "desc": "Du startest mit leicht nach hinten-oben abgespreizten Armen („Flügel“). Beim Absprung wirfst du die Arme in einem weiten Bogen über die Schultern nach vorne und schließt sie vor dem Eintauchen fest zur engen Streamline.",
+  "goal": "Den kreisförmigen Armschwung („Flyover“) einschleifen und vor allem lernen, die Hände rechtzeitig vor dem Wassereintritt zu schließen. Diese Technik bringt mehr Flugweite, ist aber anspruchsvoll und eher etwas für erfahrene Sprinter*innen mit guter Schulterbeweglichkeit.",
+  "errors": "Die Hände sind beim Eintauchen noch nicht geschlossen.\nDer Kopf bleibt zu lange oben.\nDer Armschwung bremst den Beinabdruck aus.",
+  "prog": "Übe zuerst den Flyover im Stand und den Eddie the Eagle. Danach kommt der Arm-Motion Start und zum Schluss der normale Start mit Flyover.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-flyover-stand",
+  "name": "Flyover im Stand (Trockenübung)",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du stehst aufrecht am Beckenrand. Die gestreckten Arme werden nach unten geführt, der Rücken leicht ins Hohlkreuz gestreckt, und dann werfen die Arme in einem weiten Bogen über die Schultern nach oben in die Streamline. Der Kopf geht zwischen die Arme.",
+  "goal": "Den langen Hebel der gestreckten Arme und das Zusammenspiel von Kopf und Armen ohne Wasser und ohne Zeitdruck lernen.",
+  "errors": "Die Arme sind gebeugt.\nDie Hände schließen sich nicht oben.\nDer Kopf bleibt im Nacken.",
+  "prog": "Beginne langsam und werde schneller. Danach kommt ein kleiner Strecksprung dazu. Weiter geht es mit dem Arm-Motion Start.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-donkey",
+  "name": "Donkey Kicks (Handstand-Kicks am Block)",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "blocks"
+  ],
+  "desc": "Du stützt die Hände flach auf die Fläche des Startblocks und springst ab. Die Beine schwingen dynamisch wie beim Handstand nach oben: Das hintere Bein zuerst, das vordere schließt am höchsten Punkt auf.",
+  "goal": "Gegen das Einknicken in der Hüfte im Flug. Du spürst, wie sich die Hüfte aktiv streckt und die Beine hoch bleiben.",
+  "errors": "Die Beine kommen nicht hoch genug.\nDie Hüfte bleibt gebeugt.\nDie Arme knicken ein (Verletzungsgefahr – auf rutschfeste Fläche achten).",
+  "prog": "Beginne mit wenig Höhe und steigere sie. Danach übst du den Mule Kick am Block und zum Schluss den Start mit bewusstem Hinterbeinkick.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-mule-kick",
+  "name": "Mule Kick am Startblock (Trockenübung)",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "blocks"
+  ],
+  "desc": "Du stützt die Hände an der Rückseite des Startblocks ab und stellst das vordere Bein auf den Boden. Auf Kommando („1, 2, 3 – Kick!“) trittst du das hintere Bein mit gestreckten Zehen explosiv gerade nach oben-hinten.",
+  "goal": "Den kräftigen Tritt des hinteren Beins lernen. Im Start sorgt er dafür, dass die Beine im Flug hoch bleiben und nicht hängen, und hilft beim sauberen Eintauchen.",
+  "errors": "Das Bein geht zur Seite statt gerade nach hinten.\nZehen angezogen statt gestreckt.\nHohlkreuz statt Kraft aus dem Gesäß.",
+  "prog": "Tritt zuerst langsam, dann explosiv. Bau den Hinterbeinkick danach in den Start ein. Die Beine schließen erst am höchsten Punkt.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-abkipp",
+  "name": "Streamline-Abkipp-Übung (Stream-Line Fall)",
+  "cat": [
+   "start",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du sitzt am Beckenrand oder auf dem Block (Gesäß an der Kante, Füße an der Wand oder in der Rinne) in enger Streamline mit fester Rumpfspannung. Langsam kippst du aus der Hüfte nach vorne ab und tauchst mit den Fingerspitzen zuerst ein – ohne dich mit den Füßen abzudrücken.",
+  "goal": "Eine stabile Streamline-Haltung und ein kontrolliertes Abkippen des Oberkörpers. Der Kopf bleibt dabei zwischen den Armen.",
+  "errors": "Der Kopf geht nach oben, um zu schauen.\nDie Streamline öffnet sich beim Eintauchen.\nDu drückst dich doch mit den Füßen ab.\nBauchklatscher durch zu flaches Kippen.",
+  "prog": "Beginne im Sitzen, dann aus der Hocke, danach im Stand mit leichtem Abdruck. Zum Schluss machst du einen Startsprung.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-target",
+  "name": "Target Practice (Nudel- / Reifenziele)",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "other"
+  ],
+  "equipOther": "Poolnudel, Hula-Hoop-Reifen",
+  "desc": "Ein Partner hält eine Poolnudel oder einen Hula-Hoop-Reifen. Die Nudel ist ein Hindernis, über das du springen musst (für mehr Weite oder Höhe). Der Reifen ist ein Ziel, durch das du eintauchst.",
+  "goal": "Flughöhe und Flugweite gezielt steuern, mit sofortiger sichtbarer Rückmeldung über die eigene Flugkurve.",
+  "errors": "Du zielst so sehr auf die Nudel, dass du die Streamline vergisst.\nZu hoch gesprungen, steiles „Plumpsen“.\nPartner steht zu nah (Sicherheit).",
+  "prog": "Die Nudel ist zuerst nah und niedrig, dann weiter weg und höher. Den Reifen wählst du zuerst größer, dann kleiner.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-standing-jumps",
+  "name": "Standing Jumps ohne Arme (Eintauchen durch ein Loch)",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "blocks"
+  ],
+  "desc": "Du springst vom Startblock ab, die Arme liegen an den Oberschenkeln oder hinter dem Rücken. Du lässt dich nach vorne fallen bzw. springst und richtest den Körper so aus, dass Kopf, Brust, Hüfte und Füße nacheinander durch denselben Punkt eintauchen – als würdest du durch einen gedachten Reifen springen.",
+  "goal": "Sauberes Eintauchen durch ein einziges „Loch“ im Wasser („One-Hole-Entry“). So entsteht wenig Spritzwasser und wenig Bremswirkung.",
+  "errors": "Bauch oder Beine klatschen flach auf.\nDie Beine tauchen weit hinter dem Eintauchpunkt ein.\nViel Spritzwasser.",
+  "prog": "Spring zuerst aus geringer Höhe, dann vom Block. Danach nimmst du die Arme in Streamline und springst zum Schluss durch einen Reifen.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-hip-lift",
+  "name": "Hip Lift im Stand & Run and Dive",
+  "cat": [
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Vorübung: Im Stand mit gestreckten Armen dreimal betont die Hüfte nach oben „werfen“. Run and Dive: 2–3 Schritte Anlauf auf dem Beckenrand, flacher Sprung nach vorne und kurz vor dem Eintauchen die Hüfte bewusst nach oben werfen. (Vorher klären, ob Anlauf im Bad erlaubt ist – Rutschgefahr.)",
+  "goal": "Den aktiven Hüftimpuls kurz vor dem Wassereintritt lernen: Wenn die Hände das Wasser berühren, zieht der Hüfthub Oberschenkel und Füße genau durch das Eintauchloch. So bleibt die hohe Fluggeschwindigkeit erhalten.",
+  "errors": "Der Hüfthub kommt zu früh (in der Luft) oder zu spät (schon im Wasser).\nDie Streamline öffnet sich.\nAusrutschen beim Anlauf.",
+  "prog": "Übe zuerst den Hip Lift im Stand, dann Run and Dive. Zum Schluss machst du einen Startsprung mit bewusstem Hüfthub.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Blockstart (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-dive-glide",
+  "name": "Start und Gleiten (Dive and Glide)",
+  "cat": [
+   "start",
+   "uw",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "blocks"
+  ],
+  "desc": "Du machst einen vollen Wettkampfstart (oder stößt dich von der Wand ab) und hältst danach eine enge, feste Streamline: Hände fest übereinander, Kopf zwischen den Oberarmen, Rumpf angespannt, Zehen gestreckt. Keine Beinschläge, keine Armzüge – du gleitest, bis du fast stehst oder Luft brauchst. Gemessen wird die Gleitweite.",
+  "goal": "Prüft, wie widerstandsarm deine Streamline ist und wie gut du den Schwung aus dem Start mitnimmst. Wer hier weit kommt, kann später mit dem ersten Kick länger warten (bei guten Starts oft erst nach etwa 5–6 m).",
+  "errors": "Kopf hebt sich, um nach vorne zu schauen.\nDie Hände liegen nicht übereinander.\nZu tief oder zu flach eingetaucht.\nUnbewusste kleine Kicks.",
+  "prog": "Stoß dich zuerst von der Wand ab, danach startest du vom Block. Miss die Gleitweite und vergleiche sie. Zum Schluss gleitest du erst und kickst dann ab der Marke.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "blocks"
+  ]
+ },
+ {
+  "id": "r-delfin-zughilfe",
+  "name": "Delfinkicks mit Zugunterstützung (Übergeschwindigkeit)",
+  "cat": [
+   "uw",
+   "kick"
+  ],
+  "level": [
+   "exp"
+  ],
+  "equip": [
+   "cord"
+  ],
+  "desc": "Du wirst mit einem Zugseil (Partner oder Gerät) durchs Wasser gezogen und versuchst, mit Delfinbeinschlägen in Streamline noch schneller zu werden.",
+  "goal": "Weil das Wasser schneller anströmt, spürst du jede Bewegung, die bremst, deutlich stärker. Fehler im Bewegungsablauf fallen so schneller auf.",
+  "errors": "Du lässt dich nur ziehen und kickst kaum.\nDurch die Hilfe schleichen sich Fehler beim eigenen Vortrieb ein. Deshalb immer im Wechsel mit normalen Streamline-Kicks.",
+  "prog": "Beginne mit kurzen Strecken mit Zug. Danach wechselst du mit freien Kicks ab. Zum Schluss kickst du frei auf Zeit.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-delfin-widerstand",
+  "name": "Delfinkicks mit Zugwiderstand",
+  "cat": [
+   "uw",
+   "kick"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "cord",
+   "chute"
+  ],
+  "desc": "Du kickst Delfin in Streamline, während dich ein Zugseil, Widerstandsgurt oder Bremsschirm nach hinten bremst.",
+  "goal": "Mehr Kraft pro Beinschlag und bessere Ausdauer im Delfinbeinschlag.",
+  "errors": "Die Technik leidet: weniger Hüftbewegung, dafür wackeln Rumpf und Schultern.\nZu viel Widerstand, die Frequenz bricht ein. Deshalb mit freien Kicks abwechseln.",
+  "prog": "Beginne mit leichtem Widerstand und steigere ihn. Mach direkt danach immer freie Kicks.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Thompson (2023): Efficacy of training practices to develop underwater fly kick performance. Diss., Univ. Southampton",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "chute"
+  ]
+ },
+ {
+  "id": "r-delfin-variation",
+  "name": "Variations- und Übertreibungs-Kicks",
+  "cat": [
+   "uw",
+   "kick",
+   "coord",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du veränderst bewusst Frequenz und Größe deiner Delfinbeinschläge: z. B. 4 sehr kleine, schnelle Kicks, dann 4 sehr große, weit ausholende Körperwellen, dann wieder normal. Ein Partner oder die Uhr misst die Zeit über eine feste Strecke.",
+  "goal": "Den eigenen besten Kompromiss aus Schlaghäufigkeit und Schlaggröße finden. Kleine schnelle Kicks bremsen weniger, große erzeugen mehr Kraft pro Schlag – welche Mischung am schnellsten ist, ist individuell.",
+  "errors": "Die Extreme werden nicht wirklich extrem ausgeführt.\nDie Streamline geht dabei verloren.\nKeine Zeitmessung, daher kein Vergleich.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Beginne mit den Extremen und stufe dann feiner ab. Miss zum Schluss die Zeit über 10–15 m.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-delfin-zahl",
+  "name": "Kick- und Zeitvorgaben unter Wasser (Breakout)",
+  "cat": [
+   "uw",
+   "kick",
+   "start",
+   "turn"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Nach Start oder Wende gibt es eine feste Vorgabe: z. B. genau 4, 6 oder 8 Delfinkicks oder eine feste Strecke bzw. Zeit unter Wasser, bevor du auftauchst. Dann folgt sofort der erste Armzug.",
+  "goal": "Einen gleichbleibenden, schnellen Übergang ins Schwimmen (Breakout) und die Einhaltung der 15-m-Regel. Zusätzlich lernst du, auch mit Luftnot das Tempo zu halten. Beim Kraul gilt: Der erste Armzug nach dem Auftauchen wird ohne Atmung geschwommen.",
+  "errors": "Die Kicks werden gegen Ende langsamer.\nZu steiles Auftauchen.\nDirekt nach dem Auftauchen geatmet, was bremst.\nÜber 15 m getaucht.",
+  "prog": "Beginne mit wenigen Kicks und steigere die Zahl. Übe zuerst ohne Zeitdruck, dann im Wettkampftempo und zuletzt ermüdet, z. B. am Ende einer Serie.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-delfin-einarm",
+  "name": "Einarmiges Delfinkicken",
+  "cat": [
+   "uw",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du kickst Delfin unter Wasser oder nahe der Oberfläche, ein Arm ist nach vorne in Streamline gestreckt, der andere liegt seitlich am Körper.",
+  "goal": "Rumpf und Schulter getrennt voneinander ansteuern, ohne dass der Körper schief wird. Bereitet den ersten Armzug beim Auftauchen vor.",
+  "errors": "Der Körper kippt zur Seite des angelegten Arms.\nDer vordere Arm wandert aus der Mitte.\nDie Welle wird unruhig.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Wechsle die Seiten. Am Ende kommen der Breakout und der erste Armzug dazu.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-delfin-kopf",
+  "name": "Kopf-Kontrast-Kicks",
+  "cat": [
+   "uw",
+   "kick",
+   "body",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du kickst abwechselnd ein Stück mit dem Kopf fest zwischen den Oberarmen (Blick nach unten) und ein Stück mit leicht angehobenem Kopf.",
+  "goal": "Selbst spüren, wie stark ein angehobener Kopf bremst. Das macht die richtige Kopfhaltung leichter merkbar.",
+  "errors": "Der Unterschied wird zu klein ausgeführt.\nDie schlechte Kopfhaltung bleibt auch danach bestehen.",
+  "prog": "Beginne langsam und werde schneller. Miss zum Vergleich die Zeit über eine kurze Strecke. Hör immer mit der richtigen Kopfhaltung auf.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-delfin-tiefe",
+  "name": "Tiefensteuerung unter Wasser",
+  "cat": [
+   "uw",
+   "kick",
+   "start",
+   "turn"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "other"
+  ],
+  "equipOther": "Markierung, z. B. Leine oder Stange in der gewünschten Tiefe (optional)",
+  "desc": "Nach Start oder Abstoß kickst du gezielt in einer bestimmten Tiefe, etwa einen Meter unter der Oberfläche, und steigst dann flach und kontrolliert zur Oberfläche auf.",
+  "goal": "Direkt unter der Oberfläche entsteht viel Wellenwiderstand. Wer zu tief taucht, hat einen langen Weg nach oben. Ziel ist die richtige Tiefe: nach dem Start bei Kraul, Delfin und Rücken meist etwa 0,9–1,2 m.",
+  "errors": "Zu flach: Du kämpfst gegen die Wellen an.\nZu tief: Du musst steil auftauchen und bremst.\nDas Auftauchen ist abrupt statt flach.",
+  "prog": "Übe zuerst nach dem Abstoß von der Wand, dann nach dem Startsprung. Kontrolliere die Tiefe mit einem Unterwasservideo in Sprintz.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Technische Ausdifferenzierung Unterwasserphase (L. Dietrich)",
+  "sport": "swim",
+  "link": "",
+  "equipOpt": [
+   "other"
+  ]
+ },
+ {
+  "id": "r-brust-delfin",
+  "name": "Brust mit Delfinbeinschlag",
+  "cat": [
+   "breast",
+   "coord",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du schwimmst Brustarmzug, aber statt des Brustbeinschlags machst du einen Delfinbeinschlag. Der Kick kommt in dem Moment, in dem die Hände nach dem Zug wieder nach vorne schießen und du dich in die Streckung legst. Der Kopf geht zum Atmen hoch und taucht mit dem Vorschieben der Arme wieder ab, sodass eine Welle durch den Körper läuft.",
+  "goal": "Gefühl für die wellenförmige Bewegung im modernen Brustschwimmen: Hüfte hoch, Oberkörper taucht nach vorne-unten ein, und der Schwung wird in die Gleitphase mitgenommen. Gleichzeitig wird das Timing geschult, denn der Antrieb der Beine muss genau in die Streckung fallen.",
+  "errors": "Der Kick kommt während des Armzugs statt beim Vorschieben der Arme.\nDie Welle ist zu groß, du tauchst zu tief ab.\nDie Arme machen keine Pause in der Streckung.\nDie Knie werden stark angezogen (eher Brust- als Delfinbewegung).",
+  "prog": "Beginne mit Flossen und lass sie später weg. Schwimm dann im Wechsel 2 Züge mit Delfinkick und 2 Züge normal Brust. Danach schwimmst du ganze Lage und behältst dieselbe Welle bei.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de; Gängige Trainingspraxis",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-kraul-delfin",
+  "name": "Kraul mit Delfinbeinschlag",
+  "cat": [
+   "free",
+   "coord",
+   "body",
+   "kick"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Die Arme schwimmen normal Kraul, die Beine machen Delfinbeinschlag statt Kraulbeinschlag. Pro Armzug ein Delfinkick, also zwei Kicks pro Armzyklus. Der Kick kommt jeweils, wenn eine Hand vorne ins Wasser eintaucht.",
+  "goal": "Rhythmusgefühl zwischen Armen und Beinen, Rumpfspannung und Kraftausdauer. Der Wechsel der Beinarbeit zwingt dazu, Arm- und Beinbewegung bewusst aufeinander abzustimmen.",
+  "errors": "Kicks und Armzüge laufen unabhängig voneinander.\nDie Delfinwelle wird so groß, dass der Körper auf und ab schaukelt.\nDie Drehung um die Längsachse geht verloren, weil der Körper flach bleibt.\nAtmung mit angehobenem Kopf.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Wechsle abschnittsweise mit dem Kraulbeinschlag ab. Danach kommen Sprintabschnitte über 12,5 m.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-ruecken-delfin",
+  "name": "Rücken mit Delfinbeinschlag",
+  "cat": [
+   "back",
+   "coord",
+   "body",
+   "kick"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Die Arme schwimmen normal Rücken, die Beine machen Delfinbeinschlag. Pro Armzug ein Delfinkick, der Kick kommt beim Eintauchen der Hand. Die Hüfte bleibt hoch, der Kopf ruhig.",
+  "goal": "Rumpfspannung und Wasserlage in Rückenlage, Abstimmung von Armzug und Beinantrieb und eine kräftige Hüftbewegung – nützlich auch für den Übergang nach Start und Wende.",
+  "errors": "Die Hüfte sackt ab, du „sitzt“ im Wasser.\nDie Knie brechen durch die Oberfläche.\nDer Kopf nickt mit jedem Kick.\nDie Rotation um die Längsachse geht verloren.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Schwimm im Wechsel mit Rückenbeinschlag. Am Ende einer Bahn wechselst du in den Kraulbeinschlag, ohne den Rhythmus zu unterbrechen.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-brust-ueberkreuz",
+  "name": "Überkreuz-Brustschwimmen",
+  "cat": [
+   "breast",
+   "coord"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Arme und Beine arbeiten über Kreuz: Der rechte Arm macht einen halben Brustarmzug, gleichzeitig führt das linke Bein einen halben Brustbeinschlag aus. Danach wechseln: linker Arm mit rechtem Bein. Arm und Bein, die gerade nicht arbeiten, bleiben ruhig gestreckt.",
+  "goal": "Feines Gefühl für die Koordination von Arm- und Beinarbeit. Weil jeweils nur eine Hälfte arbeitet, merkst du direkt, ob die Bewegung Vortrieb bringt.",
+  "errors": "Der ruhende Arm oder das ruhende Bein ist nicht gestreckt, dadurch geht die Rückmeldung verloren.\nArm und Bein arbeiten nacheinander statt im richtigen Ablauf.\nDer Körper dreht sich zur Seite.",
+  "prog": "Schwimm zuerst langsam mit Gleitphase, dann flüssig. Schwerer wird es, wenn der ruhende Arm hinter dem Rücken das angewinkelte ruhende Bein greift.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-kraul-ueberkreuz",
+  "name": "Überkreuz-Kraulschwimmen",
+  "cat": [
+   "free",
+   "coord",
+   "kick"
+  ],
+  "level": [
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du schwimmst einarmig Kraul, und nur das gegenüberliegende Bein schlägt: rechter Arm mit linkem Bein, dann wechseln. Das andere Bein liegt ruhig gestreckt, der Pausenarm liegt vorne.",
+  "goal": "Du spürst, wie Arm und Gegenbein über den Rumpf zusammenarbeiten, und lernst, dabei ruhig im Wasser zu liegen.",
+  "errors": "Das ruhende Bein sinkt ab oder schlägt doch mit.\nDer Körper verdreht sich, weil der Rumpf nicht stabil ist.\nDer Beinschlag wird zur breiten Schere.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Wechsle nach 12,5 m die Seite. Danach schwimmst du ganze Lage und achtest auf die diagonale Spannung.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-kraul-einbein",
+  "name": "Kraulbeine einbeinig",
+  "cat": [
+   "free",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "board",
+   "fins"
+  ],
+  "desc": "Beim Kraulbeinschlag kickt nur ein Bein, das andere liegt ruhig gestreckt. Schwerer: Das ruhende Bein wird im Knie angewinkelt, sodass der Unterschenkel senkrecht nach oben zeigt. Das erzeugt mehr Widerstand, und das arbeitende Bein muss mehr leisten. Als Steigerung baust du das in die ganze Lage ein: Kraul schwimmen, aber nur ein Bein kickt.",
+  "goal": "Jedes Bein einzeln stärken und Seitenunterschiede erkennen. Das schwächere Bein lässt sich so gezielt trainieren. In der ganzen Lage wird zusätzlich die Rumpfstabilität gefordert.",
+  "errors": "Der Kick kommt aus dem Knie statt aus der Hüfte.\nDas ruhende Bein schlägt mit.\nDie Hüfte kippt zur Seite des angewinkelten Beins.\nBei der ganzen Lage geht der Rhythmus der Arme verloren.",
+  "prog": "Beginne mit Brett und Flossen, dann ohne Flossen. Danach winkelst du das ruhende Bein an, schwimmst in Streamline und zum Schluss in der ganzen Lage.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "board",
+   "fins"
+  ]
+ },
+ {
+  "id": "r-brust-beine-ruecken",
+  "name": "Brustbeine mit Armen hinter dem Rücken",
+  "cat": [
+   "breast",
+   "kick",
+   "breath",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Die Hände liegen auf dem Gesäß, die Arme sind gestreckt. Du schwimmst nur mit dem Brustbeinschlag. Zum Atmen hebst du den Kopf genau dann, wenn der Beinschlag dich nach vorne schiebt. Beim Anziehen der Beine sollen die Fersen die Fingerspitzen kurz berühren.",
+  "goal": "Wirkung und Timing des Beinschlags verbessern: Der Schub der Beine wird zum Atmen genutzt. Außerdem lernst du, die Fersen nah zum Gesäß zu führen, ohne die Knie unter den Bauch zu ziehen, und die Wasserlage stabil zu halten.",
+  "errors": "Die Knie werden unter den Bauch gezogen, die Hüfte sinkt.\nDie Fersen erreichen die Finger nicht.\nAtmung zur falschen Zeit, dadurch Stillstand.\nDie Füße sind beim Ausschlagen nicht nach außen gedreht.",
+  "prog": "Atme zuerst bei jedem Beinschlag, dann nur bei jedem zweiten. Danach nimmst du die Arme vorne in Streamline statt nach hinten.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-brust-ueber-unter",
+  "name": "Brust Über-/Unterwasser-Kombination",
+  "cat": [
+   "breast",
+   "uw",
+   "coord"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst abwechselnd einen normalen Brustzug und einen kompletten Tauchzug unter Wasser (langer Armzug bis zu den Oberschenkeln, ein Delfinkick, Arme vorschieben, Brustbeinschlag). Varianten: 2 Züge oben, 2 Tauchzüge.",
+  "goal": "Wechsel zwischen Überwasser-Rhythmus und Tauchzug, besseres Gleiten und Streamline-Gefühl. Der Tauchzug wird nebenbei für Start und Wende geübt.",
+  "errors": "Der Tauchzug wird zu flach oder zu tief.\nKopf hebt sich im Tauchzug.\nDie zweite Gleitphase an den Oberschenkeln wird ausgelassen.\nBeim Auftauchen fehlt der Schwung für den nächsten Zug.",
+  "prog": "Beginne im Wechsel 1:1, dann 2:2. Danach schwimmst du mehrere Tauchzüge am Stück. Zähl die Züge und miss die Zeit pro Bahn.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-indianer",
+  "name": "3er-Wechsel Kraul/Rücken („Indianerschwimmen“)",
+  "cat": [
+   "free",
+   "back",
+   "body",
+   "coord",
+   "im"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du schwimmst 3 Züge Kraul, drehst dich dann um die Längsachse auf den Rücken und schwimmst 3 Züge Rücken, dann wieder auf den Bauch – immer abwechselnd. Die Drehung entsteht aus dem Armzug heraus, die Beine kicken ohne Pause weiter.",
+  "goal": "Rotation um die Längsachse, Orientierung im Wasser und eine stabile Wasserlage in beiden Lagen. Der Wechsel bringt Abwechslung und schult die Koordination.",
+  "errors": "Die Drehung wird mit einer Pause gemacht, der Beinschlag bleibt stehen.\nDer Kopf geht beim Drehen hoch.\nDie Hüfte dreht nicht mit, nur die Schultern.\nIn Rückenlage sackt die Hüfte ab.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Wechsle zuerst alle 3 Züge, dann alle 2 und schließlich nach jedem Zug.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-brust-zugbreite",
+  "name": "Brust: Wechsel der Zugbreite",
+  "cat": [
+   "breast",
+   "pull",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Im normalen Rhythmus wechselst du zwischen einem sehr breiten und einem sehr engen Armzug. Dazwischen auch mal deinen normalen Zug schwimmen und vergleichen.",
+  "goal": "Durch den Unterschied zwischen breit und eng spürst du, welche Zugbreite für dich den meisten Vortrieb bringt. Das schärft das Gefühl für den eigenen Armzug (Differenzerfahrung).",
+  "errors": "Breit und eng unterscheiden sich kaum.\nDer breite Zug geht nach hinten über die Schultern hinaus.\nDer Rhythmus von Arm und Bein geht verloren.",
+  "prog": "Wechsle zuerst bei jedem Zug, dann in Abschnitten von 4 Zügen. Vergleiche Zugzahl und Zeit über 25 m.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de; Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-brust-beinwechsel",
+  "name": "Brustarmzug mit wechselnder Beinarbeit",
+  "cat": [
+   "breast",
+   "coord",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "buoy"
+  ],
+  "desc": "Die Arme schwimmen Brust, die Beine wechseln: mal Brustbeinschlag, mal Kraulbeinschlag, mal Delfinbeinschlag, mal gar nichts (mit Pullbuoy). Teilweise mit langer Gleitphase.",
+  "goal": "Feingefühl für die Abstimmung von Armen und Beinen: Durch die wechselnden Beine merkst du, wann im Brustzyklus der Beinantrieb kommen muss.",
+  "errors": "Die Beine laufen unabhängig von den Armen.\nDie Gleitphase fehlt.\nDer Kopf bleibt zu lange oben.",
+  "prog": "Schwimm zuerst je 25 m eine Variante, dann wechselst du innerhalb einer Bahn. Zum Schluss schwimmst du wieder normal Brust.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de; Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": [
+   "buoy"
+  ]
+ },
+ {
+  "id": "r-brust-beine-rueckenlage",
+  "name": "Brustbeinschlag in Rückenlage",
+  "cat": [
+   "breast",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "board"
+  ],
+  "desc": "Du liegst auf dem Rücken, die Arme gestreckt über dem Kopf oder ein Brett auf der Brust. Du machst Brustbeinschläge so, dass die Knie die Wasseroberfläche nicht durchbrechen: Die Fersen sinken nach unten, die Hüfte bleibt gestreckt, und der Schlag kommt als kräftiger Kick nach hinten.",
+  "goal": "Ein kräftigerer, wirksamerer Beinschlag mit stabiler Hüfte. Weil du die Knie sehen kannst, merkst du sofort, wenn du sie zu stark anziehst.",
+  "errors": "Die Knie kommen aus dem Wasser (Hüfte wird gebeugt).\nDie Füße sind beim Ausschlagen nicht nach außen gedreht.\nDie Beine schließen sich am Ende nicht.\nDie Hüfte sackt ab.",
+  "prog": "Halte zuerst ein Brett auf der Brust, dann die Arme an der Seite und zuletzt gestreckt über dem Kopf.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": [
+   "board"
+  ]
+ },
+ {
+  "id": "r-zeitlupe",
+  "name": "Zeitlupenkraul",
+  "cat": [
+   "free",
+   "coord",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "buoy",
+   "snork"
+  ],
+  "desc": "Du schwimmst Kraul extrem langsam, über und unter Wasser – jede Phase so langsam, wie es geht, ohne die Wasserlage zu verlieren. Die Beine schlagen ruhig weiter.",
+  "goal": "Je langsamer die Bewegung, desto schwerer ist es, Technik und Wasserlage zu halten. Dadurch werden technische Schwächen sichtbar und du lernst jede Phase des Armzugs genau kennen.",
+  "errors": "Die Hüfte sinkt ab, sobald das Tempo fällt.\nLangsam heißt nicht ungenau: Die Hand rutscht durch oder der Ellbogen fällt.\nKopf hebt sich zur Atmung.",
+  "prog": "Beginne mit Pullbuoy oder Schnorchel, später ohne. Wechsle dann zwischen langsam, normal und schnell, ohne die Technik zu verändern.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": [
+   "buoy",
+   "snork"
+  ]
+ },
+ {
+  "id": "r-stopp-kraul",
+  "name": "Stopp-Kraul",
+  "cat": [
+   "free",
+   "coord",
+   "pull",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "desc": "Du schwimmst Kraul und hältst den Arm an festen Punkten kurz an (z. B. „21-22“): nach dem Eintauchen in der Streckung, beim Fassen mit hohem Ellbogen, unter der Schulter und an der Hüfte. Variante „Liegenlassen“: nach 3 Zügen einen Arm vorne und einen hinten gestreckt liegen lassen, bis 23 zählen, dann weiter. Die Beine kicken immer weiter.",
+  "goal": "Jede Position des Armzugs bewusst einnehmen und kontrollieren. Die Pausen schulen außerdem eine stabile Wasserlage, wenn kein Arm Vortrieb liefert.",
+  "errors": "In der Pause sinken Hüfte und Beine ab.\nDie Positionen werden ungenau eingenommen.\nDer Beinschlag stoppt mit.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Beginne mit einem Stopp-Punkt, dann werden es mehrere. Danach schwimmst du ganze Lage ohne Stopp mit denselben Positionen.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": [
+   "fins"
+  ]
+ },
+ {
+  "id": "r-fussschlinge",
+  "name": "Kraul mit Fußschlinge",
+  "cat": [
+   "free",
+   "pull",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "strap"
+  ],
+  "desc": "Die Fußgelenke werden mit einer Schlinge zusammengebunden, ohne Pullbuoy. Du schwimmst nur mit den Armen, kurze Strecken bis höchstens 25 m. Versuche, die Füße trotzdem nahe an die Oberfläche zu bringen.",
+  "goal": "Kraft in den Armen und vor allem Rumpfstabilität: Ohne Pullbuoy sinken die Beine, wenn die Spannung fehlt.",
+  "errors": "Die Beine hängen tief, du schwimmst „bergauf“.\nHohlkreuz statt fester Rumpf.\nDie Frequenz wird hektisch, um nicht zu sinken.",
+  "prog": "Beginne mit 12,5 m, wenn nötig mit Pullbuoy, und steigere auf 25 m. Schwerer wird es mit Paddles.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-tischtennis",
+  "name": "Kraul mit Tischtennisball",
+  "cat": [
+   "free",
+   "feel",
+   "pull",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "other"
+  ],
+  "equipOther": "Tischtennisbälle",
+  "desc": "Du hältst in jeder Hand einen Tischtennisball fest und schwimmst Kraul. Dadurch ist die Handfläche kleiner, und du musst mehr mit dem Unterarm ziehen. Der Ball soll möglichst lange in der Hand bleiben. Ähnlich wie Faustschwimmen; als Gruppenübung ein lustiger Wettbewerb.",
+  "goal": "Den Unterarm als wichtige Antriebsfläche spüren und in den Zug einbauen. Wer den Ball danach weglegt, merkt den Unterschied deutlich (Kontrast).",
+  "errors": "Der Ellbogen fällt nach unten.\nDie Hand verkrampft so stark, dass die Schulter fest wird.\nDie Frequenz steigt, ohne mehr Vortrieb.",
+  "prog": "Schwimm im Wechsel 25 m mit Ball und 25 m ohne. Danach kannst du mit Faustschwimmen oder Unterarm-Paddles weitermachen.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOpt": []
+ },
+ {
+  "id": "r-kraul-rueckwaerts",
+  "name": "Kraul rückwärts",
+  "cat": [
+   "free",
+   "feel",
+   "back",
+   "coord",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du liegst auf dem Rücken und schwimmst die Kraul-Armbewegung, aber rückwärts: Die Arme kommen über Wasser von hinten nach vorne zum Kopf, und der Zug geht unter Wasser mit Handrücken und Unterarm. Die Beine kicken in Rückenlage weiter. Die stabile Wasserlage ist das Wichtigste.",
+  "goal": "Du bekommst ein Gefühl für das Wasser an Handrücken und Unterarm und lernst, auch in ungewohnter Richtung stabil zu liegen.",
+  "errors": "Die Hüfte sackt ab.\nDer Kopf hebt sich, um zu schauen.\nDie Arme schlagen hektisch statt gezielt zu drücken.",
+  "prog": "Beginne mit kurzen Strecken mit Flossen und lass sie später weg. Schwimm zuerst langsam, dann flüssig. Am Anfang klappt es oft nicht gleich.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-var-ellbogen",
+  "name": "Kraul-Armzug mit variierter Ellbogenbeugung",
+  "cat": [
+   "free",
+   "feel",
+   "pull",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "buoy"
+  ],
+  "desc": "Du schwimmst Kraul und veränderst bewusst, wie stark du den Ellbogen beim Zug unter Wasser beugst: ein Stück mit ganz gestrecktem Arm (wie „Bodenkratzen“), ein Stück mit maximal angewinkeltem Arm (Hand dicht unter dem Körper), ein Stück leicht angewinkelt. Zum Beispiel je 4 Züge, dann wechseln, oder je 25 m.",
+  "goal": "Differenzerfahrung: Indem du deutlich andere Varianten ausprobierst, spürst du selbst, welche Beugung dir den meisten Vortrieb bringt, und findest deine eigene Lösung, statt nur ein Idealbild nachzumachen.",
+  "errors": "Die Varianten werden zu vorsichtig ausgeführt, der Unterschied ist kaum spürbar.\nEs wird nur eine Variante lang geschwommen.\nHinweis: Die Übung soll die Bewegung variieren, nicht die „falschen“ Varianten einschleifen.",
+  "prog": "Beginne mit Pullbuoy, später ohne. Schwimm die Varianten zuerst in fester Reihenfolge, dann zufällig auf Zuruf. Vergleiche Zugzahl und Zeit pro Variante.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de (Bodenkratzen als Kontrastübung); Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": [
+   "buoy"
+  ]
+ },
+ {
+  "id": "r-var-hand",
+  "name": "Kraul mit variierter Handstellung",
+  "cat": [
+   "free",
+   "feel",
+   "pull",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst Kraul und veränderst die Hand: Finger leicht gespreizt, Finger fest geschlossen, Hand zur Faust, Handgelenk gebeugt, Handgelenk gestreckt, Daumen abgespreizt. Je ein paar Züge oder eine halbe Bahn pro Variante.",
+  "goal": "Gefühl dafür, wie die Hand das Wasser fasst und wie viel Druck welche Stellung aufbaut. Die Unterschiede schärfen das Wassergefühl.",
+  "errors": "Varianten zu ähnlich.\nAndere Teile der Technik ändern sich unbemerkt mit.",
+  "prog": "Wechsle zuerst zwischen zwei Varianten, dann zwischen vielen. Zum Schluss kommen sie zufällig auf Zuruf.",
+  "src": "Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-var-beinrhythmus",
+  "name": "Kraul mit wechselndem Beinschlagrhythmus",
+  "cat": [
+   "free",
+   "kick",
+   "coord",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst Kraul und änderst, wie viele Beinschläge auf einen Armzyklus kommen: 2er-, 4er- und 6er-Beinschlag im Wechsel, z. B. je 25 m.",
+  "goal": "Bewusstsein für die Abstimmung zwischen Armen und Beinen und für den eigenen Rhythmus. Sprinter*innen schwimmen meist mit 6er-Beinschlag, auf längeren Strecken ist der 2er-Beinschlag häufig.",
+  "errors": "Der Rhythmus der Arme passt sich nicht an.\nDer 2er-Beinschlag wird zum Nachziehen der Beine.\nDie Wasserlage verändert sich stark.",
+  "prog": "Schwimm zuerst jeden Rhythmus auf einer eigenen Bahn. Danach wechselst du innerhalb einer Bahn und zum Schluss auf Zuruf.",
+  "src": "Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95; Gängige Trainingspraxis",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-var-kopf-kraul",
+  "name": "Kraul mit variierter Kopfhaltung",
+  "cat": [
+   "free",
+   "body",
+   "breath",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst Kraul und veränderst die Kopfhaltung: Blick senkrecht nach unten, Blick schräg nach vorne, Kinn zur Brust, Kopf ganz hoch (Wasserballkraul). Je ein Stück, dann wechseln.",
+  "goal": "Spüren, wie stark die Kopfhaltung die Lage der Hüfte und Beine beeinflusst, und die eigene beste Position finden.",
+  "errors": "Die Unterschiede sind zu klein.\nDie extreme Variante wird zu lang geschwommen.",
+  "prog": "Beginne mit zwei Varianten, dann werden es mehrere. Schwimm zum Schluss immer mit deiner besten Haltung.",
+  "src": "Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "sport": "swim",
+  "equipOther": "",
+  "link": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-kraul-paddeltechnik",
+  "name": "Kraul „Paddel-Technik“",
+  "cat": [
+   "free",
+   "coord",
+   "pull"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Wie beim Kanufahren: Eine Hand taucht vorne ein, während die andere hinten aus dem Wasser kommt. Die Arme stehen sich also immer ungefähr gegenüber.",
+  "goal": "Gleichmäßiger Vortrieb ohne Lücken zwischen den Armzügen – das Gegenteil des Abschlagschwimmens und eher die Koordination, die im Sprint gebraucht wird.",
+  "errors": "Die Arme rutschen doch in einen Abschlag-Rhythmus.\nDie Rotation wird hektisch und unsauber.",
+  "prog": "Beginne langsam und steigere dich bis zum Wettkampftempo.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-kraul-arme-beine",
+  "name": "Kraul Arme-/Beine-Wechsel",
+  "cat": [
+   "free",
+   "pull",
+   "kick"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "board"
+  ],
+  "desc": "25 m Kraulbeine mit Brett, dann das Brett zwischen die Beine klemmen (statt Pullbuoy) und 25 m Kraularme im Sprint. Mehrfach wiederholen.",
+  "goal": "Arme und Beine einzeln gezielt belasten, damit jeder Antrieb für sich wirksamer wird.",
+  "errors": "Die Beine treten bei den Armen mit.\nKopf hoch bei den Beinen, dadurch schlechte Lage.",
+  "prog": "Steigere die Zahl der Wiederholungen. Danach schwimmst du Abschnitte im Sprint.",
+  "src": "Lüning, H. (2015/2023): 8 Technikübungen für das Kraulschwimmen. swim.de",
+  "link": "https://swim.de/training/8-technikuebungen-fuer-das-kraulschwimmen-59545/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-brust-gleiten",
+  "name": "Brust mit langer Gleitphase (Golf-Score)",
+  "cat": [
+   "breast",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "desc": "Du schwimmst Brust mit extrem langer Gleitphase. Auf einigen 50-m-Abschnitten werden Zeit und Zugzahl gemessen. Zugzahl plus Zeit in Sekunden ergibt den „Golf-Score“, den du über die Wochen senken willst.",
+  "goal": "Eine möglichst stromlinienförmige, widerstandsarme Position festigen und mit dem Score eine einfache Rückmeldung bekommen.",
+  "errors": "Gleiten bis zum Stillstand.\nIn der Gleitphase hebt sich der Kopf.",
+  "prog": "Miss zuerst deinen Score und versuche, ihn zu senken. Danach hältst du ihn bei höherem Tempo.",
+  "src": "Lüning, H. (2016/2023): Technikübungen Brust. swim.de",
+  "link": "https://swim.de/training/technikuebungen-brust/",
+  "sport": "swim",
+  "equipOther": "",
+  "equipOpt": []
+ },
+ {
+  "id": "r-uebertreibungskicks",
+  "name": "Übertreibungskicks (Delfin mit großer Amplitude)",
+  "cat": [
+   "uw",
+   "kick",
+   "body",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "fins"
+  ],
+  "equipOpt": [],
+  "desc": "Du kickst mit Flossen unter Wasser Delfin und machst jede Welle bewusst übertrieben groß: Die Bewegung beginnt schon an Brust und Schultern, läuft über Hüfte und Knie bis in die Flossenspitzen, und die Füße schlagen weit nach oben und unten aus. Das geht in allen Körperlagen: Bauch-, Rücken- und Seitenlage, auch im Wechsel. Die Arme bleiben in enger Streamline.",
+  "goal": "Die ganze Körperwelle spüren und den Rumpf als Ursprung des Delfinbeinschlags nutzen. Die Flossen verstärken die Rückmeldung, ob die Welle sauber bis in die Füße durchläuft. Gleichzeitig kräftigt die große Amplitude Rumpf- und Hüftmuskulatur. Als Übertreibung ist es eine Kontrastübung – im Wettkampf wird mit kleinerer Amplitude und höherer Frequenz gekickt.",
+  "errors": "Die Welle kommt nur aus den Knien, der Oberkörper bleibt steif.\nDie Streamline öffnet sich, die Arme wackeln mit.\nDer Kopf nickt mit und lenkt die Welle.\nDu tauchst durch die großen Ausschläge auf und ab statt geradeaus.",
+  "prog": "Beginne in Bauchlage, dann in Rückenlage und Seitenlage. Danach wechselst du die Lage, z. B. nach je 4 Kicks. Kick anschließend im Wechsel mit kleinen, schnellen Kicks (siehe Variations- und Übertreibungs-Kicks) und zum Schluss ohne Flossen in Wettkampfamplitude.",
+  "src": "Übungssammlung Startsprung + Unterwasserphase (L. Dietrich); Praxiserfahrung",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-hammerhead",
+  "name": "Hammerhead-Kicks",
+  "cat": [
+   "uw",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du kickst Delfin, die Arme sind über dem Kopf verschränkt: Die Hände liegen hinten auf dem Trapezmuskel, die Unterarme auf dem Hinterkopf. Kopf und Arme bilden so einen breiten „Hammerkopf“ vor dem Körper. Gekickt wird an der Oberfläche oder knapp darunter, Blick nach unten.",
+  "goal": "Weil die Arme nicht als Streamline vorne helfen, musst du Kopf und Oberkörper allein über die Rumpfspannung ruhig und gerade halten, und die Welle muss aus Brust und Hüfte kommen. Die breite Front erzeugt mehr Widerstand, dadurch wird der Beinschlag zusätzlich gekräftigt.",
+  "errors": "Der Kopf nickt bei jedem Kick, die Ellbogen schwanken auf und ab.\nHohlkreuz, die Hüfte sinkt.\nDie Welle kommt nur aus den Knien.\nDie Hände rutschen vom Nacken nach vorne und die Haltung löst sich.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Übe erst an der Oberfläche, dann unter Wasser, erst in Bauchlage, dann in Rückenlage. Kick direkt danach Delfin in enger Streamline, um den Unterschied zu spüren.",
+  "src": "Praxiserfahrung (L. Dietrich)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-ruecken-einarm",
+  "name": "Einarmiges Rücken",
+  "cat": [
+   "back",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du schwimmst Rücken nur mit einem Arm, der andere macht Pause. Variante A: Der Pausenarm liegt am Oberschenkel. Variante B (schwerer): Der Pausenarm liegt gestreckt über dem Kopf im Wasser. Die Beine kicken gleichmäßig weiter. Nach 25 m oder einigen Zügen wechselst du den Arm.",
+  "goal": "Den Armzug eines Arms bewusst steuern: Eintauchen in Schulterlinie, früh Wasser fassen, mit gebeugtem Ellbogen bis zur Hüfte drücken. Dazu die Drehung um die Längsachse zur Seite des Zugarms.",
+  "errors": "Der Körper schlängelt, weil die Hand hinter dem Kopf eintaucht.\nKeine Rotation, der Körper bleibt flach.\nDer Zug wird mit gestrecktem Arm tief nach unten geführt.\nDie Hüfte sackt ab.",
+  "prog": "Lass den Pausenarm zuerst am Körper, dann vorne. Danach schwimmst du 3 Züge links, 3 rechts und 3 in ganzer Lage. Zum Schluss schwimmst du ganze Lage mit demselben Fokus.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-ruecken-doppelarm",
+  "name": "Doppelarm-Rücken",
+  "cat": [
+   "back",
+   "pull",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Beide Arme ziehen gleichzeitig: Sie kommen gemeinsam über Wasser nach hinten, tauchen schulterbreit ein und drücken gemeinsam bis zur Hüfte. Die Beine machen Rückenbeinschlag oder einen Brustbeinschlag pro Zug.",
+  "goal": "Druck und Zugbahn beider Arme spüren, ohne dass die Drehung um die Längsachse dazukommt. Die Übung fordert eine stabile Rumpfspannung, damit die Hüfte oben bleibt.",
+  "errors": "Die Hüfte sinkt beim Vorführen der Arme stark ab.\nDie Arme tauchen zu weit innen über dem Kopf ein.\nDer Kopf geht beim Zug nach vorne-oben.",
+  "prog": "Schwimm zuerst mit Brustbeinschlag, dann mit Rückenbeinschlag. Danach wechselst du mit einarmigem Rücken ab.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-ruecken-becher",
+  "name": "Rücken mit Becher auf der Stirn",
+  "cat": [
+   "back",
+   "body",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "other"
+  ],
+  "equipOpt": [],
+  "equipOther": "Becher oder kleine Wasserflasche",
+  "desc": "Du legst einen Becher oder eine kleine Wasserflasche auf die Stirn und schwimmst Rücken. Der Becher darf nicht herunterfallen. Zuerst nur Beinschlag mit den Armen am Körper, dann die ganze Lage.",
+  "goal": "Ein ruhiger Kopf als fester Punkt, um den sich der Körper dreht. Die Rotation soll unterhalb des Kopfes aus Schultern und Hüfte kommen.",
+  "errors": "Der Kopf dreht mit den Schultern mit.\nDas Kinn geht zur Brust oder der Kopf in den Nacken.\nDu wirst so vorsichtig, dass gar keine Rotation mehr stattfindet.",
+  "prog": "Beginne nur mit den Beinen, dann einarmig, danach in ganzer Lage. Zum Schluss schwimmst du schneller.",
+  "src": "",
+  "sport": "swim",
+  "link": ""
+ },
+ {
+  "id": "r-ruecken-seitlage",
+  "name": "Rücken-Seitlage-Wechsel (6-1-6, mit 3er-/5er-Rolle)",
+  "cat": [
+   "back",
+   "body",
+   "kick",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du liegst auf dem Rücken, aber gedreht in Seitenlage: Ein Arm liegt gestreckt über dem Kopf im Wasser, der andere am Oberschenkel, die obere Schulter ist aus dem Wasser. Nach 6 Beinschlägen machst du einen Zug und rollst dabei auf die andere Seite. Erweiterung: 3 bzw. 5 Züge ganze Lage, dann wieder in die Seitenlage.",
+  "goal": "Stabile Seitenlage in Rückenlage, eine Rotation, bei der Schulter und Hüfte zusammen drehen, und ein gleichmäßiger Beinschlag auch in gedrehter Lage.",
+  "errors": "Die Hüfte bleibt flach, nur die Schulter dreht.\nDer Kopf dreht mit.\nDer vordere Arm sinkt tief ab.\nBeim Wechsel entsteht eine Pause im Beinschlag.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Steigere dich von 6-1-6 über die 3er-Rolle und die 5er-Rolle bis zur ganzen Lage.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-ruecken-schulter-kinn",
+  "name": "Rücken: Schulter zum Kinn",
+  "cat": [
+   "back",
+   "body",
+   "var"
+  ],
+  "level": [
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Rücken und drehst bei jedem Zug so weit, dass die Schulter der Zugseite fast ans Kinn kommt. Der Kopf bleibt dabei ruhig.",
+  "goal": "Die Rotation übertrieben deutlich spüren (Kontrast). Danach findest du leichter das richtige Maß an Drehung für die ganze Lage.",
+  "errors": "Der Kopf kommt zur Schulter statt umgekehrt.\nDie Hüfte dreht nicht mit.\nDie Frequenz bricht stark ein.",
+  "prog": "Schwimm im Wechsel übertrieben und normal, z. B. je 25 m.",
+  "src": "Praxiserfahrung; Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-ruecken-huefte",
+  "name": "Rücken „Halten an der Hüfte“",
+  "cat": [
+   "back",
+   "pull"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du drückst jeden Zug ganz bis zur Hüfte durch, lässt die Hand dort kurz liegen und hebst den Arm dann mit dem Daumen voran aus dem Wasser.",
+  "goal": "Den Druck bis zum Ende des Zugs ausführen und die Hand sauber mit dem Daumen zuerst lösen, damit beim Herausheben wenig Wasser mitgenommen wird.",
+  "errors": "Der Zug endet schon an der Brust.\nDie Hand kommt mit dem Handrücken oder dem kleinen Finger zuerst heraus.\nDie Pause an der Hüfte wird so lang, dass der Körper absinkt.",
+  "prog": "Schwimm zuerst mit Pause, dann ohne, aber mit gleicher Endposition.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-rueckenwende-teil",
+  "name": "Rückenwende in Teilschritten",
+  "cat": [
+   "back",
+   "turn"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du zählst ab den Rückenfähnchen deine Züge bis zur Wende. Mit dem letzten Zug drehst du auf den Bauch, machst einen Armzug und gleich danach eine Rolle, die Füße setzen an der Wand auf, und du stößt dich in Rückenlage in Streamline ab. Zuerst langsam in Teilen, dann mit Zeitmessung von 5 m vor bis 5 m nach der Wand.",
+  "goal": "Eine flüssige, regelkonforme Rückenwende ohne Gleitpause nach dem Drehen auf den Bauch, mit festem Zählrhythmus ab den Fähnchen.",
+  "errors": "Nach dem Drehen auf den Bauch wird geglitten oder gekickt (Regelverstoß).\nZu nah oder zu weit an der Wand.\nAbstoß nicht in Streamline oder zu tief.\nUnsicherheit, weil die Zugzahl nicht feststeht.",
+  "prog": "Leg zuerst deine Zugzahl fest. Übe die Wende dann langsam und danach im Wettkampftempo. Zum Schluss misst du die Zeit und wertest das Video in Sprintz aus.",
+  "src": "World Aquatics Wettkampfbestimmungen (Schwimmen), Regeln zu Wende und Anschlag; Praxiserfahrung",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-rueckenstart-nudel",
+  "name": "Rückenstart „Brücke über die Nudel“",
+  "cat": [
+   "back",
+   "start"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "blocks",
+   "other"
+  ],
+  "equipOpt": [],
+  "equipOther": "Poolnudel",
+  "desc": "Eine Poolnudel liegt quer vor der Startwand auf dem Wasser, etwa einen halben Meter entfernt. Beim Rückenstart soll die Hüfte darüber fliegen, ohne sie zu berühren. Ein Partner kann die Nudel halten und den Abstand verändern.",
+  "goal": "Den Bogen im Rumpf und das Herausheben der Hüfte aus dem Wasser schulen, damit Gesäß und Oberschenkel nicht flach aufs Wasser schlagen.",
+  "errors": "Die Hüfte bleibt im Wasser und berührt die Nudel.\nKopf und Arme schwingen zu spät nach hinten.\nDie Füße rutschen an der Wand ab.",
+  "prog": "Die Nudel ist zuerst nah, dann weiter weg. Starte erst ohne Signal, dann mit dem Startsignal aus Sprintz.",
+  "src": "Technische Ausdifferenzierung Rückenstart (L. Dietrich); Praxiserfahrung",
+  "sport": "swim",
+  "link": ""
+ },
+ {
+  "id": "r-rueckenanschlag",
+  "name": "Rückenanschlag ab den Fähnchen",
+  "cat": [
+   "back",
+   "finish"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst aus verschiedenen Tempi auf die Wand zu und zählst ab den Rückenfähnchen die Züge bis zum Anschlag. Ziel ist, mit gestrecktem Arm hinter dem Kopf anzuschlagen, ohne dich umzudrehen und ohne zu gleiten.",
+  "goal": "Eine feste Zugzahl ab den Fähnchen und ein sicherer, schneller Anschlag ohne Blick zur Wand.",
+  "errors": "Umdrehen zur Wand kostet Zeit.\nKurzzug oder langes Gleiten vor der Wand.\nAnschlag mit gebeugtem Arm.\nKopf hebt sich.",
+  "prog": "Beginne langsam und steigere dich bis zum Wettkampftempo. Übe den Anschlag danach auch ermüdet am Ende einer Serie.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfin-einarm-333",
+  "name": "Einarmiger Schmetterling (3-3-3)",
+  "cat": [
+   "fly",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du schwimmst 3 Züge nur mit dem linken Arm, 3 nur mit dem rechten und 3 beidarmig. Der Pausenarm liegt vorne gestreckt (schwerer: am Körper). Geatmet wird nach vorne oder zur Seite des Zugarms. Die Beine machen zwei Delfinkicks pro Zug.",
+  "goal": "Den Armzug und seine Abstimmung mit dem Beinschlag ruhig und ohne die Last des vollen Zyklus lernen, vor allem den kräftigen zweiten Kick beim Herausdrücken der Hand.",
+  "errors": "Nur noch ein Kick pro Zug.\nDer Körper dreht stark zur Seite.\nDie Hand kommt über Wasser mit gebeugtem Arm nach vorne.\nKopf hebt sich weit zum Atmen.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Lass den Pausenarm zuerst vorne, dann am Körper. Verkürze die Folge von 3-3-3 auf 2-2-2 und 1-1-1.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfinspruenge",
+  "name": "Delfinsprünge",
+  "cat": [
+   "fly",
+   "body",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Im brusttiefen Wasser stößt du dich vom Boden schräg nach vorne-oben ab, tauchst mit gestreckten Armen vor dem Kopf schräg ein, gleitest kurz unter Wasser, kommst mit den Füßen wieder auf den Boden und springst gleich wieder ab. So geht es über die Breite des Beckens.",
+  "goal": "Einstieg in die Körperwelle: Kopf und Arme führen, die Hüfte folgt durch das „Loch“. Gut geeignet für Kinder und als Einstimmung auf Schmetterling.",
+  "errors": "Bauchklatscher, weil der Kopf oben bleibt.\nZu steil eintauchen und mit dem Kopf zum Boden.\nDie Arme sind nicht geschlossen.\nSicherheit: nur in ausreichend tiefem, aber stehtiefem Wasser.",
+  "prog": "Mach zuerst einzelne Sprünge, dann mehrere hintereinander. Danach kommt ein Delfinkick unter Wasser dazu.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfin-pause",
+  "name": "Schmetterling mit Pause in der Streckung",
+  "cat": [
+   "fly",
+   "coord",
+   "uw"
+  ],
+  "level": [
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Nach jedem Schmetterlingszug bleibst du mit den Armen in Streamline unter Wasser und machst 2–3 Delfinkicks, bevor der nächste Zug kommt.",
+  "goal": "Zeit für einen sauberen Ansatz jedes Zugs, eine geschlossene Streckung nach dem Eintauchen und die Verbindung von Welle und Armzug.",
+  "errors": "Die Arme gehen beim Eintauchen weit auseinander.\nDer Kopf schaut nach vorne statt nach unten.\nIn der Pause sinken die Beine ab.",
+  "prog": "Beginne mit 3 Kicks Pause, dann 2, dann 1. Danach schwimmst du ganze Lage.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfinarme-kraulbeine",
+  "name": "Delfinarme mit Kraulbeinschlag",
+  "cat": [
+   "fly",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Die Arme schwimmen Schmetterling, die Beine machen durchgehend Kraulbeinschlag.",
+  "goal": "Der Rhythmus wird leichter, sodass du dich ganz auf die Armbewegung konzentrieren kannst: breites Eintauchen, Zug unter dem Körper, flache Rückführung über Wasser.",
+  "errors": "Die Arme werden über Wasser gebeugt nach vorne gezogen.\nDer Kopf hebt sich weit.\nDie Beine stoppen beim Atmen.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Danach wechselst du mit der ganzen Lage ab.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfinarme-brustbeine",
+  "name": "Delfinarme mit Brustbeinschlag",
+  "cat": [
+   "fly",
+   "breast",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Die Arme schwimmen Schmetterling, die Beine machen einen Brustbeinschlag pro Armzug. Der Beinschlag kommt, wenn die Arme über Wasser nach vorne kommen und eintauchen.",
+  "goal": "Für Einsteiger: das Timing „Arme vor – Beine schlagen“ und das Gefühl für den Schwung nach vorne. Gleichzeitig eine Brücke zwischen Brust und Schmetterling.",
+  "errors": "Der Beinschlag kommt während des Zugs.\nDie Arme bleiben zu lange hinten.\nDer Kopf bleibt oben.",
+  "prog": "Schwimm zuerst langsam mit Gleiten, dann flüssig. Danach ersetzt du den Brustbeinschlag durch den Delfinbeinschlag.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-kick-zug-kick",
+  "name": "Schmetterling: Kick-Zug-Kick betont",
+  "cat": [
+   "fly",
+   "kick",
+   "coord"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du schwimmst ganze Lage und betonst die beiden Kicks bewusst: den ersten Kick, wenn die Hände vorne eintauchen, den zweiten, wenn die Arme hinten herausdrücken. Zähl dabei im Kopf mit („Eins – Zwei“).",
+  "goal": "Das richtige Timing der zwei Kicks pro Zyklus. Vor allem der zweite Kick hebt den Oberkörper zum Atmen und trägt die Arme nach vorne.",
+  "errors": "Nur ein Kick pro Zug.\nDer zweite Kick ist schwach oder kommt zu spät.\nBeide Kicks gleich groß, obwohl der Rhythmus unterschiedlich ist.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Schwimm zuerst langsam und steigere dich bis zum Wettkampftempo.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfin-seitatmung",
+  "name": "Schmetterling mit Seitatmung",
+  "cat": [
+   "fly",
+   "breath",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Schmetterling und atmest zur Seite wie beim Kraul, statt nach vorne. Danach im Wechsel mit normaler Atmung nach vorne.",
+  "goal": "Den Unterschied in der Wasserlage spüren: Bei Seitatmung bleibt der Kopf flacher. Aus dem Vergleich findest du die für dich bessere Atmung (Differenzerfahrung).",
+  "errors": "Der Körper dreht mit dem Kopf zur Seite.\nDie Arme werden unsymmetrisch.\nDer Kopf dreht zu spät und die Arme warten.",
+  "prog": "Schwimm zuerst je 25 m eine Variante. Danach wechselst du innerhalb einer Bahn.",
+  "src": "Praxiserfahrung; Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfin-atemmuster",
+  "name": "Schmetterling mit wechselndem Atemmuster",
+  "cat": [
+   "fly",
+   "breath",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du schwimmst Schmetterling und änderst, wann du atmest: bei jedem Zug, bei jedem zweiten Zug oder 2 Züge mit Atmung und 1 ohne.",
+  "goal": "Atmung und Körperwelle so koppeln, dass die Welle nicht abreißt, wenn geatmet wird. Gleichzeitig lernst du das Muster, das für dich am wenigsten bremst.",
+  "errors": "Bei Zügen ohne Atmung taucht der Kopf zu tief ein.\nBeim Atmen hebt sich der Oberkörper weit.\nDer Rhythmus wechselt mit dem Atemmuster.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Beginne mit einem festen Muster, danach wechselst du auf Zuruf.",
+  "src": "Praxiserfahrung; Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfin-qualitaet",
+  "name": "Qualitätsserien: 3 Züge Schmetterling + Kraul",
+  "cat": [
+   "fly",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst nach dem Abstoß 3 perfekte Züge Schmetterling und den Rest der Bahn Kraul. Später 4, 5 oder 6 Züge – aber nur so viele, wie du sauber schwimmen kannst.",
+  "goal": "Du schwimmst Schmetterling nur, solange die Technik sauber ist.",
+  "errors": "Zu viele Züge, die Technik zerfällt.\nDer Übergang zu Kraul ist unruhig.",
+  "prog": "Beginne mit 3 Zügen, dann 4, dann 6. Danach schwimmst du eine halbe und schließlich eine ganze Bahn Schmetterling.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-delfin-brust-kopplung",
+  "name": "Schmetterling-Brust-Kopplung",
+  "cat": [
+   "fly",
+   "breast",
+   "coord",
+   "body"
+  ],
+  "level": [
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du wechselst Zug um Zug zwischen Schmetterling und Brust: ein Zug Delfin, ein Zug Brust und so weiter. Die Körperwelle soll in beiden Lagen gleich durchlaufen.",
+  "goal": "Die gemeinsame Rumpfwelle beider Lagen bewusst machen und die Umstellung zwischen ihnen schulen.",
+  "errors": "Bei Brust wird die Welle flach und die Hüfte sinkt.\nBeim Delfin kommt der Brustbeinschlag mit.\nPausen beim Wechsel.",
+  "prog": "Schwimm zuerst langsam, dann flüssig. Danach wechselst du im Verhältnis 2:2.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-kippwende",
+  "name": "Kippwende Brust/Schmetterling",
+  "cat": [
+   "breast",
+   "fly",
+   "turn"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schlägst mit beiden Händen gleichzeitig an. Ein Arm geht sofort unter Wasser nah am Körper nach hinten, die Knie ziehen unter den Körper, die Füße setzen an der Wand auf. Der andere Arm geht über Wasser am Kopf vorbei nach vorne. Dann stößt du dich in Seitenlage ab und drehst in die Bauchlage. Zuerst im Stand an der Wand üben, dann aus dem Schwimmen.",
+  "goal": "Eine schnelle, regelkonforme Wende mit kurzem Wandkontakt und Abstoß in Streamline.",
+  "errors": "Anschlag nicht gleichzeitig mit beiden Händen (Regelverstoß).\nDie Knie kommen nicht nah genug an den Körper, die Drehung wird weit.\nAbstoß nach oben statt geradeaus.\nZu lange Pause an der Wand.",
+  "prog": "Übe zuerst im Stand, dann aus langsamem Schwimmen und danach im Wettkampftempo. Miss zum Schluss die Zeit über 5 m hin und zurück.",
+  "src": "World Aquatics Wettkampfbestimmungen (Schwimmen), Regeln zu Wende und Anschlag; Gängige Trainingspraxis",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-lagenwechselwenden",
+  "name": "Lagenwechselwenden",
+  "cat": [
+   "im",
+   "turn"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du übst jeden Wechsel einzeln: Schmetterling auf Rücken (beidhändiger Anschlag, Abstoß in Rückenlage), Rücken auf Brust (Anschlag in Rückenlage, dann als offene Wende, Rollwende rückwärts oder Rückwärtsrolle) und Brust auf Kraul (Kippwende, Abstoß in Seitenlage). Jeweils mit Zeitmessung von 5 m vor bis 5 m nach der Wand.",
+  "goal": "Sichere, schnelle Übergänge in der Lagenstaffel und beim Lagenschwimmen und das Finden der schnellsten Rücken-Brust-Wende für dich.",
+  "errors": "Beim Rücken-Brust-Wechsel wird vor dem Anschlag auf den Bauch gedreht (Regelverstoß).\nZu lange Pause beim Umorientieren.\nAbstoß in der falschen Lage.",
+  "prog": "Übe die Wenden zuerst einzeln, dann im Lagenablauf und danach im Wettkampftempo. Vergleiche zum Schluss die Varianten der Rücken-Brust-Wende (Technikvariationstraining).",
+  "src": "World Aquatics Wettkampfbestimmungen (Schwimmen), Regeln zu Wende und Anschlag; Praxiserfahrung",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-anschlag-kommando",
+  "name": "Anschlag auf Kommando",
+  "cat": [
+   "finish",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst im Wettkampftempo auf die Wand zu. Ab etwa 5 m vor der Wand passt du die letzten Züge so an, dass du ohne Gleiten und ohne kurzen Zwischenzug anschlägst. Die letzten Züge schwimmst du ohne Atmung. Ein Partner kann den Startpunkt variieren.",
+  "goal": "Den Anschlag sicher treffen, ohne Zeit durch Gleiten oder Kurzzüge zu verlieren.",
+  "errors": "Gleiten zur Wand.\nKurzer Zwischenzug.\nAtmen vor dem Anschlag.\nDen Kopf hochnehmen, um die Wand zu sehen.",
+  "prog": "Übe zuerst aus fester Entfernung, dann aus wechselnden Entfernungen und zuletzt ermüdet.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-anschlag-langarm",
+  "name": "Kraul-Anschlag mit „langem Arm“",
+  "cat": [
+   "free",
+   "finish"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Beim letzten Zug streckst du dich maximal zur Wand: Schulter nach vorne schieben, in die Seitenlage drehen, Kopf unten lassen, mit gestrecktem Arm anschlagen. Gut im Video zu vergleichen.",
+  "goal": "Die letzten Zentimeter gewinnen, indem die volle Körperlänge ausgenutzt wird.",
+  "errors": "Kopf hoch beim Anschlag.\nAnschlag mit gebeugtem Arm.\nFlach liegen statt in die Seitenlage zu drehen.",
+  "prog": "Beginne langsam und steigere dich bis zum Wettkampftempo. Werte danach das Video in Sprintz aus.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-zipper",
+  "name": "Kraul Fingerspitzen-Schleifen (Zipper)",
+  "cat": [
+   "free",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "In der Rückholphase ziehst du den Daumen seitlich am Körper hoch wie einen Reißverschluss und lässt dann die Fingerspitzen locker über die Wasseroberfläche nach vorne schleifen.",
+  "goal": "Eine hohe Ellbogenführung und eine lockere, körpernahe Rückführung des Arms.",
+  "errors": "Der Ellbogen fällt, die Hand kommt weit seitlich nach vorne.\nDie Schulter ist verspannt.\nDer Körper dreht zu wenig, dadurch klemmt die Schulter.",
+  "prog": "Schwimm zuerst langsam, dann in normalem Tempo. Danach schwimmst du ganze Lage ohne Schleifen, aber mit hohem Ellbogen.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-schulter-tippen",
+  "name": "Kraul mit Schulter-Tippen",
+  "cat": [
+   "free",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "In der Rückholphase tippt die Hand kurz auf die eigene Schulter, bevor sie nach vorne geht und eintaucht.",
+  "goal": "Gebeugter, hoher Ellbogen und kurzer Hebel in der Rückführung. Hilft auch, die Rotation zu spüren.",
+  "errors": "Der Arm schwingt gestreckt seitlich.\nDer Kopf hebt sich.\nDas Tippen bremst so stark, dass die Beine absinken.",
+  "prog": "Übe zuerst einarmig, dann beidarmig. Danach schwimmst du ganze Lage ohne Tippen mit derselben Armführung.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-skull-wechsel",
+  "name": "Skullen im Wechsel mit ganzer Lage",
+  "cat": [
+   "free",
+   "fly",
+   "feel",
+   "pull"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "buoy"
+  ],
+  "equipOpt": [
+   "buoy"
+  ],
+  "desc": "Du machst 4 Skullbewegungen vorne (Arme vor dem Kopf, Fingerspitzen leicht nach unten) und schwimmst dann 2 Züge Kraul. Variante: Skullen vorne mit beiden Armen, dann 1 Zug Schmetterling. So abwechselnd über die ganze Bahn.",
+  "goal": "Das Gefühl aus dem Skullen direkt in den Armzug übertragen: Der Zug soll genau dort beginnen, wo du beim Skullen den Druck spürst.",
+  "errors": "Das Skullen wird zu groß und zu schnell.\nDer Übergang in den Zug ist ruckartig.\nDie Beine sinken beim Skullen ab.",
+  "prog": "Beginne mit Pullbuoy, später ohne. Wechsle zuerst im Verhältnis 4:2, dann 2:2. Danach schwimmst du nur noch ganze Lage.",
+  "src": "",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-superman-kicks",
+  "name": "Superman-Kicks",
+  "cat": [
+   "free",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Bauchlage, die Arme schulterbreit gestreckt nach vorne (nicht in Streamline), Handflächen nach unten, das Gesicht im Wasser, Blick zum Boden. Du machst Kraulbeine. Zum Atmen hebst du den Kopf kurz nach vorne oder drehst ihn zur Seite und gehst gleich wieder zurück.",
+  "goal": "Richtige Kopfhaltung: Der Kopf liegt ruhig zwischen den Armen, der Blick geht nach unten. So bleiben Hüfte und Beine oben. Die offene Armhaltung entspricht der Position vor dem Fassen des Wassers.",
+  "errors": "Blick nach vorne, dadurch sinken die Beine.\nDie Arme sinken tief ab oder gehen zu weit auseinander.\nDer Beinschlag kommt aus den Knien.\nBeim Atmen bricht die Lage zusammen.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Schwimm zuerst kurze Abschnitte ohne Atmung, dann mit Seitatmung. Danach schwimmst du ganze Lage mit derselben Kopfhaltung.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-pullbuoy-knoechel",
+  "name": "Kraul mit Pullbuoy zwischen den Knöcheln",
+  "cat": [
+   "free",
+   "pull",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "buoy"
+  ],
+  "equipOpt": [],
+  "desc": "Du klemmst den Pullbuoy zwischen die Knöchel statt zwischen die Oberschenkel und schwimmst Kraul nur mit den Armen, ohne Beinschlag.",
+  "goal": "Der Pullbuoy hebt die Beine weniger als sonst, deshalb musst du die Wasserlage aus der Rumpfspannung halten. Gute Vorstufe zum Schwimmen mit Fußschlinge.",
+  "errors": "Die Hüfte sackt ab, du schwimmst „bergauf“.\nDie Beine pendeln seitlich mit.\nHohlkreuz statt fester Rumpf.\nDie Frequenz wird hektisch.",
+  "prog": "Klemm den Pullbuoy zuerst zwischen die Oberschenkel, dann zwischen die Knie und danach zwischen die Knöchel. Zum Schluss schwimmst du mit Fußschlinge ohne Pullbuoy.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-rollkick",
+  "name": "Rollkick (Arme am Körper)",
+  "cat": [
+   "free",
+   "body",
+   "kick",
+   "breath"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Bauchlage, beide Arme liegen locker am Körper, das Gesicht im Wasser, Blick zum Boden. Du kickst gleichmäßig Kraulbeine und rollst dabei immer wieder über die Längsachse von einer Seitenlage in die andere – Schulter und Hüfte drehen gemeinsam. In der Seitenlage hältst du kurz, zum Atmen drehst du den Kopf mit der Rolle zur Seite. Variante: dasselbe in Rückenlage, dann ohne Atemdrehung.",
+  "goal": "Drehung um die Längsachse aus dem ganzen Körper und ein gleichmäßiger Beinschlag, der auch während der Rotation nicht aussetzt. Ohne Armbewegung kannst du dich ganz auf Rotation, Kopf und Beine konzentrieren.",
+  "errors": "Nur die Schultern drehen, die Hüfte bleibt flach.\nDer Kopf dreht mit, auch wenn nicht geatmet wird.\nDer Beinschlag wird bei der Drehung breit oder stoppt.\nDu schlängelst seitlich.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Übe erst in Bauchlage, dann in Rückenlage. Halte die Positionen zuerst länger und roll später flüssig. Danach kommt der Seitlage-Wechsel mit Armzug.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz; Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21) (Torpedo)",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-hundepaddeln",
+  "name": "Hundepaddeln (Doggy Paddle)",
+  "cat": [
+   "free",
+   "pull",
+   "feel"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du schwimmst Kraul, aber die Arme bleiben ganz unter Wasser: Jeder Arm fasst vor dem Kopf das Wasser, zieht kurz bis etwa unter die Brust und wird dann unter Wasser wieder nach vorne geschoben. Abwechselnd links und rechts, Gesicht im Wasser, Beine kicken weiter.",
+  "goal": "Den Anfang des Zugs bewusst spüren: früh mit hohem Ellbogen und senkrechtem Unterarm fassen, statt das Wasser nach unten zu drücken. Weil die Rückführung wegfällt, bleibt die ganze Aufmerksamkeit beim Fassen.",
+  "errors": "Die Hand drückt nach unten statt nach hinten.\nDer Ellbogen fällt beim Fassen ab.\nDie Hände kreuzen vor dem Kopf.\nDer Kopf hebt sich.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Danach kommt der Long Dog und dann die ganze Lage mit demselben Fassen.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-long-dog",
+  "name": "Long Dog",
+  "cat": [
+   "free",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Wie Hundepaddeln, aber jeder Zug geht ganz durch bis zur Hüfte. Danach wird der Arm unter Wasser nah am Körper wieder nach vorne geschoben. Die Rotation um die Längsachse ist wie beim normalen Kraul.",
+  "goal": "Vollständige Zuglänge und ein gleichmäßiger Rhythmus der Arme unter Wasser, ohne dass die Rückführung über Wasser stört.",
+  "errors": "Der Zug endet zu früh unter der Brust.\nBeim Vorschieben wird viel Widerstand erzeugt, weil der Arm weit vom Körper ist.\nKeine Rotation.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Danach wechselst du mit der ganzen Lage ab.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-5-zuege-stopp",
+  "name": "5 Züge & Stopp",
+  "cat": [
+   "free",
+   "pull",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst 5 Züge Kraul und bleibst dann in der Endposition liegen: ein Arm vorne gestreckt, der andere hinten an der Hüfte, Körper in Seitenlage. Kurz halten (z. B. bis 3 zählen), dann die nächsten 5 Züge.",
+  "goal": "Den Zug wirklich bis zur Hüfte durchdrücken und prüfen, ob die Endposition stimmt: gestreckter Körper, ruhige Seitenlage, Hand hinten am Oberschenkel.",
+  "errors": "Der hintere Arm endet schon an der Brust.\nIn der Pause sinken die Beine.\nDer Körper liegt flach statt seitlich.",
+  "prog": "Halte zuerst nach 5 Zügen an, dann nach 3. Danach hältst du nur noch kurz. Zum Schluss schwimmst du ganze Lage und drückst voll durch.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-achsel-pause",
+  "name": "Achsel-Pause (Armpit Pause)",
+  "cat": [
+   "free",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "In der Rückführung ziehst du die Hand nah am Körper nach oben, bis der Daumen kurz an der Achsel anhält. Dann führst du den Arm locker nach vorne und tauchst vor der Schulter ein.",
+  "goal": "Hoher Ellbogen und kurzer Hebel in der Rückführung, entspannte Schulter und ein kontrolliertes Eintauchen vor der Schulter.",
+  "errors": "Der Arm schwingt gestreckt und weit seitlich.\nDie Pause wird so lang, dass die Beine absinken.\nDie Hand taucht über die Körpermitte ein.",
+  "prog": "Übe zuerst einarmig, dann beidarmig und danach ohne Pause mit gleicher Armführung. Ähnliche Übungen sind Schulter-Tippen und Zipper.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-front-quadrant",
+  "name": "Front Quadrant (Fast-Abschlag)",
+  "cat": [
+   "free",
+   "coord",
+   "pull"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Kraul und beginnst mit dem Zug des vorderen Arms erst, wenn die andere Hand fast vorne angekommen ist, also etwa am Kopf vorbei. Es ist immer eine Hand vor dem Kopf.",
+  "goal": "Lange Streckung nach vorne und Zuglänge, ohne die Pause des Abschlagschwimmens. Brücke zwischen Abschlag und der stärker überlappenden Sprintkoordination.",
+  "errors": "Der vordere Arm wartet doch bis zum Abschlag.\nDer vordere Arm sinkt beim Warten ab.\nIm Sprint wird die Koordination nicht wieder geöffnet.",
+  "prog": "Beginne mit dem Abschlagschwimmen, dann kommt Front Quadrant, danach die Paddel-Technik. Zum Schluss schwimmst du ganze Lage im Wettkampftempo.",
+  "src": "Outpace Swimming (NZ): Swim Drill Library. Übungsname nach Outpace Swimming, Beschreibung: Sprintz; Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21) (Near Catch-Up); Tredict: Swimming Technique Workouts",
+  "link": "https://outpaceswimming.co.nz/swim-drill-videos/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-black-line",
+  "name": "Black-Line-Drill (Geradeaus schwimmen)",
+  "cat": [
+   "free",
+   "pull",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst genau über der schwarzen Linie am Beckenboden, die Wirbelsäule liegt über der Linie. Die Hände tauchen schulterbreit ein und ziehen bewusst gerade nach hinten. Variante: ein paar Züge mit geschlossenen Augen, dann prüfen, ob du noch über der Linie bist.",
+  "goal": "Geradlinig schwimmen und das Wasser gerade nach hinten drücken, statt zu schlängeln – wichtig fürs Freiwasser, wo es keine Linie gibt.",
+  "errors": "Die Hände kreuzen über die Körpermitte.\nZu breite oder große S-förmige Zugbahn.\nMit geschlossenen Augen ziehst du zu einer Seite.",
+  "prog": "Schwimm zuerst mit offenen Augen, dann einzelne Züge mit geschlossenen Augen und danach längere Abschnitte.",
+  "src": "Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-atemrhythmus-357",
+  "name": "Kraul mit wechselndem Atemrhythmus (3/5/7)",
+  "cat": [
+   "free",
+   "breath",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Kraul und atmest jeden 3., 5. oder 7. Zug, abwechselnd zu beiden Seiten. Varianten: pro Bahn ein Rhythmus, oder innerhalb einer Bahn wechseln (z. B. 3-5-7-5-3).",
+  "goal": "Zu beiden Seiten atmen können, einen symmetrischen Zug entwickeln und die Atmung an Tempo und Belastung anpassen. Seltenes Atmen schult zusätzlich ruhiges Ausatmen unter Wasser.",
+  "errors": "Auf der ungewohnten Seite wird der Kopf gehoben.\nDie Luft wird angehalten statt unter Wasser auszuatmen.\nDer Zug wird bei langen Abschnitten ohne Atmung hektisch.",
+  "prog": "Beginne mit dem 3er-Rhythmus, dann 5er und 7er. Danach wechselst du innerhalb einer Bahn. Im Freiwasser kannst du auch einseitig oder alle 2 Züge atmen.",
+  "src": "Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21); Pushing Limits: Swim Drills Library; Tredict: Swimming Technique Workouts",
+  "link": "https://pushinglimits.club/en/knowledge/swim-drills-library",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-rotationskick-ruecken",
+  "name": "Rotationskick in Rückenlage (Schulter zum Kinn)",
+  "cat": [
+   "back",
+   "body",
+   "kick"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du liegst auf dem Rücken, die Arme am Körper, und kickst Rückenbeine. Der Kopf bleibt ruhig. Du drehst eine Schulter so weit nach oben, dass sie fast das Kinn berührt, und lässt die Hüfte mitdrehen. 6 Kicks halten, 3 Kicks flach auf dem Rücken, dann die andere Schulter zum Kinn.",
+  "goal": "Rotation um die Längsachse über die ganze Bahn, mit ruhigem Kopf und Hüfte, die mitdreht. Grundlage für das Rückenschwimmen und für das Kraul.",
+  "errors": "Der Kopf dreht mit.\nNur die Schulter dreht, die Hüfte bleibt flach.\nDer Beinschlag setzt bei der Drehung aus.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Beginne mit 6-3-6, danach rollst du flüssig. Weiter geht es mit „Rücken: Schulter zum Kinn“ mit Armzug.",
+  "src": "Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-wassertreten-arme",
+  "name": "Wassertreten nur mit den Armen",
+  "cat": [
+   "pull",
+   "feel"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "buoy"
+  ],
+  "equipOpt": [
+   "buoy"
+  ],
+  "desc": "Im tiefen Wasser hältst du dich aufrecht über Wasser, ohne die Beine zu benutzen. Die Ellbogen bleiben seitlich am Körper, die Unterarme waagerecht, die Hände skullen gleichmäßig nach außen und innen und erzeugen Auftrieb. Ein Pullbuoy zwischen den Beinen hilft, sie ruhig zu halten.",
+  "goal": "Wassergefühl: Druck mit Hand und Unterarm aufbauen und halten. Die Bewegung soll aus dem Ellbogen kommen, nicht aus dem Handgelenk.",
+  "errors": "Die Handgelenke knicken ab.\nDie Bewegung wird ruckartig statt gleichmäßig.\nDie Beine helfen mit.",
+  "prog": "Beginne mit kurzen Zeitabschnitten und verlängere sie. Nimm zuerst einen Pullbuoy, später nicht mehr. Schwerer wird es, wenn die Hände halb aus dem Wasser schauen.",
+  "src": "Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-vertikal-skullen",
+  "name": "Vertikales Skullen vorwärts und rückwärts",
+  "cat": [
+   "pull",
+   "feel"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du bist aufrecht im tiefen Wasser, Kopf über Wasser, Füße zeigen zum Boden, keine Beinarbeit. Die Hände sind vor dem Körper. Zeigen die Fingerspitzen nach unten, schiebt dich das Skullen vorwärts; zeigen sie nach oben, bewegst du dich rückwärts.",
+  "goal": "Feines Gefühl dafür, wie die Stellung von Hand und Unterarm die Richtung des Drucks bestimmt.",
+  "errors": "Die Beine paddeln mit.\nDie Bewegung wird zum Brustarmzug.\nDie Hände sind flach statt angestellt.",
+  "prog": "Skulle zuerst vorwärts, dann rückwärts. Danach wechselst du auf Zuruf.",
+  "src": "Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-stuhl-skullen",
+  "name": "Stuhl-Skullen",
+  "cat": [
+   "pull",
+   "feel",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Kopf über Wasser, die Knie zur Brust gezogen wie im Sitzen, die Arme vor dem Körper, Fingerspitzen nach unten. Mit kräftigem Skullen bewegst du dich vorwärts. Die Finger bleiben geschlossen.",
+  "goal": "Kräftiges Skullen in Verbindung mit Bauchmuskelarbeit. Zu weit gespreizte Finger oder falsche Handstellung merkst du hier sofort.",
+  "errors": "Das Skullen wird zum Brustarmzug.\nDie Finger sind gespreizt.\nDie Knie sinken nach unten.",
+  "prog": "Bleib zuerst auf der Stelle, dann bewegst du dich vorwärts. Danach kommen kurze Sprintabschnitte.",
+  "src": "Bullock, D.: Swimming Drills – Improve your speed and efficiency (10k Training Guide, S. 11–21)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-ausatmen",
+  "name": "Ausatmen unter Wasser (Blubbern)",
+  "cat": [
+   "breath"
+  ],
+  "level": [
+   "beg"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du atmest unter Wasser gleichmäßig durch Mund oder Nase aus, sodass Blasen aufsteigen, und hebst bzw. drehst den Kopf nur kurz zum Einatmen. Für Einsteiger zuerst im Stand am Beckenrand oder in Bauchlage am Rand bzw. auf einer Matte, dann beim Kraulschwimmen über eine Bahn.",
+  "goal": "Ruhiges, gleichmäßiges Ausatmen unter Wasser, damit beim Kopfdrehen nur noch eingeatmet werden muss. Nimmt Hektik und Luftnot aus dem Schwimmen.",
+  "errors": "Luft anhalten und alles auf einmal ausstoßen.\nAusatmen erst über Wasser.\nKopf zum Atmen weit anheben.",
+  "prog": "Übe zuerst im Stand, dann in Bauchlage am Rand. Danach schwimmst du Kraulbeine mit Seitatmung und zum Schluss ganze Lage.",
+  "src": "Pushing Limits: Swim Drills Library; AnalysisSwim: Freestyle Drills Finder. Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "link": "https://pushinglimits.club/en/knowledge/swim-drills-library",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-tarzan",
+  "name": "Tarzan-Kraul (Wasserballkraul)",
+  "cat": [
+   "free",
+   "pull",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Kraul mit dem Kopf über Wasser und Blick nach vorne, wie beim Wasserball. Kräftiger Beinschlag und eine höhere Frequenz halten die Lage.",
+  "goal": "Kraft und kräftiger Beinschlag, frühes Fassen vor dem Kopf, Orientierung nach vorne (Freiwasser). Im Kontrast zur normalen Kopfhaltung spürst du deutlich, wie viel ein gesenkter Kopf bringt.",
+  "errors": "Die Beine sinken stark ab.\nDie Hände drücken nach unten, um den Kopf zu halten.\nZu lange Strecken, die Schulter wird überlastet.",
+  "prog": "Beginne mit kurzen Abschnitten (10–15 m), danach wechselst du mit normaler Lage ab. Siehe auch „Kraul mit variierter Kopfhaltung“.",
+  "src": "Tredict: Swimming Technique Workouts; Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Heads Up Freestyle). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "link": "https://workouts.tredict.com/en/swimming/technique/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-zugzahl",
+  "name": "Zugzahl-Training (Strecke pro Zug)",
+  "cat": [
+   "free",
+   "coord",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "tempo"
+  ],
+  "equipOpt": [
+   "tempo"
+  ],
+  "desc": "Du zählst bei jeder Bahn deine Züge. Ziel: bei gleicher Zeit weniger Züge oder bei gleicher Zugzahl schneller. Als „Golf-Score“: Züge plus Sekunden einer Bahn zusammenzählen und senken.",
+  "goal": "Effizienz: Wie weit trägt dich jeder Zug? Eine einfache, messbare Rückmeldung für das Techniktraining.",
+  "errors": "Zugzahl wird nur über Gleiten gesenkt, das Tempo bricht ein.\nAbstoß unterschiedlich lang, dadurch kein Vergleich.\nZählen wird vergessen, sobald es anstrengend wird.",
+  "prog": "Schwimm zuerst locker, dann in mittlerem Tempo und danach im Wettkampftempo. Mit einem Taktgeber kannst du eine feste Frequenz vorgeben.",
+  "src": "Tredict: Swimming Technique Workouts",
+  "link": "https://workouts.tredict.com/en/swimming/technique/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-laenge-frequenz",
+  "name": "Kontrast Zuglänge – Zugfrequenz",
+  "cat": [
+   "free",
+   "coord",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "tempo"
+  ],
+  "equipOpt": [
+   "tempo"
+  ],
+  "desc": "Du schwimmst im Wechsel Abschnitte mit sehr langen Zügen und niedriger Frequenz und Abschnitte mit kurzen Zügen und hoher Frequenz, z. B. je 25 m. Danach suchst du die Mischung, mit der du bei gleichem Aufwand am schnellsten bist.",
+  "goal": "Gefühl für das Zusammenspiel von Zuglänge und Zugfrequenz und das Finden des eigenen besten Verhältnisses (Differenzerfahrung). Gerade im Sprint wichtig.",
+  "errors": "Die Extreme sind nicht deutlich genug.\nBei hoher Frequenz rutscht die Hand durch.\nBei langen Zügen wird geglitten bis zum Stillstand.",
+  "prog": "Schwimm Zuglänge und Zugfrequenz zuerst auf getrennten Bahnen, dann wechselst du innerhalb einer Bahn. Danach gibst du mit einem Taktgeber feste Frequenzen vor.",
+  "src": "Tredict: Swimming Technique Workouts; Differenzielles Lernen nach Schöllhorn; kritisch dazu: Künzell & Hossner (2012), Sportwissenschaft 42, 83–95",
+  "link": "https://workouts.tredict.com/en/swimming/technique/",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-qualle",
+  "name": "Qualle (Mushroom Float)",
+  "cat": [
+   "body",
+   "breath"
+  ],
+  "level": [
+   "beg"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Im stehtiefen Wasser atmest du ein, ziehst die Knie zur Brust, umfasst sie mit den Armen und lässt dich mit dem Gesicht nach unten treiben. Der Rücken schwimmt wie ein Pilz an der Oberfläche. Ein paar Sekunden halten, dann wieder hinstellen.",
+  "goal": "Erfahren, dass das Wasser trägt, und den eigenen Auftrieb spüren. Gute Wassergewöhnung und Vorbereitung auf das Gleiten.",
+  "errors": "Ausatmen gleich am Anfang, dadurch sinkst du ab.\nHektisches Aufstehen.\nKopf nicht ins Wasser.",
+  "prog": "Halte die Position zuerst kurz, dann länger. Danach streckst du dich aus der Qualle in den Seestern.",
+  "src": "AnalysisSwim: Freestyle Drills Finder. Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "link": "https://www.analysisswim.com/swim/article/freestyle-drills-finder",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-seestern",
+  "name": "Seestern (Floating Star)",
+  "cat": [
+   "body",
+   "breath"
+  ],
+  "level": [
+   "beg"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du liegst mit gestreckten, weit gespreizten Armen und Beinen in Bauchlage an der Oberfläche, das Gesicht im Wasser, und hältst die Luft an. Variante in Rückenlage mit Blick nach oben.",
+  "goal": "Ruhige, waagerechte Lage auf dem Wasser und Körperspannung. Grundlage für Gleiten und alle Schwimmlagen.",
+  "errors": "Kopf hebt sich, die Beine sinken.\nKörper ist schlaff.\nIn Rückenlage wird die Hüfte gebeugt.",
+  "prog": "Übe zuerst in Bauchlage, dann in Rückenlage. Danach wechselst du durch Drehen. Zum Schluss schließt du Arme und Beine zur Streamline.",
+  "src": "AnalysisSwim: Freestyle Drills Finder. Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "link": "https://www.analysisswim.com/swim/article/freestyle-drills-finder",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-pfeilgleiten",
+  "name": "Pfeilgleiten (Streamline Float)",
+  "cat": [
+   "body",
+   "uw"
+  ],
+  "level": [
+   "beg"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du stößt dich mit beiden Füßen von der Wand ab und gleitest in Bauchlage in enger Streamline: Hände übereinander, Arme an den Ohren, Kopf zwischen den Armen, Beine geschlossen und gestreckt. So weit gleiten, wie es geht.",
+  "goal": "Die widerstandsärmste Körperhaltung kennenlernen – die Grundlage für Abstoß, Start und Wende in allen Lagen.",
+  "errors": "Kopf hebt sich zum Schauen.\nHände liegen nebeneinander statt übereinander.\nBeine gehen auseinander.\nAbstoß nach unten oder oben.",
+  "prog": "Miss zuerst deine Gleitweite. Danach gleitest du auch in Rücken- und Seitenlage. Zum Schluss kommen aus dem Gleiten Kraulbeine dazu.",
+  "src": "AnalysisSwim: Freestyle Drills Finder. Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "link": "https://www.analysisswim.com/swim/article/freestyle-drills-finder",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-kraulbeine-rand",
+  "name": "Kraulbeine am Beckenrand",
+  "cat": [
+   "free",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "beg"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du hältst dich mit gestreckten Armen am Beckenrand oder an der Überlaufrinne fest und liegst in Bauchlage, das Gesicht im Wasser. Die Beine machen Kraulbeinschlag aus der Hüfte, die Füße locker und gestreckt. Zum Atmen den Kopf zur Seite drehen.",
+  "goal": "Den Beinschlag ohne Sorge um die Fortbewegung lernen: schmal, aus der Hüfte, mit lockeren Fußgelenken.",
+  "errors": "Radfahrbewegung aus den Knien.\nFüße angezogen.\nKopf aus dem Wasser, die Beine sinken.",
+  "prog": "Beginne mit kurzen Abschnitten, dann kommt die Seitatmung dazu. Danach schwimmst du Kraulbeine mit Brett und zum Schluss in Streamline.",
+  "src": "AnalysisSwim: Freestyle Drills Finder. Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "link": "https://www.analysisswim.com/swim/article/freestyle-drills-finder",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-kraulbeine-sitz",
+  "name": "Kraulbeine im Sitzen am Beckenrand",
+  "cat": [
+   "free",
+   "kick"
+  ],
+  "level": [
+   "beg"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du sitzt am Beckenrand, die Beine im Wasser, und machst Kraulbeinschläge mit fast gestreckten Knien und gestreckten, lockeren Füßen. Die Zehen „kochen“ das Wasser knapp unter der Oberfläche.",
+  "goal": "Für Einsteiger: die richtige Bein- und Fußhaltung sehen und spüren, bevor du liegst.",
+  "errors": "Starke Kniebeugung.\nFüße angezogen.\nDie Beine schlagen weit aus dem Wasser.",
+  "prog": "Beginne langsam und werde schneller. Danach kommen die Kraulbeine am Beckenrand in Bauchlage.",
+  "src": "AnalysisSwim: Freestyle Drills Finder. Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "link": "https://www.analysisswim.com/swim/article/freestyle-drills-finder",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-hoher-ellbogen-trocken",
+  "name": "Hoher Ellbogen am Beckenrand (Trockenübung)",
+  "cat": [
+   "free",
+   "pull"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du liegst bäuchlings auf dem Beckenrand, ein Arm hängt über die Kante ins Wasser. Du übst langsam das Fassen: Der Ellbogen bleibt oben, der Unterarm klappt nach unten, bis er senkrecht steht, dann drückst du das Wasser nach hinten. Auch an Land vor dem Spiegel möglich.",
+  "goal": "Die Armhaltung beim Fassen (hoher Ellbogen, senkrechter Unterarm) in Ruhe sehen und spüren, bevor sie im Schwimmen umgesetzt wird.",
+  "errors": "Der Ellbogen fällt nach unten und zieht voraus.\nDer Arm ist ganz gestreckt.\nDas Handgelenk knickt ab.",
+  "prog": "Übe zuerst langsam. Danach prüft eine zweite Person die Höhe deiner Ellbogen. Weiter geht es mit dem Hundepaddeln und dann mit der ganzen Lage.",
+  "src": "AnalysisSwim: Freestyle Drills Finder. Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "link": "https://www.analysisswim.com/swim/article/freestyle-drills-finder",
+  "sport": "swim",
+  "equipOther": ""
+ },
+ {
+  "id": "r-downhill-float",
+  "name": "Bergab-Lage (Downhill Float)",
+  "cat": [
+   "free",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du treibst in Bauchlage, die Arme am Körper, ohne dich fortzubewegen. Meist sinken die Beine. Dann senkst du das Kinn, bis du zum Boden schaust, spannst den Bauch an und machst den Rücken gerade. Zum Schluss verlagerst du das Gewicht nach vorne auf die Brust, bis Hüfte und Beine steigen. Danach dasselbe mit gestreckten Armen über dem Kopf.",
+  "goal": "Die günstige „Bergab“-Lage lernen: Kopf unten, Rumpf fest, Gewicht auf der Brust. Dann liegen Hüfte und Beine hoch.",
+  "errors": "Blick nach vorne.\nHohlkreuz statt geradem Rücken.\nDie Beine sinken trotzdem: Gerade dann ist die Rumpfspannung besonders wichtig.",
+  "prog": "Lass die Arme zuerst am Körper, dann streckst du sie über den Kopf. Danach kommt das Rollen (Log Roll) und zum Schluss Kraulbeine in derselben Lage.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Drill 1)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-log-roll",
+  "name": "Log Roll (Rollen um die Längsachse)",
+  "cat": [
+   "body",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Bauchlage in Bergab-Lage, die Arme am Körper, Blick zum Boden. Du drehst Hüfte und Schulter eine Vierteldrehung auf die rechte Seite und hältst 5 Sekunden, dann auf den Rücken (5 Sekunden), dann auf die linke Seite, dann wieder auf den Bauch. Danach in die andere Richtung. Auf dem Rücken kannst du atmen.",
+  "goal": "Die Körperachse beim Drehen gerade halten und die Drehung aus dem Rumpf steuern, nicht aus dem Kopf.",
+  "errors": "Die Drehung kommt nur aus der Schulter, die Hüfte bleibt liegen.\nDer Kopf dreht vor dem Körper.\nDie Beine sinken (dann leichter Beinschlag erlaubt).",
+  "prog": "Roll zuerst mit Pausen, dann flüssig. Danach kommen 360°-Rollen mit Beinschlag und der Rollkick.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Drill 2); AnalysisSwim: Freestyle Drills Finder (360 Roll). Übungsname nach AnalysisSwim, Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-fussstellung-kraul",
+  "name": "Fußstellung beim Kraulbeinschlag",
+  "cat": [
+   "free",
+   "kick",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "board"
+  ],
+  "equipOpt": [
+   "board"
+  ],
+  "desc": "Bauchlage, Arme gestreckt, Kraulbeine. Je 30 Sekunden mit unterschiedlicher Fußstellung: 1. Zehen gestreckt, 2. Füße angezogen (rechter Winkel wie im Stand), 3. Zehen gestreckt und Füße leicht nach innen gedreht, sodass sich die großen Zehen fast berühren. Variante: Fußgelenke ganz locker „flattern“ lassen.",
+  "goal": "Selbst spüren, wie stark die Fußstellung den Vortrieb bestimmt: Mit angezogenen Füßen kommst du kaum vorwärts, mit gestreckten und leicht einwärts gedrehten Füßen am besten.",
+  "errors": "Die Knie werden stark gebeugt und bringen Luft ins Wasser.\nKrampf im Fußgewölbe: Zehen lockerer lassen, nur den Fuß strecken.",
+  "prog": "Beginne mit Brett, später ohne. Danach schwimmst du Kraulbeine in Streamline mit gestreckten, leicht einwärts gedrehten Füßen.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Drill 4 Toe Point, Drill 5 Floppy Foot)",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-faust-ruecken",
+  "name": "Faustschwimmen Rücken",
+  "cat": [
+   "back",
+   "pull",
+   "feel",
+   "var"
+  ],
+  "level": [
+   "beg",
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Rücken mit geschlossenen Fäusten. Ohne Handfläche musst du mit dem Unterarm ziehen: Ellbogen beugen, Unterarm gegen das Wasser stellen und bis zur Hüfte drücken. Im Wechsel: 25 m Faust, 25 m offene Hand.",
+  "goal": "Den Unterarm als Antriebsfläche im Rückenschwimmen spüren und den gebeugten Ellbogen im Zug lernen. Beim Öffnen der Hand merkst du den Unterschied deutlich.",
+  "errors": "Der Arm zieht gestreckt und tief.\nDie Arme drehen schnell durch ohne Vortrieb.\nDie Rotation geht verloren.",
+  "prog": "Schwimm im Wechsel mit Faust und offener Hand. Danach schwimmst du einarmig mit Faust.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Fist Backstroke). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-ruecken-atemrhythmus",
+  "name": "Rücken mit festem Atemrhythmus",
+  "cat": [
+   "back",
+   "breath",
+   "coord"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Rücken und koppelst die Atmung an die Arme: Einatmen, während ein Arm über Wasser zurückkommt, ausatmen beim anderen Arm. Immer derselbe Rhythmus.",
+  "goal": "Gleichmäßige Atmung im Rückenschwimmen statt Luftanhalten, und ein ruhiger Rhythmus, der zur Armbewegung passt.",
+  "errors": "Unregelmäßiges Atmen oder Luftanhalten.\nDurch die Nase wird nicht ausgeatmet, dadurch kommt Wasser in die Nase.\nDer Kopf bewegt sich mit dem Atmen.",
+  "prog": "Beginne langsam und steigere dich bis zum Wettkampftempo. Übe danach, nach Wende und Unterwasserphase sofort in den Rhythmus zu finden.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Rhythmic Breathing Sequence). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-brustbeine-vertikal",
+  "name": "Vertikaler Brustbeinschlag",
+  "cat": [
+   "breast",
+   "kick"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Im tiefen Wasser aufrecht, die Arme vor der Brust verschränkt oder über dem Kopf. Du hältst dich nur mit Brustbeinschlägen über Wasser: Fersen zum Gesäß, Füße nach außen drehen, kräftig nach unten und hinten schlagen, die Beine schließen.",
+  "goal": "Kraft und Wirksamkeit des Brustbeinschlags. Du merkst sofort, ob der Schlag mit der Innenseite von Fuß und Unterschenkel Wasser fasst.",
+  "errors": "Die Füße sind nicht nach außen gedreht und rutschen durch.\nDie Beine schließen sich am Ende nicht.\nNur kleine, schnelle Bewegungen statt voller Schläge.",
+  "prog": "Am Anfang helfen die Arme mit. Dann hältst du sie vor der Brust, danach über dem Kopf und zuletzt die Hände aus dem Wasser.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Vertical Breaststroke Kick). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-brustbeine-kopf-hoch",
+  "name": "Brustbeine mit Kopf über Wasser",
+  "cat": [
+   "breast",
+   "kick",
+   "body"
+  ],
+  "level": [
+   "beg",
+   "adv"
+  ],
+  "equip": [
+   "none",
+   "board"
+  ],
+  "equipOpt": [
+   "board"
+  ],
+  "desc": "Du schwimmst Brustbeine, die Arme gestreckt vorne (mit oder ohne Brett), der Kopf bleibt dauerhaft über Wasser mit Blick nach vorne.",
+  "goal": "Kraftvoller Beinschlag, der auch in ungünstiger Lage Vortrieb erzeugt. Gleichzeitig gut zu sehen und zu korrigieren, weil der Kopf oben ist.",
+  "errors": "Die Knie werden unter den Bauch gezogen.\nDie Hüfte sinkt stark ab.\nDie Füße drehen nicht nach außen.",
+  "prog": "Beginne mit Brett, dann ohne. Danach wechselst du mit Brustbeinen in Streamline ab.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Heads up Breaststroke Kick). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-brust-faust",
+  "name": "Brust mit Fäusten",
+  "cat": [
+   "breast",
+   "pull",
+   "feel",
+   "var"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none"
+  ],
+  "equipOpt": [],
+  "desc": "Du schwimmst Brust mit geschlossenen Fäusten. Der Armzug muss jetzt über die Unterarme kommen: Ellbogen hoch halten und die Unterarme beim Einwärtszug gegen das Wasser stellen. Im Wechsel mit offener Hand.",
+  "goal": "Den Unterarm als Teil der Zugfläche spüren und einen Armzug mit hohem Ellbogen statt nur mit den Händen.",
+  "errors": "Der Zug wird breit und flach.\nDie Ellbogen fallen nach hinten.\nDer Rhythmus von Armen und Beinen geht verloren.",
+  "prog": "Schwimm im Wechsel mit Faust und offener Hand. Weiter geht es mit „Brust: Wechsel der Zugbreite“.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Breaststroke with Fists). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-brust-tennisball",
+  "name": "Brust mit Tennisball unter dem Kinn",
+  "cat": [
+   "breast",
+   "body",
+   "breath"
+  ],
+  "level": [
+   "adv"
+  ],
+  "equip": [
+   "other"
+  ],
+  "equipOpt": [],
+  "equipOther": "Tennisball",
+  "desc": "Du klemmst einen Tennisball zwischen Kinn und Brust und schwimmst Brust, ohne dass der Ball herausfällt.",
+  "goal": "Der Kopf bleibt beim Atmen in Verlängerung der Wirbelsäule und wird nicht in den Nacken genommen. Die Atmung kommt aus dem Heben des Oberkörpers, nicht aus dem Kopf.",
+  "errors": "Kopf geht in den Nacken, der Ball fällt heraus.\nDas Kinn wird so fest angepresst, dass der Oberkörper verkrampft.\nDer Rhythmus wird unruhig.",
+  "prog": "Schwimm zuerst langsam mit Gleitphase, dann in normalem Tempo. Danach schwimmst du ohne Ball mit derselben Kopfhaltung.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Tennis Ball Drill). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "link": ""
+ },
+ {
+  "id": "r-delfin-ohne-beine",
+  "name": "Schmetterling ohne Beinschlag",
+  "cat": [
+   "fly",
+   "pull",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "buoy"
+  ],
+  "equipOpt": [
+   "buoy"
+  ],
+  "desc": "Du schwimmst Schmetterling nur mit den Armen, die Beine bleiben geschlossen und ruhig (gegebenenfalls Pullbuoy). Die Welle soll trotzdem aus Brust und Hüfte entstehen.",
+  "goal": "Armzug und Oberkörperwelle ohne Hilfe der Beine. Zeigt, ob der Armzug wirklich Vortrieb liefert und die Rückführung flach über Wasser geht.",
+  "errors": "Die Beine kicken mit.\nDer Oberkörper bleibt steif, keine Welle.\nDie Arme werden über Wasser gebeugt nach vorne gezogen.",
+  "prog": "Beginne mit kurzen Abschnitten mit Pullbuoy, später ohne. Danach wechselst du mit der ganzen Lage ab.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (No Kick Butterfly). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ },
+ {
+  "id": "r-leiser-delfin",
+  "name": "Leiser Schmetterling",
+  "cat": [
+   "fly",
+   "coord",
+   "body"
+  ],
+  "level": [
+   "adv",
+   "exp"
+  ],
+  "equip": [
+   "none",
+   "fins"
+  ],
+  "equipOpt": [
+   "fins"
+  ],
+  "desc": "Du schwimmst Schmetterling so leise wie möglich: kein Klatschen beim Eintauchen der Hände, kein Spritzen der Beine. Hände tauchen schulterbreit mit den Fingerspitzen zuerst ein.",
+  "goal": "Ein ruhiger, flüssiger Schmetterling mit wenig Widerstand. Wenn es leise ist, stimmt meist auch das Timing.",
+  "errors": "Die Hände klatschen flach aufs Wasser.\nDer Kopf taucht zu tief ein.\nLeise wird mit langsam verwechselt, die Welle verschwindet.",
+  "prog": "Beginne mit Flossen und lass sie später weg. Schwimm zuerst wenige Züge, dann eine halbe und danach eine ganze Bahn.",
+  "src": "Lucero, B. (2011): The 100 Best Swimming Drills. Meyer & Meyer Sport (Quiet Butterfly). Übungsname nach Lucero (2011), Beschreibung: Sprintz",
+  "sport": "swim",
+  "equipOther": "",
+  "link": ""
+ }
+]
