@@ -29,6 +29,7 @@ Nach jedem Push in den Test-Zweig: im Programm Cmd+R (Windows: Strg+R). Ein oran
 - `src/snd/` – Startsignale (MP3), `src/pdf/fonts.json` – Schriften für das PDF.
 - `desktop/` – Electron-Programm (FFmpeg-Arbeitskopie, Speichern, Testkanäle). Version in `desktop/package.json`.
 - `BETA` (in `src/template.html`): Vereine, Rollen, Registrierung, „Mein Bereich“ und die weiteren Sprachen laufen nur in den Testversionen des Desktop-Programms (`test-*.html`, `local.html`) oder mit `localStorage["sprintz-beta"]="1"`. Auf GitHub Pages und in der normalen Fassung sind sie aus.
+- **Journaling** (Menüpunkt, Modus `nutri`): vorerst nur für `host289` (`jourOn`), andere freigeschaltete Konten sehen weiter nur das Ernährungsprotokoll. Startseite mit Kacheln (`JRT`, dort neue Bereiche ergänzen): Ernährungsprotokoll und **Befindlichkeit** (`MOOD`). Trainingseinheiten liegen nur einmal im Ernährungsprotokoll (`NUT`) und erscheinen in beiden Bereichen. Die Befindlichkeit folgt den sechs Bereichen des POMS mit eigenen Aussagen; der POMS ist lizenzpflichtig, also keine Original-Items übernehmen. Antworten sind Gesundheitsdaten und liegen nur auf dem Gerät (`sprintz-mood-<Konto>`). In Supabase (`mood_trends`) steht je Tag nur der Trend; Gesamtwert, Bereiche und Notizen nur, wenn die Person sie freigibt.
 - `.github/workflows/desktop.yml` – baut das Programm bei Änderungen in `desktop/` auf `main`.
 
 ## Bauen
