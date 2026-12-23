@@ -1,0 +1,74 @@
+[
+[
+"Uploading …",
+"Yükleniyor …",
+"Загрузка …",
+"Wordt geüpload …"
+],
+[
+"no club assigned",
+"kulüp atanmadı",
+"клуб не назначен",
+"geen club toegewezen"
+],
+[
+"first or last name missing",
+"ad veya soyad eksik",
+"не указано имя или фамилия",
+"voor- of achternaam ontbreekt"
+],
+[
+"year of birth missing",
+"doğum yılı eksik",
+"не указан год рождения",
+"geboortejaar ontbreekt"
+],
+[
+"consent missing",
+"onay eksik",
+"нет согласия",
+"toestemming ontbreekt"
+],
+[
+"Not in the club database ({0}) – so they can't be linked",
+"Kulüp veritabanında değil ({0}) – bu yüzden bağlanamaz",
+"Нет в базе клуба ({0}) – поэтому нельзя связать",
+"Niet in de clubdatabase ({0}) – daarom niet te koppelen"
+],
+[
+"Only athletes assigned to a club with first name, last name, year of birth and consent appear when linking. Add the missing details on the “Clubs and athletes” page (✎ Edit athlete).",
+"Bağlarken yalnızca bir kulübe atanmış, adı, soyadı, doğum yılı ve onayı olan sporcular görünür. Eksik bilgileri “Kulüpler ve sporcular” sayfasında tamamla (✎ Sporcuyu düzenle).",
+"При связывании показываются только спортсмены, назначенные клубу, с именем, фамилией, годом рождения и согласием. Дополни недостающие данные на странице «Клубы и спортсмены» (✎ Изменить спортсмена).",
+"Bij het koppelen verschijnen alleen sporters die aan een club zijn toegewezen en voornaam, achternaam, geboortejaar en toestemming hebben. Vul de ontbrekende gegevens aan op de pagina ‘Clubs en sporters’ (✎ Sporter bewerken)."
+],
+[
+"No name",
+"Adsız",
+"Без имени",
+"Zonder naam"
+],
+[
+"Details complete, but not uploaded yet",
+"Bilgiler tamam ama henüz yüklenmedi",
+"Данные полные, но еще не загружены",
+"Gegevens compleet, maar nog niet geüpload"
+],
+[
+"Upload now",
+"Şimdi yükle",
+"Загрузить сейчас",
+"Nu uploaden"
+],
+[
+"Upload all complete ones",
+"Tüm eksiksiz olanları yükle",
+"Загрузить все полные",
+"Alle complete uploaden"
+],
+[
+"Complete",
+"Tamamla",
+"Дополнить",
+"Aanvullen"
+]
+]
