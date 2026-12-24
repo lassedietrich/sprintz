@@ -8600,13 +8600,18 @@ async function featLoad(){ if(!USER || !STORE.online() || !SESS || !SESS.uid || 
   catch(e){ /* Spalte fehlt noch (Einrichtung) oder offline: Stand auf dem Gerät behalten */ } }
 setTimeout(()=>featLoad(), 3000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") featLoad(); });
 
-const NUTK={ meal:{c:"#2F7A4D", ic:"🍽"}, snack:{c:"#B26B12", ic:"🍎"}, train:{c:"#1F3A4D", ic:"🏊"}, drink:{c:"#13807F", ic:"💧"}, supp:{c:"#A23B6B", ic:"💊"}, sleep:{c:"#5B4691", ic:"🌙"}, weight:{c:"#557080", ic:"⚖️"} };
-const nutKN=k=>({meal:L("Mahlzeit","Meal"), snack:L("Snack / Weiteres","Snack / other"), train:L("Training","Training"), drink:L("Getränk","Drink"), supp:L("Supplement","Supplement"), sleep:L("Schlaf / Befinden / Verdauung","Sleep / well-being / digestion"), weight:L("Gewicht morgens","Morning weight")}[k]);
+const NUTK={ meal:{c:"#2F7A4D", ic:"🍽"}, snack:{c:"#B26B12", ic:"🍎"}, train:{c:"#1F3A4D", ic:"🏊"}, drink:{c:"#13807F", ic:"💧"}, supp:{c:"#A23B6B", ic:"💊"}, med:{c:"#B23A3A", ic:"🩺"}, sleep:{c:"#5B4691", ic:"🌙"}, weight:{c:"#557080", ic:"⚖️"} };
+const nutKN=k=>({meal:L("Mahlzeit","Meal"), snack:L("Snack / Weiteres","Snack / other"), train:L("Training","Training"), drink:L("Getränk","Drink"), supp:L("Supplement","Supplement"), med:L("Medikament","Medication"), sleep:L("Schlaf / Befinden / Verdauung","Sleep / well-being / digestion"), weight:L("Gewicht morgens","Morning weight")}[k]);
 const NUT={ key:()=>"sprintz-nutri-"+(USER||"gast"), day:null, st:"", dlg:null,
   get(){ try{ const o=JSON.parse(localStorage.getItem(this.key())||"null"); return o&&o.days?o:{days:{}, dirty:[]}; }catch(e){ return {days:{}, dirty:[]}; } },
   put(o){ try{ localStorage.setItem(this.key(), JSON.stringify(o)); }catch(e){ toast(L("Speichern auf dem Gerät fehlgeschlagen.","Saving on this device failed.")); } },
   d(day){ const o=this.get(); return o.days[day] || {d:day, w:null, it:[], sl:null, u:0}; },
   save(D){ const o=this.get(); D.u=Date.now(); o.days[D.d]=D; o.dirty=[...new Set([...(o.dirty||[]), D.d])]; this.put(o); nutSyncSoon(); } };
+// Medikamente sind Gesundheitsdaten: eigener Speicher nur auf dem Gerät. Nie in NUT ablegen, denn dessen Tage gehen an Supabase und sind für Trainer*innen lesbar
+const MED={ key:()=>"sprintz-nutri-med-"+(USER||"gast"),
+  get(){ try{ const o=JSON.parse(localStorage.getItem(this.key())||"null"); return o&&typeof o==="object"?o:{}; }catch(e){ return {}; } },
+  of(day){ return this.get()[day]||[]; },
+  set(day,l){ const o=this.get(); if(l.length) o[day]=l; else delete o[day]; try{ localStorage.setItem(this.key(), JSON.stringify(o)); return true; }catch(e){ toast(L("Speichern auf dem Gerät fehlgeschlagen.","Saving on this device failed.")); return false; } } };
 const nutToday=()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const nutDate=s=>{ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d,12); };
 const nutShift=(s,n)=>{ const d=nutDate(s); d.setDate(d.getDate()+n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
@@ -8621,8 +8626,8 @@ const nutSlTxt=sl=>!sl?"":[sl.h!=null?L(`Schlaf: ${nutNum(sl.h)} h`,`Sleep: ${nu
 // Abgleich mit Supabase: geänderte Tage hochladen, beim Öffnen eigene Tage von anderen Geräten holen (neuerer Stand gewinnt)
 let nutT=null; const nutSyncSoon=()=>{ clearTimeout(nutT); nutT=setTimeout(()=>nutSync(), 1500); };
 async function nutSync(pull){ if(!USER || !STORE.online() || !SESS || !SESS.uid || !navigator.onLine){ NUT.st="local"; nutStatus(); return; }
-  try{ await sbReady(); const o=NUT.get(), F=FEAT.get();
-    if(pull){ const r=await sbFetch(`/rest/v1/nutrition_logs?select=day,data,updated_at&user_id=eq.${SESS.uid}&order=day.desc&limit=400`)||[]; let ch=false;
+  try{ await sbReady(); let o=NUT.get(); const F=FEAT.get();
+    if(pull){ const r=await sbFetch(`/rest/v1/nutrition_logs?select=day,data,updated_at&user_id=eq.${SESS.uid}&order=day.desc&limit=400`)||[]; let ch=false; o=NUT.get(); // erst nach dem Laden lesen, sonst gehen Einträge verloren, die währenddessen dazukamen
       r.forEach(x=>{ const D=x.data||{}, loc=o.days[x.day]; if(D.d===x.day && (!loc || (D.u||0)>(loc.u||0)) && !(o.dirty||[]).includes(x.day)){ o.days[x.day]=D; ch=true; } }); if(ch) NUT.put(o); }
     const dirty=(o.dirty||[]).slice();
     for(const day of dirty){ const D=o.days[day]; if(!D) continue;
@@ -8645,13 +8650,13 @@ function nutItemHTML(x,D){ const K=NUTK[x.k]||NUTK.meal; let t="", b="";
   if(x.k==="meal"){ const n=nutSort(D.it).filter(y=>y.k==="meal").indexOf(x)+1; t=L(`Mahlzeit ${n}`,`Meal ${n}`); b=esc(x.x||""); }
   else if(x.k==="snack"){ t=L("Snack / Weiteres","Snack / other"); b=esc(x.x||""); }
   else if(x.k==="drink"){ t=esc(x.x||L("Getränk","Drink"))+(x.ml?` · ${x.ml} ml`:""); }
-  else if(x.k==="supp"){ t=esc(x.x||L("Supplement","Supplement"))+(x.ds?` · ${esc(x.ds)}`:""); b=esc(x.n||""); }
+  else if(x.k==="supp"||x.k==="med"){ t=esc(x.x||nutKN(x.k))+(x.ds?` · ${esc(x.ds)}`:""); b=esc(x.n||""); }
   else if(x.k==="train"){ const n=nutSort(D.it).filter(y=>y.k==="train").indexOf(x)+1; t=L(`Training ${n}`,`Training ${n}`)+(x.c?" · "+esc(x.c):"");
     const r=(lab,o,ex)=>o&&(o.x||o.w||o.s)?`<div class="nutsub"><b>${lab}</b> ${o.w?`<span class="nutw">${esc(o.w)}</span> `:""}${esc(o.x||"")}${o.s?` <span class="nutw">(${esc(o.s)})</span>`:""}</div>`:"";
     b=(x.d?`<div>${L("Dauer / Umfang","Duration / volume")}: ${esc(x.d)}</div>`:"")+r(L("davor","before"),x.pre)+r(L("während","during"),x.mid)+r(L("danach","after"),x.post); }
   return `<li class="nutit" style="--nc:${K.c}"><span class="nutt">${esc(x.t||"–")}</span><span class="nutdot" aria-hidden="true"></span><button type="button" class="nutcard" data-nued="${x.id}"><span class="nutic" aria-hidden="true">${K.ic}</span><span class="nutbody"><b>${t}</b>${b?`<span class="nutb">${b}</span>`:""}</span></button></li>`; }
 function nutRender(){ const P=$("nutPage"); if(!P || appMode!=="nutri") return; if(!NUT.day) NUT.day=nutToday();
-  const D=NUT.d(NUT.day), it=nutSort(D.it), ml=nutMl(D), today=NUT.day===nutToday(), sl=nutSlTxt(D.sl), jour=jourOn(), mood=jour && JR.view==="mood", view=v=>{ JR.view=v; nutRender(); scrollTo(0,0); };
+  const D=NUT.d(NUT.day), it=nutSort(D.it.concat(MED.of(NUT.day))), ml=nutMl(D), today=NUT.day===nutToday(), sl=nutSlTxt(D.sl), jour=jourOn(), mood=jour && JR.view==="mood", view=v=>{ JR.view=v; nutRender(); scrollTo(0,0); };
   if(jour && JR.view==="home"){ P.innerHTML=jourHomeHTML(); P.querySelectorAll("[data-jt]").forEach(b=>b.onclick=()=>view(b.dataset.jt)); return; }
   P.innerHTML=`${jour?`<button type="button" class="jback" id="jBack">‹ Journaling</button>`:""}<div class="nuthead"><h2>${mood?L("Befindlichkeit","Mood"):L("Ernährungsprotokoll","Nutrition log")}</h2>${mood?`<button type="button" class="moodgear" id="moodSet" aria-label="${escA(L("Einstellungen","Settings"))}" title="${escA(L("Einstellungen","Settings"))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.700 1.700 0 0 0 .3 1.800l.1.1a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.1a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.1a1.700 1.700 0 0 0 1.800.3h.1a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.1a1.700 1.700 0 0 0-.3 1.800v.1a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></svg></button>`:`<button type="button" class="testbtn ghost small" id="nutPdf">⤓ PDF</button>`}</div>
     <div class="nutday"><button type="button" class="nutnav" id="nutPrev" aria-label="${escA(L("Vorheriger Tag","Previous day"))}">‹</button>
@@ -8668,14 +8673,14 @@ function nutRender(){ const P=$("nutPage"); if(!P || appMode!=="nutri") return; 
   if(jour) $("jBack").onclick=()=>view("home");
   if(mood) moodWire(P,go); else { $("nutAdd").onclick=()=>nutPick(); $("nutPdf").onclick=()=>nutPdfDlg({name:nutMyName(), local:true}); }
   P.querySelectorAll("[data-nuadd]").forEach(b=>b.onclick=()=>nutForm(b.dataset.nuadd));
-  P.querySelectorAll("[data-nued]").forEach(b=>b.onclick=()=>{ const x=NUT.d(NUT.day).it.find(y=>y.id===b.dataset.nued); if(x) nutForm(x.k,x); });
+  P.querySelectorAll("[data-nued]").forEach(b=>b.onclick=()=>{ const x=NUT.d(NUT.day).it.concat(MED.of(NUT.day)).find(y=>y.id===b.dataset.nued); if(x) nutForm(x.k,x); });
   nutStatus(); }
 const nutMyName=()=>{ const PF=PROFILE.get(); return PF&&(PF.first||PF.last)?[PF.first,PF.last].filter(Boolean).join(" "):USER; };
 function nutDlgBox(html){ let d=$("nutDlg"); if(!d){ d=document.createElement("div"); d.id="nutDlg"; d.className="dlg"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); document.body.appendChild(d); d.addEventListener("click",e=>{ if(e.target===d) d.hidden=true; }); }
   d.innerHTML=`<div class="dlgbox nutdlg">${html}</div>`; d.hidden=false; return d; }
 // Schritt 1: Was hinzufügen?
 function nutPick(){ const d=nutDlgBox(`<div class="cmhead"><h3 style="margin:0">${L("Was möchtest du eintragen?","What would you like to add?")}</h3><button type="button" class="dclose" data-nux aria-label="${escA(L("Schließen","Close"))}">×</button></div>
-    <div class="nutpick">${["meal","snack","train","drink","supp","sleep","weight"].map(k=>`<button type="button" data-nupk="${k}" style="--nc:${NUTK[k].c}"><span aria-hidden="true">${NUTK[k].ic}</span>${esc(nutKN(k))}</button>`).join("")}</div>`);
+    <div class="nutpick">${["meal","snack","train","drink","supp","med","sleep","weight"].map(k=>`<button type="button" data-nupk="${k}" style="--nc:${NUTK[k].c}"><span aria-hidden="true">${NUTK[k].ic}</span>${esc(nutKN(k))}</button>`).join("")}</div>`);
   d.querySelector("[data-nux]").onclick=()=>{ d.hidden=true; }; d.querySelectorAll("[data-nupk]").forEach(b=>b.onclick=()=>nutForm(b.dataset.nupk)); }
 // Schritt 2: passende Angaben
 function nutForm(k, x){ const D=NUT.d(NUT.day), ed=!!x; x=x||{};
@@ -8688,6 +8693,8 @@ function nutForm(k, x){ const D=NUT.d(NUT.day), ed=!!x; x=x||{};
       +fld("nfMl",L("Menge (ml)","Amount (ml)"),x.ml,{type:"number", im:"numeric"})+`<div class="nutchips" data-nfill="nfMl">${[150,200,250,330,500,750,1000,1250,1500].map(s=>`<button type="button" data-v="${s}">${s<1000?s:(s/1000).toLocaleString(LANG)+" l"}</button>`).join("")}</div>`;
   else if(k==="supp") body=time+fld("nfX",L("Supplement / Präparat","Supplement / product"),x.x,{ph:L("z. B. Kreatin","e.g. creatine"), max:80})+`<div class="nutchips" data-nfill="nfX">${[L("Kreatin","Creatine"),L("Koffein","Caffeine"),L("Proteinshake","Protein shake"),L("Elektrolyte","Electrolytes"),L("Vitamin D","Vitamin D"),L("Magnesium","Magnesium"),L("Eisen","Iron")].map(s=>`<button type="button">${esc(s)}</button>`).join("")}</div>`
       +fld("nfDs",L("Dosis / Menge","Dose / amount"),x.ds,{ph:L("z. B. 5 g, 1 Kapsel","e.g. 5 g, 1 capsule"), max:60})+fld("nfN",L("Bemerkungen","Remarks"),x.n,{ph:L("z. B. ärztlich verordnet, vor dem Training","e.g. prescribed by a doctor, before training"), max:120});
+  else if(k==="med") body=time+fld("nfX",L("Medikament","Medication"),x.x,{ph:L("Name auf der Packung","Name on the package"), max:80})+fld("nfDs",L("Dosis / Menge","Dose / amount"),x.ds,{ph:L("z. B. 400 mg, 1 Tablette","e.g. 400 mg, 1 tablet"), max:60})
+      +fld("nfN",L("Bemerkungen","Remarks"),x.n,{ph:L("z. B. gegen Kopfschmerzen, ärztlich verordnet","e.g. for a headache, prescribed by a doctor"), max:120})+`<p class="hint" style="margin:0">🔒 ${L("Medikamente siehst nur du. Sie bleiben auf diesem Gerät und gehen nicht an deine Trainer*innen.","Only you can see medication. It stays on this device and isn't sent to your coaches.")}</p>`;
   else if(k==="train"){ const p=x.pre||{}, m=x.mid||{}, q=x.post||{};
     body=time+fld("nfC",L("Trainingsinhalt","Training content"),x.c,{ph:L("z. B. Schwimmen GA1, Sprints","e.g. swimming, endurance, sprints"), max:120})+fld("nfD",L("Dauer / Umfang","Duration / volume"),x.d,{ph:L("z. B. 90 min / 4,5 km","e.g. 90 min / 4.5 km"), max:60})
       +`<h4 class="nuth">${L("Davor","Before")}</h4>`+fld("nfPw",L("Wann vor der Einheit","When before the session"),p.w,{ph:L("z. B. 60 min vorher","e.g. 60 min before"), max:60})+fld("nfPx",what,p.x,{area:true, rows:2})
@@ -8707,6 +8714,8 @@ function nutForm(k, x){ const D=NUT.d(NUT.day), ed=!!x; x=x||{};
   const v=id=>{ const e=$(id); return e?e.value.trim():""; };
   const first=d.querySelector(".nutform textarea, .nutform input:not([type=time])"); if(first && !ed) setTimeout(()=>first.focus(),60);
   $("nfOk").onclick=()=>{ const D2=NUT.d(NUT.day);
+    if(k==="med"){ const o={id:x.id||("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), k, t:v("nfT"), x:v("nfX"), ds:v("nfDs"), n:v("nfN")}; if(!o.x){ toast(L("Bitte eintragen, welches Medikament du genommen hast.","Please enter which medication you took.")); return; }
+      if(!MED.set(NUT.day, MED.of(NUT.day).filter(y=>y.id!==o.id).concat(o))) return; d.hidden=true; nutRender(); return; }
     if(k==="weight"){ const w=nutParse(v("nfW")); if(v("nfW") && (w==null||w<20||w>250)){ toast(L("Bitte ein Gewicht in kg eingeben, z. B. 72,4.","Please enter a weight in kg, e.g. 72.4.")); return; } D2.w=w; }
     else if(k==="sleep"){ const h=nutParse(v("nfH")); if(v("nfH") && (h==null||h<0||h>24)){ toast(L("Schlafdauer in Stunden, z. B. 7,5.","Sleep duration in hours, e.g. 7.5.")); return; }
       const s={h, q:SC.q||null, m:SC.m||null, dg:v("nfDg"), n:v("nfN")}; D2.sl=(s.h!=null||s.q||s.m||s.dg||s.n)?s:null; }
@@ -8717,7 +8726,9 @@ function nutForm(k, x){ const D=NUT.d(NUT.day), ed=!!x; x=x||{};
       else if(k==="train"){ Object.assign(o,{c:v("nfC"), d:v("nfD"), pre:{w:v("nfPw"), x:v("nfPx")}, mid:{x:v("nfMx"), s:v("nfMs")}, post:{w:v("nfAw"), x:v("nfAx")}}); if(!o.c && !o.d){ toast(L("Bitte den Trainingsinhalt eintragen.","Please enter the training content.")); return; } }
       const i=D2.it.findIndex(y=>y.id===o.id); if(i>=0) D2.it[i]=o; else D2.it.push(o); }
     NUT.save(D2); d.hidden=true; nutRender(); };
-  const db=$("nfDel"); if(db) db.onclick=()=>{ if(!db.dataset.sure){ db.dataset.sure="1"; db.textContent=L("Wirklich löschen?","Really delete?"); return; } const D2=NUT.d(NUT.day);
+  const db=$("nfDel"); if(db) db.onclick=()=>{ if(!db.dataset.sure){ db.dataset.sure="1"; db.textContent=L("Wirklich löschen?","Really delete?"); return; }
+    if(k==="med"){ if(MED.set(NUT.day, MED.of(NUT.day).filter(y=>y.id!==x.id))){ d.hidden=true; nutRender(); } return; }
+    const D2=NUT.d(NUT.day);
     if(k==="weight") D2.w=null; else if(k==="sleep") D2.sl=null; else D2.it=D2.it.filter(y=>y.id!==x.id); NUT.save(D2); d.hidden=true; nutRender(); }; }
 
 /* ---------- Befindlichkeit (Bereich im Journaling): eigener Kurzfragebogen mit den sechs Bereichen des POMS (Profile of Mood States).
@@ -8896,8 +8907,8 @@ function moodForm(){ const day=NUT.day, E=MOOD.get().days[day], A=E?E.a.slice():
   const x=$("moodDel"); if(x) x.onclick=()=>{ if(!x.dataset.sure){ x.dataset.sure="1"; x.textContent=L("Wirklich löschen?","Really delete?"); return; } const o=MOOD.get(); delete o.days[day]; moodMark(o,day); if(!MOOD.put(o)) return; moodSyncSoon(); d.hidden=true; nutRender(); }; }
 
 // PDF-Auswahl: eigene Tage (auf dem Gerät) oder die einer Athletin/eines Athleten (Trainer*in, aus Supabase)
-async function nutPdfDlg(src){ const d=nutDlgBox(`<p class="hint">${L("Wird geladen …","Loading …")}</p>`); let days=[];
-  try{ if(src.local){ days=Object.values(NUT.get().days).filter(D=>D.it.length||D.w!=null||D.sl); }
+async function nutPdfDlg(src){ const filled=D=>D.it.length||D.w!=null||D.sl, d=nutDlgBox(`<p class="hint">${L("Wird geladen …","Loading …")}</p>`); let days=[];
+  try{ if(src.local){ const o=NUT.get().days, m=MED.get(); days=[...new Set([...Object.keys(o),...Object.keys(m)])].map(k=>Object.assign({},o[k]||{d:k, w:null, it:[], sl:null},{med:m[k]||[]})).filter(D=>filled(D)||D.med.length); }
     else { await sbReady(); const ids=src.ids.map(i=>encodeURIComponent(i)).join(","); const r=await sbFetch(`/rest/v1/nutrition_logs?select=day,data,updated_at,account&athlete_ids=ov.%7B${ids}%7D&order=day.desc&limit=500`)||[];
       const by={}; r.forEach(x=>{ const D=x.data||{}; if(!D.d) D.d=x.day; if(!by[x.day] || (D.u||0)>(by[x.day].u||0)) by[x.day]=D; }); days=Object.values(by); } }
   catch(e){ const setup=e.code==="42P01"||e.code==="PGRST205"||e.status===404;
@@ -8907,15 +8918,17 @@ async function nutPdfDlg(src){ const d=nutDlgBox(`<p class="hint">${L("Wird gela
   d.querySelector(".dlgbox").innerHTML=`<div class="cmhead"><h3 style="margin:0">${L("Ernährungsprotokoll als PDF","Nutrition log as PDF")}</h3><button type="button" class="dclose" data-nux aria-label="${escA(L("Schließen","Close"))}">×</button></div>
     <p class="hint" style="margin:0">${esc(src.name||"")}</p>
     ${days.length?`<p style="margin:0">${L("Welche Tage sollen ins PDF? Jeder Tag bekommt eine eigene Seite.","Which days should go into the PDF? Each day gets its own page.")}</p>
-      <div class="nutdays">${days.map(D=>`<label><input type="checkbox" value="${D.d}"${D.d>=wk?" checked":""}> ${esc(nutDayLab(D.d))} <small class="hint">${[D.it.filter(x=>x.k==="meal"||x.k==="snack").length?L(`${D.it.filter(x=>x.k==="meal"||x.k==="snack").length} Mahlz./Snacks`,`${D.it.filter(x=>x.k==="meal"||x.k==="snack").length} meals/snacks`):"", D.it.some(x=>x.k==="train")?L("Training","Training"):"", nutMl(D)?nutMl(D)+" ml":""].filter(Boolean).join(" · ")}</small></label>`).join("")}</div>
+      <div class="nutdays">${days.map(D=>`<label><input type="checkbox" value="${D.d}"${D.d>=wk?" checked":""}> ${esc(nutDayLab(D.d))} <small class="hint">${[D.it.filter(x=>x.k==="meal"||x.k==="snack").length?L(`${D.it.filter(x=>x.k==="meal"||x.k==="snack").length} Mahlz./Snacks`,`${D.it.filter(x=>x.k==="meal"||x.k==="snack").length} meals/snacks`):"", D.it.some(x=>x.k==="train")?L("Training","Training"):"", nutMl(D)?nutMl(D)+" ml":"", (D.med||[]).length?L("Medikamente","Medications"):""].filter(Boolean).join(" · ")}</small></label>`).join("")}</div>
       <div class="evpdfall"><button type="button" class="testbtn ghost small" id="nutAll">${L("Alle","All")}</button><button type="button" class="testbtn ghost small" id="nutNone">${L("Keine","None")}</button></div>
+      ${days.some(D=>(D.med||[]).length)?`<label class="moodshare"><input type="checkbox" id="nutMed"> ${L("Medikamente mit ins PDF aufnehmen","Include medication in the PDF")}</label>`:""}
       <p class="hint" id="nutPm" aria-live="polite"></p><div class="testrow"><button type="button" class="testbtn" id="nutGo">${L("PDF erstellen","Create PDF")}</button></div>`
       :`<p class="hint">${src.local?L("Es gibt noch keine Tage mit Einträgen.","There are no days with entries yet."):L("Für diese Person gibt es noch keine Ernährungsprotokolle. Dafür muss das Konto mit der Person im Verein verbunden und das Ernährungsprotokoll freigeschaltet sein.","There are no nutrition logs for this person yet. For that, the account must be linked to the person in the club and the nutrition log must be enabled.")}</p>`}`;
   d.querySelector("[data-nux]").onclick=()=>{ d.hidden=true; };
   const bx=()=>[...d.querySelectorAll(".nutdays input")]; if($("nutAll")){ $("nutAll").onclick=()=>bx().forEach(b=>b.checked=true); $("nutNone").onclick=()=>bx().forEach(b=>b.checked=false); }
-  const g=$("nutGo"); if(g) g.onclick=async()=>{ const sel=bx().filter(b=>b.checked).map(b=>b.value); if(!sel.length){ $("nutPm").textContent=L("Wähle mindestens einen Tag.","Choose at least one day."); return; }
+  const g=$("nutGo"); if(g) g.onclick=async()=>{ const sel=bx().filter(b=>b.checked).map(b=>b.value), med=!!($("nutMed")&&$("nutMed").checked), list=days.filter(D=>sel.includes(D.d)&&(med||filled(D))).map(D=>med?D:Object.assign({},D,{med:[]})).sort((a,b)=>a.d.localeCompare(b.d));
+    if(!list.length){ $("nutPm").textContent=sel.length?L("An den gewählten Tagen stehen nur Medikamente. Nimm sie mit auf oder wähle andere Tage.","The selected days only contain medication. Include it or choose other days."):L("Wähle mindestens einen Tag.","Choose at least one day."); return; }
     const tg=pdfTarget("sprintz-ernaehrung"); g.disabled=true; $("nutPm").textContent=L("PDF wird erstellt …","Creating PDF …");
-    try{ const list=days.filter(D=>sel.includes(D.d)).sort((a,b)=>a.d.localeCompare(b.d)), blob=await nutPdfBuild(list, src.name||"");
+    try{ const blob=await nutPdfBuild(list, src.name||"");
       d.hidden=true; const nm=(L("Ernaehrungsprotokoll","Nutrition-log")+"-"+(src.name||"").replace(/[^\wäöüÄÖÜß-]+/g,"-")+"-"+(list.length>1?list[0].d+"_"+list[list.length-1].d:list[0].d)).replace(/-+/g,"-")+".pdf";
       await pdfDeliver(tg, blob, nm, L("Ernährungsprotokoll","Nutrition log")); }
     catch(e){ console.error(e); pdfAbort(tg); $("nutPm").textContent=L("Das PDF konnte nicht erstellt werden.","The PDF could not be created."); }
@@ -8924,7 +8937,7 @@ async function nutPdfDlg(src){ const d=nutDlgBox(`<p class="hint">${L("Wird gela
 // PDF wie die Vorlage: je Tag eine Seite (bei sehr vielen Einträgen geht es auf der nächsten Seite weiter)
 async function nutPdfBuild(list, name){ const doc=new PdfDoc(), W=doc.W, H=doc.H, M=24, R=W-24;
   const C={nav:"#1F3A4D", lab:"#6B7C88", txt:"#0D2230", box:"#F8FAFC",
-    meal:["#E1F0E6","#2F7A4D","#2F6B45","#8DC3A3"], snack:["#F6E9D6","#B26B12","#9A5A0E","#DDB070"], train:["#E2E9EF","#1F3A4D","#1F3A4D","#97ABBC"], drink:["#DDF0F0","#13807F","#13706F","#86C8C7"], supp:["#F5E3EC","#A23B6B","#8A2F5A","#D9A3BE"], sleep:["#E9E4F3","#5B4691","#5B4691","#B1A4D2"], head:["","","","#9DB0BF"]};
+    meal:["#E1F0E6","#2F7A4D","#2F6B45","#8DC3A3"], snack:["#F6E9D6","#B26B12","#9A5A0E","#DDB070"], train:["#E2E9EF","#1F3A4D","#1F3A4D","#97ABBC"], drink:["#DDF0F0","#13807F","#13706F","#86C8C7"], supp:["#F5E3EC","#A23B6B","#8A2F5A","#D9A3BE"], med:["#F8E4E2","#B23A3A","#962F2F","#DFA6A3"], sleep:["#E9E4F3","#5B4691","#5B4691","#B1A4D2"], head:["","","","#9DB0BF"]};
   const FS=7.6, LH=9.6;
   const wrap=(s,w,size)=>{ const out=[]; String(s||"").split("\n").forEach(par=>{ let line=""; par.split(/ +/).forEach(wd=>{ while(doc.tw(wd,size)>w && wd.length>1){ let k=wd.length-1; while(k>1 && doc.tw(wd.slice(0,k)+"-",size)>w) k--; if(line){ out.push(line); line=""; } out.push(wd.slice(0,k)+"-"); wd=wd.slice(k); }
     const t=line?line+" "+wd:wd; if(doc.tw(t,size)<=w || !line) line=t; else { out.push(line); line=wd; } }); out.push(line); }); return out.filter((l,i,a)=>l!==""||a.length===1); };
@@ -8961,10 +8974,13 @@ async function nutPdfBuild(list, name){ const doc=new PdfDoc(), W=doc.W, H=doc.H
     for(let i=0;i<nd;i++){ const x=dr[i]||{}, pg0=page; need(16); if(page!==pg0) drH(); box(M,y,60,13.5,cd,x.t); box(90,y,455-90,13.5,cd,x.x); box(461,y,R-461,13.5,cd,x.ml?String(x.ml):"",{right:true}); y+=16; }
     need(18); const tot=nutMl(D); doc.text(455,y+9.5,L("Gesamt (ml):","Total (ml):"),{size:7,f:"b",color:C.drink[2],align:"right"}); box(461,y,R-461,13.5,cd,tot?tot.toLocaleString(L("de-DE","en-GB")):"",{right:true,f:"b"}); y+=22;
     // Supplemente (nur wenn welche eingetragen sind; die Vorlage hat dafür kein Feld)
-    const su=it.filter(x=>x.k==="supp"); if(su.length){ sec("supp",L("SUPPLEMENTE","SUPPLEMENTS")); const cs=C.supp[3], suH=()=>{ lab(M,y,L("Uhrzeit","Time")); lab(90,y,L("Supplement / Präparat","Supplement / product")); lab(300,y,L("Dosis / Menge","Dose / amount")); lab(400,y,L("Bemerkungen","Remarks")); y+=3; }; suH();
-      for(const x of su){ const h=Math.max(hOf(x.x,295-90,13.5),hOf(x.ds,395-300,13.5),hOf(x.n,R-400,13.5)), pg0=page; need(h+3); if(page!==pg0) suH(); box(M,y,60,h,cs,x.t); box(90,y,295-90,h,cs,x.x); box(300,y,395-300,h,cs,x.ds); box(400,y,R-400,h,cs,x.n); y+=h+2.5; } y+=6; }
+    const prep=(k,t,l1,l)=>{ if(!l.length) return; need(46); sec(k,t); const cs=C[k][3], hd=()=>{ lab(M,y,L("Uhrzeit","Time")); lab(90,y,l1); lab(300,y,L("Dosis / Menge","Dose / amount")); lab(400,y,L("Bemerkungen","Remarks")); y+=3; }; hd();
+      for(const x of l){ const h=Math.max(hOf(x.x,295-90,13.5),hOf(x.ds,395-300,13.5),hOf(x.n,R-400,13.5)), pg0=page; need(h+3); if(page!==pg0) hd(); box(M,y,60,h,cs,x.t); box(90,y,295-90,h,cs,x.x); box(300,y,395-300,h,cs,x.ds); box(400,y,R-400,h,cs,x.n); y+=h+2.5; } y+=6; };
+    prep("supp",L("SUPPLEMENTE","SUPPLEMENTS"),L("Supplement / Präparat","Supplement / product"),it.filter(x=>x.k==="supp"));
+    // Medikamente nur im eigenen PDF und nur, wenn die Person sie ausdrücklich mit aufnimmt
+    prep("med",L("MEDIKAMENTE","MEDICATION"),L("Medikament","Medication"),nutSort(D.med||[]));
     // Schlaf / Befinden / Verdauung
-    const st=nutSlTxt(D.sl), hs=hOf(st,R-M,44); sec("sleep",L("SCHLAF / BEFINDEN / VERDAUUNG","SLEEP / WELL-BEING / DIGESTION")); need(hs+4); box(M,y,R-M,hs,C.sleep[3],st); y+=hs+6; }
+    const st=nutSlTxt(D.sl), hs=hOf(st,R-M,44); need(hs+24); sec("sleep",L("SCHLAF / BEFINDEN / VERDAUUNG","SLEEP / WELL-BEING / DIGESTION")); box(M,y,R-M,hs,C.sleep[3],st); y+=hs+6; }
   return doc.output(); }
 
 // Trainer*in: Ernährungsprotokolle einer Athletin/eines Athleten (über die Verknüpfung im Verein)
