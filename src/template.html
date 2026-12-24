@@ -7308,7 +7308,7 @@ async function resPdf(pre){
   const C=resCtx(), M=SA.marks||{}, dt=new Date();
   try{
     const doc=new PdfDoc(), F=new PdfFlow(doc, `Sprintz · ${C.name} · ${dt.toLocaleDateString(L("de-DE","en-GB"))}`);
-    F.h1(L(`Ergebnis: ${C.name}`,`Result: ${C.name}`));
+    F.brand(); F.h1(L(`Ergebnis: ${C.name}`,`Result: ${C.name}`));
     const sub=[C.ath?L(`Athlet*in: ${C.ath}`,`Athlete: ${C.ath}`):"", C.kind?qkKindName(C.kind)+(C.e&&qkSub(C.e)?" · "+qkSub(C.e):""):"", C.vname?L(`Video: ${C.vname}`,`Video: ${C.vname}`):"", L(`Erstellt am ${dt.toLocaleDateString(L("de-DE","en-GB"))}`,`Created on ${dt.toLocaleDateString(L("de-DE","en-GB"))}`)].filter(Boolean).join(" · ");
     F.para(sub,{color:"#557080",after:8});
     // Start: Bilderreihe (Startsignal bis erster Wasserkontakt), sonst ein Bild
@@ -8423,6 +8423,8 @@ class PdfDoc{
     return new Blob(parts, {type:"application/pdf"});
   }
 }
+// Sprintz-Schriftzug wie oben links in der App, als Umriss (Inter Display Bold, SIL OFL), damit er auf jedem Gerät gleich aussieht. 1000 Einheiten = Schriftgröße, Nullpunkt = Grundlinie links
+const PDF_BRAND = "295 -12 m 202 -12 130 10 78 54 c 26 98 0 160 0 239 c 145 239 l 146 199 160 168 187 145 c 213 123 250 112 296 112 c 338 112 372 120 397 137 c 422 154 435 177 435 205 c 435 229 425 248 405 262 c 384 277 351 289 305 299 c 228 316 l 85 347 14 414 14 518 c 14 562 26 601 49 634 c 72 667 104 693 146 711 c 187 730 235 739 291 739 c 374 739 441 718 490 677 c 538 635 564 578 566 504 c 426 504 l 423 539 410 566 386 586 c 362 606 330 616 291 616 c 254 616 224 607 200 590 c 176 573 165 552 165 525 c 165 503 174 485 194 471 c 213 458 245 446 290 436 c 360 421 l 437 404 494 379 530 346 c 566 313 584 270 584 215 c 584 145 558 90 507 49 c 455 9 385 -12 295 -12 c h 639 -204 m 639 516 l 781 516 l 781 446 l 782 446 l 798 472 820 493 846 506 c 872 520 902 526 935 526 c 979 526 1018 515 1051 492 c 1085 470 1111 438 1129 398 c 1148 358 1158 311 1158 258 c 1158 205 1148 158 1130 117 c 1111 77 1085 45 1052 23 c 1018 0 979 -11 934 -11 c 864 -11 814 19 784 77 c 783 77 l 783 -204 l h 897 106 m 932 106 960 120 981 146 c 1002 173 1012 210 1012 258 c 1012 306 1002 344 981 370 c 960 397 932 410 897 410 c 861 410 831 396 809 369 c 787 341 776 304 776 258 c 776 212 787 175 809 148 c 831 120 861 106 897 106 c h 1207 0 m 1207 516 l 1345 516 l 1345 428 l 1347 428 l 1356 459 1371 482 1391 497 c 1411 512 1439 519 1473 519 c 1481 519 1489 519 1496 519 c 1503 518 1509 518 1515 518 c 1515 396 l 1510 396 1501 396 1489 397 c 1477 398 1465 398 1453 398 c 1424 398 1399 388 1380 368 c 1360 347 1351 318 1351 279 c 1351 0 l h 1550 0 m 1550 516 l 1694 516 l 1694 0 l h 1621 581 m 1598 581 1578 588 1562 602 c 1547 617 1539 635 1539 657 c 1539 679 1547 698 1562 712 c 1578 727 1598 734 1621 734 c 1645 734 1664 727 1680 712 c 1696 698 1703 679 1703 657 c 1703 635 1696 617 1680 602 c 1664 588 1645 581 1621 581 c h 1909 287 m 1909 0 l 1765 0 l 1765 516 l 1907 516 l 1907 435 l 1924 464 1946 486 1973 502 c 1999 518 2031 526 2068 526 c 2123 526 2166 509 2199 473 c 2232 438 2249 388 2249 323 c 2249 0 l 2105 0 l 2105 296 l 2105 331 2097 357 2080 375 c 2064 393 2040 402 2010 402 c 1981 402 1956 393 1938 375 c 1919 356 1909 327 1909 287 c h 2617 516 m 2617 403 l 2512 403 l 2512 159 l 2512 142 2515 129 2522 123 c 2529 116 2542 113 2562 113 c 2617 113 l 2617 0 l 2533 0 l 2476 0 2435 11 2408 33 c 2381 55 2368 90 2368 137 c 2368 403 l 2279 403 l 2279 516 l 2368 516 l 2368 656 l 2512 656 l 2512 516 l h 2655 0 m 2655 97 l 2911 400 l 2911 401 l 2655 401 l 2655 516 l 3081 516 l 3081 414 l 2830 115 l 2830 114 l 3085 114 l 3085 0 l h";
 // Fließtext-Layout mit Seitenumbruch
 class PdfFlow{
   constructor(doc, foot){ this.d=doc; this.M=42; this.top=48; this.bottom=doc.H-48; this.cw=doc.W-2*this.M; this.foot=foot; this.newPage(); }
@@ -8433,6 +8435,7 @@ class PdfFlow{
       const t=line?line+" "+w:w; if(this.d.tw(t,size,f)<=width || !line) line=t; else { out.push(line); line=w; } }); out.push(line); }); return out; }
   para(str,o={}){ const size=o.size||9.5, f=o.f||"r", lh=size*1.38, x=this.M+(o.indent||0), lines=this.wrap(str,size,f,this.cw-(o.indent||0));
     lines.forEach(l=>{ this.need(lh); this.d.text(x,this.y+size,l,{size,f,color:o.color}); this.y+=lh; }); this.y+=o.after??4; }
+  brand(){ const size=26, n=PdfDoc.n; this.d.pg.c.push(`q 0 0 0 rg ${size/1000} 0 0 ${size/1000} ${n(this.M)} ${n(this.d.H-this.y-size*0.55)} cm ${PDF_BRAND} f Q`); this.y+=size*0.55+20; }
   h1(str){ const ls=this.wrap(str,20,"b",this.cw); this.need(14+ls.length*25); ls.forEach(l=>{ this.d.text(this.M,this.y+20,l,{size:20,f:"b",color:"#0D2230"}); this.y+=25; }); this.y+=5; }
   h2(str){ this.need(48); this.y+=8; this.d.text(this.M,this.y+12,str.toUpperCase(),{size:11.5,f:"b",color:"#0A7A9F"}); this.y+=16; this.d.line(this.M,this.y,this.M+this.cw,this.y,{color:"#C9D8E0",lw:0.8}); this.y+=8; }
   h3(str){ this.need(34); this.y+=4; this.d.text(this.M,this.y+10,str,{size:10,f:"b",color:"#0D2230"}); this.y+=16; }
@@ -8468,7 +8471,7 @@ async function evPdfBuild(p, keys){
   const doc=new PdfDoc(), F=new PdfFlow(doc, `Sprintz · ${p.name} · ${dt.toLocaleDateString(L("de-DE","en-GB"))}`);
   const tm=ms=>new Date(ms).toLocaleTimeString(L("de-DE","en-GB"),{hour:"2-digit",minute:"2-digit"}), dy=ms=>new Date(ms).toLocaleDateString(L("de-DE","en-GB"));
   // Kopf
-  F.h1(L(`Ergebnisblatt ${p.name}`,`Results sheet ${p.name}`));
+  F.brand(); F.h1(L(`Ergebnisblatt ${p.name}`,`Results sheet ${p.name}`));
   F.para(evSubtitle(p),{size:11,f:"b",after:2,color:"#0A7A9F"});
   if(p.person && PERS.name(p.person)) F.para(L(`Athlet*in: ${PERS.name(p.person)}`,`Athlete: ${PERS.name(p.person)}`),{after:2});
   const tdays=tl.rows.length?[...new Set(tl.rows.map(r=>new Date(r.t0).toDateString()))].map(s=>dy(Date.parse(s))):[];
