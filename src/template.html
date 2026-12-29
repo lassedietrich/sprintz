@@ -593,7 +593,7 @@ body.xh-on #xhair{display:block}
 .qkdone{margin-top:16px}.qkdone>summary{cursor:pointer;font-weight:600;font-size:1rem;margin-bottom:8px}.qkcard .qkmain{flex:1;padding:12px 14px;min-width:0}.qkcard small{display:block;color:var(--muted);margin-top:2px}.qkname{font-weight:700}.qkren{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0 4px}
 .qktimes{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-size:.9rem;color:var(--muted)}.qktimes b{color:var(--fg);font-variant-numeric:tabular-nums}
 .qkbtns{display:flex;gap:8px;flex-wrap:wrap}.qkmiss{color:var(--danger)}.qkin{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;max-width:70%}
-.qkdet{margin-top:22px;padding:12px 14px}.qkdet summary{cursor:pointer}.qkdet .mscard{margin:12px 0 0}
+.qkdet{margin-top:22px;padding:12px 14px}.qkdet summary{cursor:pointer}.qkdet .mscard{margin:12px 0 0}.qkdin{display:flex;align-items:center;gap:8px;margin:8px 0 4px}.qkdin .qkin{width:150px}
 .slowwarn p{margin:0 0 8px}.slowwarn .seg{display:flex;flex-wrap:wrap;gap:4px}#sMeas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none;z-index:2}
 #sMeasTip{position:absolute;left:8px;top:8px;z-index:4;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:rgba(8,20,28,.72);color:#fff;border-radius:10px;padding:8px 10px;font-size:.82rem;line-height:1.35;max-width:calc(100% - 16px);backdrop-filter:blur(4px)}
 #sMeasTip ol{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
@@ -3516,7 +3516,7 @@ function wizRender(){
       <div class="wnum"><input id="wNum" type="number" inputmode="decimal" step="${st.step||(st.unit==="×"?1:0.1)}" min="0" value="${SA.vals[st.id]??""}" placeholder="0"><span>${st.unit}</span></div>
       <button type="button" class="wbig" id="wTake">${L("Übernehmen","Confirm")}</button><button type="button" class="wskip" id="wSkip">${L("Weiß ich nicht – überspringen","Don't know – skip")}</button>`;
   } else if(st.k==="rask"){ h+=relayAskHTML(st); } else if(st.k==="kask"){ h+=kindAskHTML(); } else if(st.k==="more"){ h+=xdMoreHTML(); } else h+= SA.mode==="eval" ? evSumHTML() : SA.mode==="train" ? trainSumHTML() : SA.mode==="quick" ? qkSumHTML() : spSumHTML();
-  if(st.k==="more"||st.k==="rask"||st.k==="kask"){} else if(st.k!=="sum") h+=noteUI(st)+(st.k==="time"&&!st.sig?xdPlusHTML():""); else h+=resActHTML()+xdSumHTML()+wtSumHTML()+tagSumHTML()+xdPlusHTML()+notesSumHTML();
+  if(st.k==="more"||st.k==="rask"||st.k==="kask"){} else if(st.k!=="sum") h+=noteUI(st)+(st.k==="time"&&!st.sig?xdPlusHTML():""); else h+=resActHTML()+(qkDistOwn()?"":xdSumHTML())+wtSumHTML()+tagSumHTML()+xdPlusHTML()+notesSumHTML();
   // Hinweis bei unrealistischen Zeiten schon während der Auswertung (Start)
   if((SA.mode==="eval"||SA.mode==="train"||(SA.mode==="quick"&&(qkE(QK.cur)||{}).kind==="start")) && !(SA.mode==="eval"&&isTurn(EV.cur))){ try{ slowAutoFix(); }catch(e){} }
   c.innerHTML=h; wizProgress(); try{ nlRender(); }catch(e){} if(st.k==="rask") relayAskBind(st); else if(st.k==="kask") kindAskBind(); else if(st.k!=="sum") noteBind(st); else resActBind(); if(st.k==="more") xdMoreBind(); xdPlusBind();
@@ -5646,7 +5646,7 @@ function qkResHTML(e){ if(!e.kind) return ""; const m=e.m||{}, tm=v=>v!=null&&is
   if(e.kind==="finish") return sp(L("letzte 5 m","last 5 m"),m.tF5)+sp(L("letzte 10 m","last 10 m"),m.tF10);
   if(e.kind==="relay"){ const ks=[1,2,3,4,5,6,7].filter(k=>m["wt"+k]!=null); return ks.length>1 ? ks.map(k=>sp(L(`${k}. Wechsel`,`Changeover ${k}`),m["wt"+k])).join("") : sp(L("Wechselzeit","Changeover time"),m.wt); }
   if(e.kind==="tech"){ const n=(e.notes||[]).length, d=(e.raw&&e.raw.draw||[]).length; return `<span>${L(`${n} Notizen`,`${n} notes`)}</span><span>${L(`${d} Zeichnungen`,`${d} drawings`)}</span>`; }
-  return sp("5 m",m.t5)+sp("10 m",m.t10)+sp("15 m",m.t15); }
+  return qkTimes(e).map(([d,t])=>sp(xdFmt(d)+" m",t)).join(""); }
 
 const qkCnt=v=>{ const t=QK.p?QK.p.trials:[]; return v==="all"?t.length:v==="none"?t.filter(e=>!e.person||!PERS.name(e.person)).length:t.filter(e=>e.person===v).length; };
 // abgeschlossen = detailliert ausgewertet; diese Liste ist zunächst eingeklappt
@@ -5673,7 +5673,8 @@ function qkList(){
         <div class="qkbtns"><button type="button" class="testbtn small" data-qa="${e.id}"${has?"":" disabled"}>${e.kind==="tech"?L("Ansehen","View"):e.status==="open"?L("Schnell bewerten","Quick rating"):L("Zeiten ansehen","View times")}</button>${e.kind==="tech"?"":`<button type="button" class="testbtn small ghost" data-qd="${e.id}"${has?"":" disabled"}>${L("Detailliert auswerten","Analyse in detail")}</button>`}${e.kind && e.status!=="open" && has?`<button type="button" class="testbtn small ghost" data-qpdf="${e.id}">📄 ${L("Ergebnis-PDF","Result PDF")}</button>`:""}</div></div>
         <button type="button" class="evdel" data-del="${e.id}" aria-label="${L("Eintrag löschen","Delete entry")}">×</button></div>`; })}
     ${ord.some(e=>e.m)?`<button type="button" class="testbtn ghost" id="qkCsv" style="margin-top:14px">${L("Zeiten herunterladen (CSV)","Download times (CSV)")}</button>`:""}
-    <details class="card qkdet"${QK.detOpen?" open":""}><summary><b>${L("Kennwerte für die detaillierte Auswertung","Parameters for the detailed analysis")}</b></summary>
+    ${qkDistHTML()}
+    <details class="card qkdet" id="qkDetBox"${QK.detOpen?" open":""}><summary><b>${L("Kennwerte für die detaillierte Auswertung","Parameters for the detailed analysis")}</b></summary>
       <div class="seg qkseg" id="qkMetK">${[["start",L("Start","Start")],["turn",L("Wende","Turn")]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${QK.metK===v}">${l}</button>`).join("")}</div>
       ${spMetSelHTML(qkP({kind:QK.metK, start:"block", uw:"fly", turn:"flip"}))}</details>`;
   $("qkFiles").onchange=e=>{ const f=[...e.target.files]; e.target.value=""; qkUpload(f); };
@@ -5694,7 +5695,7 @@ function qkList(){
       if(e && e.club && clubOn() && await askDlg(L("Die Ergebnisse dieses Videos sind in der Vereinsdatenbank. Sollen sie dort auch gelöscht werden?","The results of this video are in the club database. Should they be deleted there too?"), L("Auch online löschen","Delete online too"), L("Online behalten","Keep online"))) clubDelRes(["q-"+id,"q-"+id+"-w"]); return; }
     b.dataset.sure="1"; b.textContent=L("Löschen?","Delete?"); b.classList.add("sure"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent="×"; b.classList.remove("sure"); } },3000); });
   const csv=$("qkCsv"); if(csv) csv.onclick=qkCsv;
-  const dt=pg.querySelector(".qkdet"); dt.ontoggle=()=>{ QK.detOpen=dt.open; };
+  qkDistBind(); const dt=$("qkDetBox"); dt.ontoggle=()=>{ QK.detOpen=dt.open; };
   pg.querySelectorAll("#qkMetK button").forEach(b=>b.onclick=()=>{ QK.metK=b.dataset.v; qkList(); });
   spMetSelBind(qkP({kind:QK.metK, start:"block", uw:"fly", turn:"flip"})); upqHints();
 }
@@ -5717,8 +5718,9 @@ function qkGroup(p){ const free=p.trials.filter(e=>e.status==="open" && !e.kind 
   return n; }
 function qkCsv(){
   const dec=x=>x==null||!isFinite(x)?"":(LANG==="en"?x.toFixed(2):x.toFixed(2).replace(".",",")), sep=LANG==="en"?",":";";
-  const rows=[[L("Name","Name"),L("Datei","File"),L("Aufnahme","Recorded"),L("Art","Type"),L("Athlet*in","Athlete"),"5 m (s)","10 m (s)","15 m (s)",L("Wechselzeiten (s)","Changeover times (s)"),L("Wende 5 + 5 m (s)","Turn 5 + 5 m (s)"),L("Anschlag letzte 5 m (s)","Finish last 5 m (s)"),L("Status","Status")]];
-  qkOrd().forEach(e=>{ const m=e.m||{}; rows.push([e.label||"", e.vid?e.vid.name:"", e.vid&&e.vid.t?new Date(e.vid.t).toISOString().replace("T"," ").slice(0,19):"", qkKindName(e.kind)+(qkSub(e)?" ("+qkSub(e)+")":""), (e.person&&PERS.name(e.person))||"", dec(m.t5), dec(m.t10), dec(m.t15), [1,2,3,4,5,6,7].map(k=>m["wt"+k]).filter(x=>x!=null).map(dec).join(" / ") || dec(m.wt), dec(m.t55), dec(m.tF5), e.status]); });
+  const ds=[...new Set(QKDSTD.concat(qkOrd().flatMap(e=>(e.xt||[]).map(x=>x[0]))))].sort((a,b)=>a-b);
+  const rows=[[L("Name","Name"),L("Datei","File"),L("Aufnahme","Recorded"),L("Art","Type"),L("Athlet*in","Athlete"),...ds.map(d=>`${xdFmt(d)} m (s)`),L("Wechselzeiten (s)","Changeover times (s)"),L("Wende 5 + 5 m (s)","Turn 5 + 5 m (s)"),L("Anschlag letzte 5 m (s)","Finish last 5 m (s)"),L("Status","Status")]];
+  qkOrd().forEach(e=>{ const m=e.m||{}; rows.push([e.label||"", e.vid?e.vid.name:"", e.vid&&e.vid.t?new Date(e.vid.t).toISOString().replace("T"," ").slice(0,19):"", qkKindName(e.kind)+(qkSub(e)?" ("+qkSub(e)+")":""), (e.person&&PERS.name(e.person))||"", ...(T=>ds.map(d=>dec(T[d])))(Object.fromEntries(qkTimes(e))), [1,2,3,4,5,6,7].map(k=>m["wt"+k]).filter(x=>x!=null).map(dec).join(" / ") || dec(m.wt), dec(m.t55), dec(m.tF5), e.status]); });
   const txt="﻿"+rows.map(r=>r.map(c=>/[;,"\n]/.test(String(c))?`"${String(c).replace(/"/g,'""')}"`:c).join(sep)).join("\n");
   evSaveFile(new Blob([txt],{type:"text/csv"}), "sprintz-technikauswertung.csv", L("Technikauswertung","Technique analysis"));
 }
@@ -5734,7 +5736,7 @@ function qkSteps(e,det){ e=e||{kind:"start"};
   if(e.kind==="tech") return [{id:"sum",k:"sum",t:()=>L("Notizen und Zeichnungen","Notes and drawings"),x:()=>""}];
   if(e.kind==="finish") return finSteps(det);
   if(e.kind==="relay") return relaySteps(e,det);
-  if(e.kind==="turn"){ const P=qkP(e); return det ? turnSteps(P) : turnSteps(Object.assign({},P,{metrics:["tIn5","t55","tOut5"]})); }
+  if(e.kind==="turn"){ const P=qkP(e); return det ? turnSteps(P) : turnSteps(Object.assign({},P,{metrics:qkTurnMet()})); }
   if(det) return evSteps(qkP(e));
   const {S1,t}=mkSteps();
   t("p5",`5-m-Marke`,`5 m mark`,`Das erste Bild, in dem deine Kopfoberseite die 5-m-Marke (Linie der Rückenfähnchen) erreicht.`,`The first frame in which the top of your head reaches the 5 m mark (backstroke flag line).`,{pos:5});
@@ -5751,9 +5753,10 @@ async function qkAnalyze(e, det){
   if(typeof trainHome==="function") trainHome(); QK.cur=e.id; QK.detReq=!!det; QK.det=!!det && e.kind!=="tech"; SA.trialRef=e; finishBack(); $("qkPage").hidden=true;
   SA.qual=null; SA.active=true; SA.mode="quick"; SA.upload=true; SA.slow=1; const ss=(SA.sess=(SA.sess||0)+1); VG.loadT=performance.now(); VG.cmdT=VG.loadT; VG.exp=null; SA.sigOk=false; SA.sigJump=null;
   SA.marks={}; SA.vals={ spk: camDist() }; SA.i=0; SA.steps=qkSteps(e,QK.det); SA.frameT=null; SA.rate=null; SA.note=""; SA.playTo=null; SA.meas=null; SA.vel=null; SA.mgeo=null; SA.notes=[]; SA.tags=[]; SA.smo=null; SA.smoChecked=false; SA.fpsKnown=false; SA.draw=[];
-  SA.meta={hornT:0, sig:[]}; SA.events=[]; SA.recT0=0; SA.sigType=null; SA.cands=null; SA.fps=e.fps||30;
+  SA.meta={hornT:0, sig:[]}; SA.events=[]; SA.recT0=0; SA.sigType=null; SA.cands=null; SA.fps=e.fps||30; xdNew.clear();
   if(e.raw){ SA.marks=Object.assign({}, e.raw.marks); SA.vals=Object.assign({spk:SA.vals.spk}, e.raw.vals); SA.sigAuto="manual"; SA.sigOk=SA.marks.sig!=null; SA.notes=(e.raw.notes||[]).slice(); SA.draw=(e.raw.draw||[]).slice(); SA.tags=(e.raw.tags||[]).slice(); SA.vel=e.raw.vel||null; SA.mgeo=e.raw.mgeo||null; if(e.raw.smo){ SA.smo=smoNorm(e.raw.smo); SA.smoChecked=true; } }
   if(e.kind==="relay" && !(e.raw&&e.raw.rv)){ const mv=o=>{ Object.keys(o||{}).forEach(k=>{ if(!/^(x\d+_|w_|px|spk$|xd$|wt$)/.test(k)){ o["x1_"+k]=o[k]; delete o[k]; } }); }; mv(SA.marks); mv(SA.vals); }
+  qkDistApply(e);
   // detailliert: beim ersten noch nicht markierten Schritt beginnen
   if(QK.det && e.raw && !(SA.steps[0] && SA.steps[0].k==="rask")){ const k=SA.steps.findIndex(s=>s.k==="time" && !s.sig && SA.marks[s.id]==null); if(k>0) SA.i=k; }
   SA.markCam=Object.assign({}, (SA.trialRef&&SA.trialRef.raw&&SA.trialRef.raw.mcam)||{}); SA.camRef=0; synApply(false);
@@ -5782,12 +5785,35 @@ function kindAskBind(){ const e=qkE(QK.cur), box=$("wKind"); if(!e || !box) retu
   box.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-wk]"); key=b?b.dataset.wk:null; },true);
   qkBindKind(box,"wk",()=>e,()=>{ qkSave(); if(key!=="turnDetail" && key!=="kind" && qkKindDone(e)) return kindApply(e); if(key==="kind" && e.kind==="tech") return kindApply(e); wizRender(); });
   const go=$("kGo"); if(go) go.onclick=()=>kindApply(e); }
-function kindApply(e){ delete e._ask; if(!e.q) e.q=[]; QK.det = QK.detReq && e.kind!=="tech"; SA.steps=qkSteps(e,QK.det); SA.i=0; qkSave(); qkAnaHead();
+function kindApply(e){ delete e._ask; if(!e.q) e.q=[]; QK.det = QK.detReq && e.kind!=="tech"; SA.steps=qkSteps(e,QK.det); SA.i=0; qkDistApply(e); qkSave(); qkAnaHead();
   if(qkNeedSig(e) && SA.marks.sig==null && SA.pcm){ evFindSig().then(()=>{ if(!SA.active) return; if(SA.marks.sig!=null) sSeekTo(SA.marks.sig); spDraw(); wizRender(); }); }
   spDraw(); wizRender(); }
+/* Weitere Distanzen der schnellen Bewertung: einmal in der Übersicht gewählt, gelten sie für jedes Video (Start: beliebige Distanzen, Wende: 7,5 und 10 m vor und nach der Wand) */
+const QKDSTD=[5,10,15];
+const qkDist=k=>{ const a=QK.p&&QK.p.dist&&QK.p.dist[k]; return Array.isArray(a)?a.filter(d=>d>0 && !(k==="start"&&QKDSTD.includes(d))).sort((x,y)=>x-y):[]; };
+function qkDistSet(k,d,on){ if(!QK.p||!(d>0)||d>2000) return; const a=qkDist(k).filter(x=>x!==d); if(on) a.push(d); QK.p.dist=Object.assign({},QK.p.dist,{[k]:a.sort((x,y)=>x-y)}); qkSave(); }
+const qkTurnMet=()=>{ const a=qkDist("turn"); return ["tIn5","t55","tOut5"].concat(a.includes(7.5)?["t7575"]:[], a.includes(10)?["vIn","t1010","vOut"]:[]); };
+// in der Zusammenfassung stehen die weiteren Distanzen gleich in der Zeitentabelle
+const qkDistOwn=()=>SA.mode==="quick" && !QK.det && (qkE(QK.cur)||{}).kind==="start";
+function qkDistApply(e){ const wt=SA.vals&&SA.vals.wt; if(!e||!e.kind||wt) return;
+  if(e.kind==="start"){ if(!QK.det){ const a=[...new Set(xdList().concat(qkDist("start")))]; if(a.length) SA.vals.xd=a.sort((x,y)=>x-y); } }
+  else if(e.kind!=="relay" && xdList().length) SA.vals.xd=xdList().filter(d=>SA.marks[xdId(d)]!=null); }
+// Zeiten eines Starts nach Distanz sortiert, mit den weiteren Distanzen
+const qkTimes=e=>{ const m=e.m||{}; return [[5,m.t5],[10,m.t10],[15,m.t15]].concat((e.xt||[]).filter(x=>!QKDSTD.includes(x[0]))).sort((a,b)=>a[0]-b[0]); };
+function qkDistHTML(){ const chip=(k,d)=>`<button type="button" class="testbtn small" data-qdt="${k}|${d}" aria-pressed="${qkDist(k).includes(d)}">${xdFmt(d)} m</button>`, sug=[7.5,12.5,20,25], a=qkDist("start");
+  return `<details class="card qkdet" id="qkDistBox"${QK.distOpen?" open":""}><summary><b>${L("Distanzen für die schnelle Bewertung","Distances for the quick rating")}</b></summary>
+      <p style="margin:12px 0 2px"><b>${L("Start","Start")}</b></p><p class="hint" style="margin:0 0 6px">${L("5, 10 und 15 m sind immer dabei. Mit weiteren Distanzen wird der Geschwindigkeitsverlauf genauer. Im Video muss dort eine Markierung zu sehen sein.","5, 10 and 15 m are always included. Further distances make the velocity profile more precise. A marking must be visible there in the video.")}</p>
+      <div class="xdrow">${[...new Set(sug.concat(a))].sort((x,y)=>x-y).map(d=>chip("start",d)).join("")}</div>
+      <div class="xdin qkdin"><input id="qkDIn" class="qkin" style="width:170px;max-width:none" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${L("eigene Distanz","own distance")}"><span>m</span><button type="button" class="testbtn small" id="qkDAdd">${L("Hinzufügen","Add")}</button></div>
+      <p style="margin:14px 0 2px"><b>${L("Wende","Turn")}</b></p><p class="hint" style="margin:0 0 6px">${L("5 m vor und nach der Wand sind immer dabei. Zusätzlich vor und nach der Wand messen:","5 m before and after the wall are always included. Also measure before and after the wall:")}</p>
+      <div class="xdrow">${[7.5,10].map(d=>chip("turn",d)).join("")}</div></details>`; }
+function qkDistBind(){ const bx=$("qkDistBox"); if(!bx) return; const re=()=>{ bx.outerHTML=qkDistHTML(); qkDistBind(); }; bx.ontoggle=()=>{ QK.distOpen=bx.open; };
+  bx.querySelectorAll("[data-qdt]").forEach(b=>b.onclick=()=>{ const [k,d]=b.dataset.qdt.split("|"); qkDistSet(k,+d,b.getAttribute("aria-pressed")!=="true"); re(); });
+  const add=()=>{ const d=Math.round(parseFloat(String($("qkDIn").value).replace(",","."))*100)/100; if(!(d>0)) return; if(!QKDSTD.includes(d)) qkDistSet("start",d,true); re(); };
+  $("qkDAdd").onclick=add; $("qkDIn").onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); add(); } }; }
 function qkNeedSig(e){ return e.kind==="start" || (e.kind==="relay" && !!e.relayFirst); }
 /* Ergebnis-PDF direkt aus der Videoliste: Auswertung öffnen, zur Zusammenfassung springen, PDF erstellen */
-async function qkPdf(e){ if(!e) return; const ask=await fileAsk(resName(L("Ergebnisblatt","Result sheet"),e)+".pdf","application/pdf","pdf",L("Ergebnisblatt","Result sheet")); if(!ask) return; await qkAnalyze(e, e.kind!=="tech"); if(QK.cur!==e.id || !SA.active) return; const ss=SA.sess;
+async function qkPdf(e){ if(!e) return; const ask=await fileAsk(resName(L("Ergebnisblatt","Result sheet"),e)+".pdf","application/pdf","pdf",L("Ergebnisblatt","Result sheet")); if(!ask) return; await qkAnalyze(e, e.status==="det" && e.kind!=="tech"); if(QK.cur!==e.id || !SA.active) return; const ss=SA.sess;
   SA.i=SA.steps.length-1; wizRender();
   await new Promise(r=>{ if(sVid.readyState>=2) return r(); const f=()=>{ sVid.removeEventListener("loadeddata",f); r(); }; sVid.addEventListener("loadeddata",f); setTimeout(r,8000); });
   if(ss!==SA.sess) return; await resPdf(ask); }
@@ -5828,12 +5854,13 @@ function qkSumHTML(){
     h+=`<p class="hint" style="margin:6px 2px 8px">${L("Negativ heißt: Die Füße haben den Block vor dem Anschlag verlassen. Nach den Wettkampfregeln muss der Fuß den Block berühren, bis angeschlagen wird; elektronische Wechselkontrollanlagen werten mit einer Toleranz von −0,03 s. Sprintz bewertet genauso. Die Bildrate des Videos begrenzt die Genauigkeit (bei 30 Bildern pro Sekunde ±0,03 s).","Negative means the feet left the block before the touch. Under the competition rules the foot must touch the block until the touch; electronic relay take-off equipment uses a tolerance of −0.03 s. Sprintz rates the same way. The video's frame rate limits the accuracy (±0.03 s at 30 frames per second).")}</p>`;
     if(QK.det) h+=`<p class="hint" style="margin:0 2px 8px">${L("Bei jedem Wechsel zählen alle Zeiten ab dem Anschlag.","For each changeover all times count from the touch.")}</p>`; }
   else if(e.kind==="finish"){ h+=`<table class="restbl">`+hd(L("Anschlag","Finish"))+row(L("Zeit letzte 5 m","Time last 5 m"),evFmt(o.tF5,"s"))+row(L("Zeit letzte 10 m","Time last 10 m"),evFmt(o.tF10,"s"))+row(L("Geschwindigkeit letzte 5 m","Velocity last 5 m"),evFmt(o.vF5,"m/s"))+row(L("Geschwindigkeit 10–5 m","Velocity 10–5 m"),evFmt(o.vF105,"m/s"))+(QK.det?row(L("Letzter Armzug bis Anschlag","Last arm pull to touch"),evFmt(o.lastT,"s")):"")+`</table>`; }
-  else if(QK.det || e.kind==="turn"){ const p=qkP(e), sel=QK.det?evSel(p):new Set(["tIn5","t55","tOut5"]); let cur=null;
+  else if(QK.det || e.kind==="turn"){ const p=qkP(e), sel=QK.det?evSel(p):new Set(qkTurnMet()); let cur=null;
     h+=`<table class="restbl">`;
     METCAT(p).filter(x=>spApplies(x,p,false) && (!sel||sel.has(x.k))).forEach(x=>{ const v=o[x.k]; if(v==null && QK.det) return; if(x.ph!==cur){ cur=x.ph; h+=hd(PH[x.ph]||""); } h+=row(x.l, x.u==="n" ? (v!=null?String(v):"–") : evFmt(v,x.u)); });
     h+=`</table>`; }
-  else { h+=`<table class="restbl">`+hd(L("Zeiten ab Startsignal","Times from the start signal"))+row(L("Zeit bis 5 m","Time to 5 m"),evFmt(o.t5,"s"))+row(L("Zeit bis 10 m","Time to 10 m"),evFmt(o.t10,"s"))+row(L("Zeit bis 15 m","Time to 15 m"),evFmt(o.t15,"s"));
-    if(o.v515!=null) h+=row(L("Geschwindigkeit 5–15 m","Velocity 5–15 m"),evFmt(o.v515,"m/s")); h+=`</table>`; }
+  else { h+=`<table class="restbl">`+hd(L("Zeiten ab Startsignal","Times from the start signal"))+qkTimes({m:o, xt:xdTimes()}).map(([d,t])=>row(L(`Zeit bis ${xdFmt(d)} m`,`Time to ${xdFmt(d)} m`),evFmt(t,"s"))).join("");
+    if(xdTimes().length) h+=hd(L("Geschwindigkeit je Abschnitt","Velocity per section"))+segSpeeds().filter(x=>x.a>0).map(x=>row(`${xdFmt(x.a)}–${xdFmt(x.b)} m`,evFmt(x.v,"m/s"))).join("");
+    else if(o.v515!=null) h+=row(L("Geschwindigkeit 5–15 m","Velocity 5–15 m"),evFmt(o.v515,"m/s")); h+=`</table>`; }
   if(!QK.det && e.kind!=="tech") h+=`<p class="hint" style="margin:8px 2px 0">${L("Die detaillierte Auswertung kannst du später starten; die Markierungen von hier werden übernommen.","You can start the detailed analysis later; the marks from here are carried over.")}</p>`;
   const nx=qkNextE(e);
   const act=`<div class="wrow"><button type="button" class="wbig" id="qSave">${nx?L("Speichern und zum nächsten Video","Save and go to the next video"):L("Speichern & zur Übersicht","Save & back to overview")}</button></div>
@@ -5845,7 +5872,10 @@ function qkSumHTML(){
 function qkNextE(e){ const ord=qkOrd(), i=ord.indexOf(e), ok=x=>x!==e && qkHasVid(x) && (QK.det ? x.status!=="det" && x.kind!=="tech" : x.status==="open");
   return ord.slice(i+1).find(ok) || ord.slice(0,Math.max(0,i)).find(ok) || null; }
 function qkSaveCur(){ const e=qkE(QK.cur); if(!e) return; const o=qkMetrics();
-  const prev=e.raw||{}; e.raw={rv:e.kind==="relay"?1:undefined, mcam:Object.assign({}, prev.mcam||{}, SA.markCam||{}), marks:Object.assign({}, prev.marks||{}, SA.marks), vals:Object.assign({}, prev.vals||{}, SA.vals), notes:(SA.notes||[]).slice(), smo:SA.smo||null, draw:(SA.draw||[]).slice(), tags:(SA.tags||[]).slice(), vel:SA.vel||null, mgeo:SA.mgeo||null};
+  const prev=Object.assign({},e.raw||{}), wt=SA.vals&&SA.vals.wt; prev.marks=Object.fromEntries(Object.entries(prev.marks||{}).filter(([k])=>!k.startsWith("px")||SA.marks[k]!=null));
+  // nicht markierte Zusatzdistanzen nicht mitspeichern, sonst fragt die detaillierte Auswertung sie erneut ab
+  const vals=Object.assign({}, SA.vals); if(e.kind==="start" && !QK.det && !wt && Array.isArray(vals.xd)) vals.xd=xdList().filter(d=>SA.marks[xdId(d)]!=null);
+  e.xt=e.kind==="start"?xdTimes():undefined; e.raw={rv:e.kind==="relay"?1:undefined, mcam:Object.assign({}, prev.mcam||{}, SA.markCam||{}), marks:Object.assign({}, prev.marks||{}, SA.marks), vals:Object.assign({}, prev.vals||{}, vals), notes:(SA.notes||[]).slice(), smo:SA.smo||null, draw:(SA.draw||[]).slice(), tags:(SA.tags||[]).slice(), vel:SA.vel||null, mgeo:SA.mgeo||null};
   const m={}; Object.keys(o).forEach(k=>{ if(o[k]!=null && (typeof o[k]!=="number" || isFinite(o[k]))) m[k]=o[k]; });
   e.m = QK.det ? m : Object.assign({}, e.m||{}, m);
   e.status = QK.det ? "det" : (e.status==="det" ? "det" : "quick"); e.notes=(SA.notes||[]).slice(); e.fps=SA.fps; e.analysed=Date.now(); qkSave(); clubPushQk(e); }
@@ -7347,7 +7377,9 @@ async function resPdf(pre){
     else F.para(L("Keine Notizen.","No notes."),{color:"#557080"});
     const an=C.e&&C.e.label; if(an) F.para(an,{size:8,color:"#557080"});
     // Erklärung der Kennwerte
-    if(C.p) evPdfDefs(F,C.p,true);
+    // nach der schnellen Bewertung nur die Werte erklären, die auf dem Blatt stehen
+    const DP = C.p && SA.mode==="quick" && !QK.det ? Object.assign({},C.p,{metrics:METCAT(C.p).filter(x=>rows.some(r=>r.k===x.k)).map(x=>x.k)}) : C.p;
+    if(DP && !(DP!==C.p && !DP.metrics.length)) evPdfDefs(F,DP,true);
     F.footer();
     const blob=await doc.output();
     await fileWrite(ask, blob, L("Ergebnisblatt","Result sheet"));
@@ -7625,11 +7657,12 @@ const xdFmt=d=>LANG==="en"?String(d):String(d).replace(".",",");
 function xdList(){ const a=SA.vals&&SA.vals.xd; return Array.isArray(a)?a.filter(x=>x>0):[]; }
 function xdStep(d){ const ds=xdFmt(d), tr=sport!=="swim";
   return {id:xdId(d), k:"time", xd:d, t:()=>L(`${ds}-m-Marke`,`${ds} m mark`), x:()=>tr?L(`Das Bild, in dem dein Oberkörper die ${ds}-m-Marke passiert.`,`The frame in which your torso passes the ${ds} m mark.`):L(`Das erste Bild, in dem deine Kopfoberseite die ${ds}-m-Marke erreicht.`,`The first frame in which the top of your head reaches the ${ds} m mark.`)}; }
-function xdSync(){ const S=SA.steps; if(!S||!S.length) return; const cid=S[SA.i]&&S[SA.i].id, L0=xdList();
+function xdSync(){ const S=SA.steps; if(!S||!S.length||S[0].k==="kask") return; const cid=S[SA.i]&&S[SA.i].id, L0=xdList();
   for(let i=S.length-1;i>=0;i--) if(S[i].xd!=null && !L0.includes(S[i].xd)) S.splice(i,1);
   const i15=S.findIndex(s=>s.id==="p15"); if(i15>=0 && !S.some(s=>s.k==="more") && !(SA.trialRef && SA.trialRef.kind==="relay" && SA.mode==="quick")) S.splice(i15+1,0,{id:"more",k:"more",t:()=>L("Weiter auswerten?","Continue the analysis?"),x:()=>""});
+  // der Reihe nach einsortieren: 7,5 m kommt zwischen die 5-m- und die 10-m-Marke
   L0.slice().sort((a,b)=>a-b).forEach(d=>{ if(S.some(s=>s.xd===d)) return; let at=S.findIndex(s=>s.k==="sum"); if(at<0) at=S.length;
-    for(let i=0;i<S.length;i++) if(S[i].xd!=null && S[i].xd>d){ at=Math.min(at,i); break; } S.splice(at,0,xdStep(d)); });
+    for(let i=0;i<S.length;i++) if((S[i].xd??S[i].pos??0)>d){ at=Math.min(at,i); break; } S.splice(at,0,xdStep(d)); });
   for(let i=S.length-1;i>=0;i--){ if(S[i].wt) S.splice(i,1); else if(S[i].wl) S[i]=xdStep(S[i].xd); }
   const wt=SA.vals&&SA.vals.wt; if(wt){ const {preA,preB,post}=wtSteps(), idOf=d=>d===5?"p5":d===10?"p10":d===15?"p15":xdId(d), open=turnOpen(wtP());
     const iw=S.findIndex(s=>s.id===idOf(wt.D)); if(iw>=0){ const sw=S[iw], D=wt.D, ds=xdFmt(D);
@@ -7639,7 +7672,7 @@ function xdSync(){ const S=SA.steps; if(!S||!S.length) return; const cid=S[SA.i]
     const put=(id,arr,after)=>{ let i=S.findIndex(s=>s.id===id); if(i<0){ i=S.findIndex(s=>s.k==="sum"); if(i<0) i=S.length; S.splice(i,0,...arr); return; } S.splice(after?i+1:i,0,...arr); };
     put(idOf(wt.D),preA,false); put(idOf(wt.D),preB,true); put(idOf(wt.D+5),post,true); }
   const ni=S.findIndex(s=>s.id===cid); if(ni>=0) SA.i=ni; }
-function xdAdd(d){ d=Math.round(d*100)/100; if(!(d>0) || d>2000) return false; SA.vals=SA.vals||{}; const a=xdList(); if(!a.includes(d)) a.push(d); SA.vals.xd=a.sort((x,y)=>x-y); xdSync(); return true; }
+function xdAdd(d){ d=Math.round(d*100)/100; if(!(d>0) || d>2000) return false; if((SA.steps||[]).some(s=>s.pos===d)) return true; SA.vals=SA.vals||{}; const a=xdList(); if(!a.includes(d)) a.push(d); SA.vals.xd=a.sort((x,y)=>x-y); xdSync(); return true; }
 function xdToggle(d){ const a=xdList(); if(a.includes(d)){ SA.vals.xd=a.filter(x=>x!==d); delete SA.marks[xdId(d)]; } else SA.vals.xd=a.concat([d]).sort((x,y)=>x-y); xdSync(); }
 function xdMoreHTML(){ const a=xdList();
   return `<p>${L("Die 15-m-Marke ist gesetzt. Möchtest du noch weitere Distanzen auswerten, zum Beispiel die 25-m- oder 50-m-Zeit?","The 15 m mark is set. Would you like to analyse further distances, for example the 25 m or 50 m time?")}</p>
@@ -7647,20 +7680,23 @@ function xdMoreHTML(){ const a=xdList();
     <div class="wnum xdin"><input id="xdIn" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${L("eigene Distanz","own distance")}"><span>m</span><button type="button" class="testbtn small" id="xdAdd">${L("Hinzufügen","Add")}</button></div>
     ${wtMoreHTML()}
     <button type="button" class="wbig" id="xdGo">${a.length?L("Weiter","Next"):L("Nein, zum Ergebnis","No, show the result")}</button>`; }
+// auf der Karte „Weiter auswerten?“ ergänzte Distanzen unter 15 m: „Weiter“ springt zu ihnen zurück
+const xdNew=new Set();
 function xdMoreBind(){ document.querySelectorAll("#wCard [data-xd]").forEach(b=>b.onclick=()=>{ xdToggle(+b.dataset.xd); wizRender(); });
-  const add=()=>{ const v=parseFloat(String($("xdIn").value).replace(",",".")); if(xdAdd(v)) wizRender(); }; $("xdAdd").onclick=add; $("xdIn").onkeydown=e=>{ e.stopPropagation(); if(e.key==="Enter"){ e.preventDefault(); add(); } };
-  $("xdGo").onclick=()=>wizGo(SA.i+1,1); wtMoreBind(); }
+  const add=()=>{ const v=parseFloat(String($("xdIn").value).replace(",",".")); if(xdAdd(v)){ xdNew.add(Math.round(v*100)/100); wizRender(); } }; $("xdAdd").onclick=add; $("xdIn").onkeydown=e=>{ e.stopPropagation(); if(e.key==="Enter"){ e.preventDefault(); add(); } };
+  $("xdGo").onclick=()=>{ const j=SA.steps.findIndex((s,i)=>i<SA.i && s.xd!=null && SA.marks[s.id]==null && xdNew.has(s.xd)); if(j>=0){ xdNew.clear(); wizGo(j,-1); } else wizGo(SA.i+1,1); }; wtMoreBind(); }
 // jederzeit: Messpunkt hinzufügen
-function xdPlusHTML(){ const mi=(SA.steps||[]).findIndex(s=>s.k==="more"), cur=SA.steps&&SA.steps[SA.i]; return `<div class="xdplus">${mi>=0 && cur && cur.k==="sum" && !(SA.vals&&SA.vals.wt)?`<button type="button" class="wskip" id="wtGo">↪ ${L("Wende hinzufügen","Add turn")}</button>`:""}<button type="button" class="wskip" id="xdPlus">+ ${L("Messpunkt hinzufügen","Add measuring point")}</button><div id="xdBox" class="wnum xdin" hidden><input id="xdIn2" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${L("Distanz","Distance")}"><span>m</span><button type="button" class="testbtn small" id="xdOk">${L("Hinzufügen","Add")}</button></div></div>`; }
+function xdPlusHTML(){ if(SA.mode==="quick" && ["turn","finish"].includes((qkE(QK.cur)||{}).kind)) return ""; /* zählt ab dem Startsignal; Wenden-Distanzen stehen in der Übersicht */ const mi=(SA.steps||[]).findIndex(s=>s.k==="more"), cur=SA.steps&&SA.steps[SA.i]; return `<div class="xdplus">${mi>=0 && cur && cur.k==="sum" && !(SA.vals&&SA.vals.wt)?`<button type="button" class="wskip" id="wtGo">↪ ${L("Wende hinzufügen","Add turn")}</button>`:""}<button type="button" class="testbtn ghost small" id="xdPlus">+ ${L("Weitere Distanz messen","Measure another distance")}</button><div id="xdBox" class="wnum xdin" hidden><input id="xdIn2" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${L("Distanz","Distance")}"><span>m</span><button type="button" class="testbtn small" id="xdOk">${L("Hinzufügen","Add")}</button></div></div>`; }
 function xdPlusBind(){ const wg=$("wtGo"); if(wg) wg.onclick=()=>{ const i=SA.steps.findIndex(s=>s.k==="more"); if(i>=0) wizGo(i,-1); }; const b=$("xdPlus"); if(!b) return; b.onclick=()=>{ $("xdBox").hidden=false; setTimeout(()=>$("xdIn2").focus(),30); };
-  const ok=()=>{ const d=Math.round(parseFloat(String($("xdIn2").value).replace(",","."))*100)/100; if(!xdAdd(d)) return; const i=SA.steps.findIndex(s=>s.xd===d); if(i>=0) wizGo(i, i>=SA.i?1:-1); else wizRender(); };
+  const ok=()=>{ const d=Math.round(parseFloat(String($("xdIn2").value).replace(",","."))*100)/100; if(!xdAdd(d)) return; const i=SA.steps.findIndex(s=>s.xd===d||s.pos===d); if(i>=0) wizGo(i, i>=SA.i?1:-1); else wizRender(); };
   $("xdOk").onclick=ok; $("xdIn2").onkeydown=e=>{ e.stopPropagation(); if(e.key==="Enter"){ e.preventDefault(); ok(); } }; }
-// Ergebnis: Zeit nach dem Startsignal und Geschwindigkeit seit dem vorherigen Messpunkt
-function xdRes(){ const M=SA.marks||{}, a=xdList(); if(!a.length) return [];
-  const known=[[5,M.p5],[10,M.p10],[15,M.p15]].concat(a.map(d=>[d,M[xdId(d)]])).filter(x=>x[1]!=null).sort((p,q)=>p[0]-q[0]);
-  const tt=m=> M.sig!=null ? relR(RT(m)) : RT(m);
-  return a.filter(d=>M[xdId(d)]!=null).map(d=>{ const t=tt(M[xdId(d)]), prev=known.filter(x=>x[0]<d).pop(); let v=null, from=null;
-    if(prev){ const tp=tt(prev[1]); if(t>tp){ v=(d-prev[0])/(t-tp); from=prev[0]; } } return {d, t:M.sig!=null?t:null, v, from}; }); }
+// Ergebnis: Zeit nach dem Startsignal und Geschwindigkeit in jedem Abschnitt, der an einem eigenen Messpunkt beginnt oder endet
+function xdRes(){ const M=SA.marks||{}, a=xdList().filter(d=>M[xdId(d)]!=null); if(!a.length) return [];
+  const tt=m=> M.sig!=null ? relR(RT(m)) : RT(m), own=d=>a.includes(d);
+  const known=[[5,M.p5],[10,M.p10],[15,M.p15]].filter(x=>!own(x[0])).concat(a.map(d=>[d,M[xdId(d)]])).filter(x=>x[1]!=null).sort((p,q)=>p[0]-q[0]);
+  return known.map(([d,mk],i)=>{ const t=tt(mk), prev=known[i-1]; let v=null, from=null;
+    if(prev && (own(d)||own(prev[0]))){ const tp=tt(prev[1]); if(t>tp){ v=(d-prev[0])/(t-tp); from=prev[0]; } } return {d, t:M.sig!=null&&own(d)?t:null, v, from}; }).filter(x=>x.t!=null||x.v!=null); }
+const xdTimes=()=>xdRes().filter(x=>x.t!=null).map(x=>[x.d,x.t]);
 function xdRows(){ const PH=L("Weitere Messpunkte","Additional points"), o=[]; xdRes().forEach(r=>{ if(r.t!=null) o.push({ph:PH, k:"xd"+r.d, l:L(`${xdFmt(r.d)}-m-Zeit`,`${xdFmt(r.d)} m time`), v:evFmt(r.t,"s")});
     if(r.v!=null) o.push({ph:PH, k:"xv"+r.d, l:L(`Geschwindigkeit ${xdFmt(r.from)}–${xdFmt(r.d)} m`,`Velocity ${xdFmt(r.from)}–${xdFmt(r.d)} m`), v:`${velMs(r.v)} m/s · ${velPace(r.v)} min/100 m`}); }); return o; }
 function xdSumHTML(){ const rows=xdRows(); if(!rows.length) return ""; return `<div class="velsum"><h4>${L("Weitere Messpunkte","Additional points")}</h4><table class="veltab"><tbody>${rows.map(r=>`<tr><td>${esc(r.l)}</td><td class="n"><b>${esc(r.v)}</b></td></tr>`).join("")}</tbody></table></div>`; }
