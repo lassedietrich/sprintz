@@ -4358,7 +4358,7 @@ function evSumHTML(){
 }
 function evSaveTrial(){
   const p=EV.cur, t=p.trials[EV.trial]; const o=evMetrics();
-  t.m=o; t.raw={mcam:Object.assign({},SA.markCam||{}), marks:Object.assign({},SA.marks), vals:Object.assign({},SA.vals), notes:(SA.notes||[]).slice(), smo:SA.smo||null, draw:(SA.draw||[]).slice(), tags:(SA.tags||[]).slice(), vel:SA.vel||null, mgeo:SA.mgeo||null}; t.notes=(SA.notes||[]).slice(); t.fps=SA.fps; t.status="done"; t.analysed=Date.now(); evSave();
+  t.m=o; t.raw={mcam:Object.assign({},SA.markCam||{}), marks:Object.assign({},SA.marks), vals:Object.assign({},SA.vals), notes:(SA.notes||[]).slice(), smo:SA.smo||null, draw:(SA.draw||[]).slice(), tags:(SA.tags||[]).slice(), vel:SA.vel||null, mgeo:SA.mgeo||null}; t.notes=(SA.notes||[]).slice(); t.fps=SA.fps; t.status="done"; t.analysed=Date.now(); t.by=USER||undefined; evSave();
   clubPushEv(p,t); evNextTrial(true);
 }
 // zum nächsten offenen Versuch (gespeichert oder nicht); im Vollbild bleibt das Vollbild bestehen
@@ -5878,7 +5878,7 @@ function qkSaveCur(){ const e=qkE(QK.cur); if(!e) return; const o=qkMetrics();
   e.xt=e.kind==="start"?xdTimes():undefined; e.raw={rv:e.kind==="relay"?1:undefined, mcam:Object.assign({}, prev.mcam||{}, SA.markCam||{}), marks:Object.assign({}, prev.marks||{}, SA.marks), vals:Object.assign({}, prev.vals||{}, vals), notes:(SA.notes||[]).slice(), smo:SA.smo||null, draw:(SA.draw||[]).slice(), tags:(SA.tags||[]).slice(), vel:SA.vel||null, mgeo:SA.mgeo||null};
   const m={}; Object.keys(o).forEach(k=>{ if(o[k]!=null && (typeof o[k]!=="number" || isFinite(o[k]))) m[k]=o[k]; });
   e.m = QK.det ? m : Object.assign({}, e.m||{}, m);
-  e.status = QK.det ? "det" : (e.status==="det" ? "det" : "quick"); e.notes=(SA.notes||[]).slice(); e.fps=SA.fps; e.analysed=Date.now(); qkSave(); clubPushQk(e); }
+  e.status = QK.det ? "det" : (e.status==="det" ? "det" : "quick"); e.notes=(SA.notes||[]).slice(); e.fps=SA.fps; e.analysed=Date.now(); e.by=USER||undefined; qkSave(); clubPushQk(e); }
 async function qkGo(save){ const e=qkE(QK.cur); if(save) qkSaveCur(); const nx=qkNextE(e), keep=FS.on && !!nx, det=QK.det;
   qkCloseAna(keep);
   if(nx){ await qkAnalyze(nx, det); if(keep && SA.active) await fsEnter(); else if(keep){ $("fsOv").hidden=true; try{ document.exitFullscreen&&document.fullscreenElement&&document.exitFullscreen(); }catch(x){} } }
@@ -7336,12 +7336,18 @@ function segChartJpeg(S){ const c=document.createElement("canvas"); c.width=1600
   S.forEach(x=>{ const cx=(px(x.a)+px(x.b))/2; g.fillStyle="#fff"; g.strokeStyle="#0A7A9F"; g.lineWidth=2*s; g.beginPath(); g.arc(cx,py(x.v),4.5*s,0,7); g.fill(); g.stroke(); });
   g.fillStyle=P.mu; g.textAlign="center"; g.font=`${11*s}px system-ui,sans-serif`; g.fillText(L("Abschnitt (Zeit im Abschnitt · Gesamtzeit ab Startsignal)","Section (time in section · total time from the start signal)"),ml+pw/2,H-10*s);
   const b64=c.toDataURL("image/jpeg",0.92).split(",")[1]; return {bytes:Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0)), w:c.width, h:c.height}; }
+// Wer hat wann ausgewertet? Gespeicherte Auswertung: Konto und Zeitpunkt des Speicherns. Noch nicht gespeichert oder Marken seitdem geändert: angemeldetes Konto, jetzt.
+function resBy(t){ const now={who:USER, at:Date.now()}; if(!t || !t.analysed) return now;
+  const old=new Set(Object.values((t.raw&&t.raw.marks)||{})); if(Object.values(SA.marks||{}).some(v=>v!=null && !old.has(v))) return now;
+  return {who:t.by||USER, at:t.analysed}; }
+// Technikevaluation: alle Konten, die Versuche ausgewertet haben, und der Zeitpunkt der letzten Auswertung
+function evBy(done){ return {who:[...new Set(done.map(t=>t.by||USER).filter(Boolean))].join(", "), at:Math.max(0,...done.map(t=>t.analysed||0))||Date.now()}; }
 async function resPdf(pre){
   const ask = pre && pre.name ? pre : await fileAsk(resName(L("Ergebnisblatt","Result sheet"))+".pdf","application/pdf","pdf",L("Ergebnisblatt","Result sheet")); if(!ask) return;
   const C=resCtx(), M=SA.marks||{}, dt=new Date();
   try{
     const doc=new PdfDoc(), F=new PdfFlow(doc, `Sprintz · ${C.name} · ${dt.toLocaleDateString(L("de-DE","en-GB"))}`);
-    F.brand(); F.h1(L(`Ergebnis: ${C.name}`,`Result: ${C.name}`));
+    F.brand(resBy(SA.mode==="train"?null:SA.trialRef)); F.h1(L(`Ergebnis: ${C.name}`,`Result: ${C.name}`));
     const sub=[C.ath?L(`Athlet*in: ${C.ath}`,`Athlete: ${C.ath}`):"", C.kind?qkKindName(C.kind)+(C.e&&qkSub(C.e)?" · "+qkSub(C.e):""):"", C.vname?L(`Video: ${C.vname}`,`Video: ${C.vname}`):"", L(`Erstellt am ${dt.toLocaleDateString(L("de-DE","en-GB"))}`,`Created on ${dt.toLocaleDateString(L("de-DE","en-GB"))}`)].filter(Boolean).join(" · ");
     F.para(sub,{color:"#557080",after:8});
     // Start: Bilderreihe (Startsignal bis erster Wasserkontakt), sonst ein Bild
@@ -8473,7 +8479,12 @@ class PdfFlow{
       const t=line?line+" "+w:w; if(this.d.tw(t,size,f)<=width || !line) line=t; else { out.push(line); line=w; } }); out.push(line); }); return out; }
   para(str,o={}){ const size=o.size||9.5, f=o.f||"r", lh=size*1.38, x=this.M+(o.indent||0), lines=this.wrap(str,size,f,this.cw-(o.indent||0));
     lines.forEach(l=>{ this.need(lh); this.d.text(x,this.y+size,l,{size,f,color:o.color}); this.y+=lh; }); this.y+=o.after??4; }
-  brand(){ const size=26, n=PdfDoc.n; this.d.pg.c.push(`q 0 0 0 rg ${size/1000} 0 0 ${size/1000} ${n(this.M)} ${n(this.d.H-this.y-size*0.55)} cm ${PDF_BRAND} f Q`); this.y+=size*0.55+20; }
+  // Kopf des Ergebnisblatts: links der Schriftzug, rechts klein, wer wann ausgewertet hat ({who, at})
+  brand(by){ const size=26, n=PdfDoc.n, R=this.M+this.cw;
+    if(by){ const d=new Date(by.at), loc=L("de-DE","en-GB"), ds=d.toLocaleDateString(loc,{day:"2-digit",month:"2-digit",year:"numeric"}), ts=d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"}), o={size:8,color:"#557080",align:"right"};
+      if(by.who) this.d.text(R,this.y+6,L(`Ausgewertet von ${by.who}`,`Analysed by ${by.who}`),o);
+      this.d.text(R,this.y+(by.who?17:6),L(`${ds}, ${ts} Uhr`,`${ds}, ${ts}`),o); }
+    this.d.pg.c.push(`q 0 0 0 rg ${size/1000} 0 0 ${size/1000} ${n(this.M)} ${n(this.d.H-this.y-size*0.55)} cm ${PDF_BRAND} f Q`); this.y+=size*0.55+20; }
   h1(str){ const ls=this.wrap(str,20,"b",this.cw); this.need(14+ls.length*25); ls.forEach(l=>{ this.d.text(this.M,this.y+20,l,{size:20,f:"b",color:"#0D2230"}); this.y+=25; }); this.y+=5; }
   h2(str){ this.need(48); this.y+=8; this.d.text(this.M,this.y+12,str.toUpperCase(),{size:11.5,f:"b",color:"#0A7A9F"}); this.y+=16; this.d.line(this.M,this.y,this.M+this.cw,this.y,{color:"#C9D8E0",lw:0.8}); this.y+=8; }
   h3(str){ this.need(34); this.y+=4; this.d.text(this.M,this.y+10,str,{size:10,f:"b",color:"#0D2230"}); this.y+=16; }
@@ -8509,7 +8520,7 @@ async function evPdfBuild(p, keys){
   const doc=new PdfDoc(), F=new PdfFlow(doc, `Sprintz · ${p.name} · ${dt.toLocaleDateString(L("de-DE","en-GB"))}`);
   const tm=ms=>new Date(ms).toLocaleTimeString(L("de-DE","en-GB"),{hour:"2-digit",minute:"2-digit"}), dy=ms=>new Date(ms).toLocaleDateString(L("de-DE","en-GB"));
   // Kopf
-  F.brand(); F.h1(L(`Ergebnisblatt ${p.name}`,`Results sheet ${p.name}`));
+  F.brand(evBy(D.done)); F.h1(L(`Ergebnisblatt ${p.name}`,`Results sheet ${p.name}`));
   F.para(evSubtitle(p),{size:11,f:"b",after:2,color:"#0A7A9F"});
   if(p.person && PERS.name(p.person)) F.para(L(`Athlet*in: ${PERS.name(p.person)}`,`Athlete: ${PERS.name(p.person)}`),{after:2});
   const tdays=tl.rows.length?[...new Set(tl.rows.map(r=>new Date(r.t0).toDateString()))].map(s=>dy(Date.parse(s))):[];
