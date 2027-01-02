@@ -7235,15 +7235,34 @@ async function resStripPdf(F, doc, strip){ const fr=[]; for(const x of strip){ c
   fr.forEach((x,i)=>{ const c=i%cols, r=Math.floor(i/cols), X=x0+c*(w+gap), Y=F.y+r*(h+cap+gap); doc.image(x.id,X,Y,w,h);
   });
   F.y+=tot+8; }
+/* Geschwindigkeit im Moment des Auftauchens aus Weg-Zeit-Punkten. P: [[Strecke, Zeit]], tb/d: Zeit und Strecke beim Auftauchen, base: Strecke, ab der gezählt wird (Start 0 m bzw. Wand),
+   push: Punkt nach Eintauchen bzw. Abstoß (statt Startsignal oder Wandkontakt, sonst zählten Block- bzw. Wandzeit mit), end: nächste Wand.
+   Gewichtet die mittleren Geschwindigkeiten davor und danach nach ihrer Dauer (Differenzenquotient bei ungleichen Abständen). Nachbarpunkte liegen mindestens 1 m entfernt, weil sonst ein Videobild Abweichung zu viel ausmacht. */
+const BRKMIN=1;
+function brkSpeed(P,tb,d,base,push,end){ if(tb==null || !(d>base)) return null;
+  const Q=P.filter(x=>x[0]>base && (end==null || x[0]<=end)).concat(push&&push[1]!=null&&push[0]!=null?[push]:[]).filter(x=>isFinite(x[1])).sort((a,b)=>a[1]-b[1]);
+  if(Q.some(x=>x[1]<tb ? x[0]>=d : x[1]>tb ? x[0]<=d : Math.abs(x[0]-d)>0.3)) return null;
+  const a=Q.filter(x=>x[1]<tb && d-x[0]>=BRKMIN).pop(), b=Q.find(x=>x[1]>tb && x[0]-d>=BRKMIN); if(!a && !b) return null;
+  const da=a?tb-a[1]:0, db=b?b[1]-tb:0, va=a?(d-a[0])/da:0, vb=b?(b[0]-d)/db:0, v=a&&b ? (va*db+vb*da)/(da+db) : a?va:vb;
+  return v>0 && v<6 ? v : null; }
+// Abschnitt am Auftauchen teilen, damit Unterwasserphase und Schwimmen an der Oberfläche getrennt stehen; endet die Messung vorher, kommt der Abschnitt bis zum Auftauchen dazu
+function brkSplit(S,tb,d,base,lab){ const i=S.findIndex(x=>x.t0<tb && x.t1>tb), mk=(a,b,t0,t1)=>({a,b,t0,t1,v:(b-a)/(t1-t0),lab:lab(a,b)});
+  if(i>=0){ const x=S[i]; if(x.a>base && d-x.a>=BRKMIN && x.b-d>=BRKMIN) S.splice(i,1,mk(x.a,d,x.t0,tb),mk(d,x.b,tb,x.t1)); return; }
+  const z=S[S.length-1]; if(z && z.b>base && z.t1<tb && d-z.b>=BRKMIN) S.push(mk(z.b,d,z.t1,tb)); }
 /* Liniendiagramm des Geschwindigkeitsverlaufs über der Zeit nach dem Startsignal: Abschnitte farbig hinterlegt, markante Ereignisse als rote Linien */
 function spdSeries(){ const M=SA.marks||{}, C=resCtx(), turn=C.kind==="turn" || (!C.kind && C.p && isTurn(C.p)), tr=SA.trialRef, vm=tr&&tr.vm, fin=x=>x!=null&&isFinite(x);
-  let ref, rel, S=[], ev=[], xlab;
+  let ref, rel, S=[], ev=[], xlab, BK=[];
   if(turn){ const open=C.p?turnOpen(C.p):false, w0=open?"touch":"feetOn"; if(M[w0]==null) return null; ref=w0; rel=t=>RT(t)-RT(M[w0]);
+    const lab=(da,db)=>da<0&&db<=0?L(`${xdFmt(-da)}–${xdFmt(-db)} m vor der Wand`,`${xdFmt(-da)}–${xdFmt(-db)} m before the wall`):L(`${xdFmt(da)}–${xdFmt(db)} m nach der Wand`,`${xdFmt(da)}–${xdFmt(db)} m after the wall`);
     const pts=[[-10,M.in10],[-7.5,M.in7],[-5,M.in5],[0,M[w0]],[5,M.out5],[7.5,M.out7],[10,M.out10]].filter(x=>x[1]!=null).map(x=>[x[0],rel(x[1])]);
-    for(let i=1;i<pts.length;i++){ const [da,ta]=pts[i-1], [db,tb]=pts[i]; if(tb>ta) S.push({t0:ta, t1:tb, v:(db-da)/(tb-ta), lab:da<0&&db<=0?L(`${xdFmt(-da)}–${xdFmt(-db)} m vor der Wand`,`${xdFmt(-da)}–${xdFmt(-db)} m before the wall`):L(`${xdFmt(da)}–${xdFmt(db)} m nach der Wand`,`${xdFmt(da)}–${xdFmt(db)} m after the wall`)}); }
+    for(let i=1;i<pts.length;i++){ const [da,ta]=pts[i-1], [db,tb]=pts[i]; if(tb>ta) S.push({a:da, b:db, t0:ta, t1:tb, v:(db-da)/(tb-ta), lab:lab(da,db)}); }
+    if(M.brk!=null) BK.push({t:rel(M.brk), d:(SA.vals||{}).diveD, base:0, P:pts, push:M.off!=null?[0,rel(M.off)]:null, lab:(p,q)=>`${xdFmt(p)}–${xdFmt(q)} m`});
     ev=[[open?"touch":"rot", open?L("Anschlag","Touch"):L("Drehbeginn","Start of rotation")],["feetOn",L("Füße an der Wand","Feet on the wall")],["off",L("Abstoß","Push-off")],["brk",L("Auftauchen","Breakout")]];
     xlab=open?L("Zeit relativ zum Anschlag (s)","Time relative to the touch (s)"):L("Zeit relativ zum ersten Fußkontakt (s)","Time relative to the first foot contact (s)"); }
-  else { if(M.sig==null) return null; rel=t=>relR(RT(t)); let a=0; segSpeeds().forEach(x=>{ S.push({t0:a, t1:x.cum, v:x.v, lab:`${xdFmt(x.a)}–${xdFmt(x.b)} m`}); a=x.cum; });
+  else { if(M.sig==null) return null; rel=t=>relR(RT(t)); let a=0; const lab=(p,q)=>`${xdFmt(p)}–${xdFmt(q)} m`; segSpeeds().forEach(x=>{ S.push({a:x.a, b:x.b, t0:a, t1:x.cum, v:x.v, lab:lab(x.a,x.b)}); a=x.cum; });
+    const V=SA.vals||{}, D=V.wt?V.wt.D:null, pts=S.map(x=>[x.b,x.t1]);
+    if(M.brk!=null) BK.push({t:rel(M.brk), d:V.diveD, base:0, end:D, P:pts, push:M.headIn!=null&&V.entryD>0?[V.entryD,rel(M.headIn)]:null, lab});
+    if(D && M.w_brk!=null) BK.push({t:rel(M.w_brk), d:V.w_diveD>0?D+V.w_diveD:null, base:D, P:pts, push:M.w_off!=null?[D,rel(M.w_off)]:null, lab});
     ev=[["sig",L("Startsignal","Start signal")],["move",L("Reaktion","Reaction")],["off",L("Abstoß","Take-off")],["entry",L("Eintauchen","Entry")],["brk",L("Auftauchen","Breakout")],[M.w_rot!=null?"w_rot":M.w_feetOn!=null?"w_feetOn":"w_touch",L("Wende","Turn")],["w_brk",L("Auftauchen","Breakout")]]; xlab=L("Zeit nach dem Startsignal (s)","Time after the start signal (s)"); }
   const EV=ev.filter(([k])=>M[k]!=null).map(([k,l])=>({t:rel(M[k]), lab:l})).filter(x=>fin(x.t));
   // markierte Nebenereignisse: Beinschläge, Atmung, Zugfrequenz je Zyklus (Wenden und Zyklusbeginn wie in tagCycles)
@@ -7251,10 +7270,16 @@ function spdSeries(){ const M=SA.marks||{}, C=resCtx(), turn=C.kind==="turn" || 
   const SR=[]; { const evs=(SA.tags||[]).filter(x=>x.k==="stroke"||x.k==="cyc").sort((a,b)=>a.t-b.t), B=tagBreaks();
     let last=-9; for(let i=1;i<evs.length;i++){ const a=evs[i-1], b=evs[i]; if(b.k==="cyc" || B.some(t=>t>a.t && t<b.t)) continue; const dt=RT(b.t)-RT(a.t); if(!(dt>0.3 && dt<6)) continue; const tm=rel((a.t+b.t)/2); if(fin(tm)){ SR.push({t:tm, v:60/dt, gap:last!==i-1}); last=i; } } }
   const XT={K:tagT("kick"), B:tagT("breath"), SR};
+  // Auftauchen als eigener Geschwindigkeitspunkt: aus den Zeitmarken berechnet, bei Velocitymeter und Kopfverfolgung von der Kurve abgelesen
+  const BP=[]; BK.forEach(b=>{ const v=brkSpeed(b.P,b.t,b.d,b.base,b.push,b.end); if(v!=null){ BP.push({t:b.t, v}); } });
+  const onCurve=(T,V)=>BK.map(b=>{ const i=T.findIndex(t=>t>=b.t); if(i<0 || (i===0 && T[0]>b.t)) return null; const k=i?(b.t-T[i-1])/((T[i]-T[i-1])||1):0; return {t:b.t, v:i?V[i-1]+(V[i]-V[i-1])*k:V[0]}; }).filter(x=>x&&fin(x.v));
   const allT=S.flatMap(x=>[x.t0,x.t1]).concat(EV.map(x=>x.t)); if(!allT.length) return null; const lo=Math.min(...allT)-0.3, hi=Math.max(...allT)+0.4;
-  if(vm && vm.t && vm.t.length>10){ const T=[], V=[]; for(let i=0;i<vm.t.length;i++){ const r=rel(vm.t[i]+(vm.off||0)); if(!fin(r) || r<lo || r>hi) continue; T.push(r); V.push(vm.v[i]); } if(T.length>10) return Object.assign({src:"vm", T, V, S, EV, xlab, name:vm.name}, XT); }
-  const VR=SA.vel?velRes():null; if(!turn && VR && VR.sig && VR.T.length>5) return Object.assign({src:"vel", T:VR.T, V:VR.V, S, EV, xlab}, XT);
-  if(S.length) return Object.assign({src:"seg", T:S.map(x=>(x.t0+x.t1)/2), V:S.map(x=>x.v), S, EV, xlab}, XT); return null; }
+  if(vm && vm.t && vm.t.length>10){ const T=[], V=[]; for(let i=0;i<vm.t.length;i++){ const r=rel(vm.t[i]+(vm.off||0)); if(!fin(r) || r<lo || r>hi) continue; T.push(r); V.push(vm.v[i]); } if(T.length>10) return Object.assign({src:"vm", BP:onCurve(T,V), T, V, S, EV, xlab, name:vm.name}, XT); }
+  const VR=SA.vel?velRes():null; if(!turn && VR && VR.sig && VR.T.length>5) return Object.assign({src:"vel", BP:onCurve(VR.T,VR.V), T:VR.T, V:VR.V, S, EV, xlab}, XT);
+  if(!S.length) return null;
+  BK.forEach(b=>{ if(BP.some(x=>x.t===b.t)) brkSplit(S,b.t,b.d,b.base,b.lab); });
+  const pt=S.map(x=>({t:(x.t0+x.t1)/2, v:x.v})).concat(BP).sort((a,b)=>a.t-b.t);
+  return Object.assign({src:"seg", BP, noBrk:BK.length>BP.length, T:pt.map(x=>x.t), V:pt.map(x=>x.v), S, EV, xlab}, XT); }
 function spdChartJpeg(D){ const c=document.createElement("canvas"); c.width=1600; c.height=700; const g=c.getContext("2d"), s=2, W=c.width, H=c.height, P=velPal(true);
   const K=D.K||[], B=D.B||[], SR=D.SR||[], lanes=K.length||B.length, SRC="#E8590C";
   g.fillStyle="#fff"; g.fillRect(0,0,W,H); const ml=66*s, mr=90*s, mt=46*s, mb=64*s, pw=W-ml-mr, ph=H-mt-mb, pb=lanes?ph/8:0;
@@ -7293,13 +7318,14 @@ function spdChartJpeg(D){ const c=document.createElement("canvas"); c.width=1600
   // Kurve
   if(D.src==="seg"){ g.strokeStyle="rgba(31,111,235,.35)"; g.setLineDash([6*s,5*s]); g.lineWidth=1.5*s; D.S.forEach(x=>{ g.beginPath(); g.moveTo(px(x.t0),py(x.v)); g.lineTo(px(x.t1),py(x.v)); g.stroke(); }); g.setLineDash([]); }
   g.strokeStyle=P.ac; g.lineWidth=(D.src==="seg"?3:2.4)*s; g.lineJoin="round"; g.beginPath(); D.T.forEach((t,i)=>{ const X=px(t), Y=py(D.V[i]); i?g.lineTo(X,Y):g.moveTo(X,Y); }); g.stroke();
-  if(D.src==="seg"){ D.T.forEach((t,i)=>{ const X=px(t), Y=py(D.V[i]); g.fillStyle="#fff"; g.strokeStyle=P.ac; g.lineWidth=2.5*s; g.beginPath(); g.arc(X,Y,5*s,0,7); g.fill(); g.stroke(); boxes.push({x0:X-6*s,x1:X+6*s,y0:Y-6*s,y1:Y+6*s}); });
+  const BP=D.BP||[], isB=t=>BP.some(b=>b.t===t), LP=D.src==="seg" ? D.T.map((t,i)=>({t, v:D.V[i]})) : BP;
+  if(LP.length){ LP.forEach(({t,v})=>{ const X=px(t), Y=py(v), b=isB(t); g.fillStyle=b?"#E5484D":"#fff"; g.strokeStyle=b?"#fff":P.ac; g.lineWidth=(b?2:2.5)*s; g.beginPath(); g.arc(X,Y,(b?6.5:5)*s,0,7); g.fill(); g.stroke(); boxes.push({x0:X-6*s,x1:X+6*s,y0:Y-6*s,y1:Y+6*s}); });
     // Linien als Hindernisse für die Beschriftung (Geschwindigkeit und Zugfrequenz)
     const seg=(xa,ya,xb,yb)=>{ const n=Math.max(1,Math.ceil(Math.hypot(xb-xa,yb-ya)/(5*s))); for(let k=0;k<=n;k++){ const X=xa+(xb-xa)*k/n, Y=ya+(yb-ya)*k/n; lines.push({x0:X-1.5*s,x1:X+1.5*s,y0:Y-1.5*s,y1:Y+1.5*s}); } };
     for(let i=1;i<D.T.length;i++) seg(px(D.T[i-1]),py(D.V[i-1]),px(D.T[i]),py(D.V[i]));
     if(SR.length){ const top=Math.max(...SR.map(x=>x.v)), sst=top>80?20:10, sMax=Math.ceil(top*1.25/sst)*sst, ys=v=>mt+(1-v/sMax)*(ph-pb); for(let i=1;i<SR.length;i++) if(!SR[i].gap) seg(px(SR[i-1].t),ys(SR[i-1].v),px(SR[i].t),ys(SR[i].v)); SR.forEach(p=>lines.push({x0:px(p.t)-3*s,x1:px(p.t)+3*s,y0:ys(p.v)-3*s,y1:ys(p.v)+3*s})); }
     // Werte über bzw. unter dem Punkt, je nachdem wo Platz ist; notfalls nur m/s
-    D.T.forEach((t,i)=>{ const X=px(t), Y=py(D.V[i]), a=`${velMs(D.V[i])} m/s`, b=`${velPace(D.V[i])} min/100 m`;
+    LP.forEach(({t,v})=>{ const X=px(t), Y=py(v), a=`${velMs(v)} m/s`, b=`${velPace(v)} min/100 m`;
       g.font=`700 ${12*s}px system-ui,sans-serif`; const wa=g.measureText(a).width; g.font=`${9.5*s}px system-ui,sans-serif`; const wb=g.measureText(b).width, w=Math.max(wa,wb)/2+3*s;
       const opts=[]; for(const dy of [-22,15,-36,29,-50,43,-64,57]) for(const dx of [0,-0.9,0.9,-1.8,1.8]) opts.push({ya:Y+dy*s, yb:Y+(dy+12)*s, y0:Y+(dy-8)*s, y1:Y+(dy+17)*s, x0:X-w+dx*w, x1:X+w+dx*w, dx:dx*w, d:Math.hypot(dx*w*0.8,(dy+(dy<0?6:-9))*s)}); opts.sort((p,q)=>p.d-q.d);
       const cnt=q=>boxes.filter(b=>q.x0<b.x1 && q.x1>b.x0 && q.y0<b.y1 && q.y1>b.y0).length, ok=q=>q.y0>mt-2*s && q.y1<mt+ph-pb && q.x0>=ml && q.x1<=ml+pw;
@@ -7307,11 +7333,12 @@ function spdChartJpeg(D){ const c=document.createElement("canvas"); c.width=1600
       let o=opts.find(q=>ok(q) && !hit(q) && !hitL(q)) || opts.find(q=>ok(q) && !hit(q)); if(!o){ o=opts.filter(ok).sort((p,q)=>cnt(p)-cnt(q))[0]||opts[0]; }
       const tx=X+(o.dx||0); if(Math.abs(o.dx||0)>2*s || o.y0>Y+20*s || o.y1<Y-24*s){ const cy=Math.max(o.y0,Math.min(o.y1,Y)), cx=Math.max(o.x0+4*s,Math.min(o.x1-4*s,X)); g.strokeStyle="rgba(13,34,48,.35)"; g.lineWidth=1*s; g.beginPath(); g.moveTo(X,Y); g.lineTo(cx,cy); g.stroke(); }
       g.textAlign="center"; g.fillStyle="rgba(255,255,255,.82)"; g.fillRect(o.x0+2*s,o.y0+1*s,o.x1-o.x0-4*s,o.y1-o.y0-2*s);
-      g.fillStyle="#0D2230"; g.font=`700 ${12*s}px system-ui,sans-serif`; g.fillText(a,tx,o.ya); g.fillStyle=P.mu; g.font=`${9.5*s}px system-ui,sans-serif`; g.fillText(b,tx,o.yb); boxes.push(o); }); }
+      g.fillStyle=isB(t)?"#C62828":"#0D2230"; g.font=`700 ${12*s}px system-ui,sans-serif`; g.fillText(a,tx,o.ya); g.fillStyle=P.mu; g.font=`${9.5*s}px system-ui,sans-serif`; g.fillText(b,tx,o.yb); boxes.push(o); }); }
   evDraw.forEach(f=>f());
   // Legende unten links
   g.font=`${9.5*s}px system-ui,sans-serif`; g.textAlign="left"; let lx=ml, ly=H-12*s; const leg=(col,w,txt)=>{ g.strokeStyle=col; g.lineWidth=w; g.beginPath(); g.moveTo(lx,ly); g.lineTo(lx+18*s,ly); g.stroke(); g.fillStyle=P.mu; g.fillText(txt,lx+23*s,ly); lx+=23*s+g.measureText(txt).width+16*s; };
   leg(P.ac,3*s,L("Geschwindigkeit","Velocity")); if(SR.length) leg("rgba(232,89,12,.75)",1.4*s,L("Zugfrequenz (Zyklen/min, Skala rechts innen)","Stroke rate (cycles/min, scale inside right)"));
+  if(BP.length){ g.fillStyle="#E5484D"; g.beginPath(); g.arc(lx+6*s,ly,5*s,0,7); g.fill(); g.fillStyle=P.mu; g.fillText(L("Geschwindigkeit beim Auftauchen","Velocity at breakout"),lx+16*s,ly); }
   const b64=c.toDataURL("image/jpeg",0.92).split(",")[1]; return {bytes:Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0)), w:c.width, h:c.height}; }
 // Zeitpunkt einer Notiz im Rennen (nach dem Startsignal, sonst Videozeit), z. B. „ (1,24 s)“
 function noteWhen(n){ const t = n.t!=null ? n.t : (n.step && SA.marks && SA.marks[n.step]!=null ? SA.marks[n.step] : null); if(t==null) return ""; const r=spRel(t), v=r!=null?r:RT(t);
@@ -7370,11 +7397,13 @@ async function resPdf(pre){
     const sg=smoSegs(); F.para(L(`Bildrate: ${Math.round((SA.fps||30)*100)/100} Bilder pro Sekunde`,`Frame rate: ${Math.round((SA.fps||30)*100)/100} frames per second`)+(sg.length?" · "+L(`Zeitlupe erkannt (${sg[0].f}×), Zeiten in Echtzeit umgerechnet`,`Slow motion detected (${sg[0].f}×), times converted to real time`):""),{size:8,color:"#557080"});
     // Geschwindigkeitsverlauf als Liniendiagramm: Velocitymeter, sonst Kopfverfolgung, sonst Abschnittsmittel aus den Zeitmarken
     const SD=spdSeries(), VR=SA.vel?velRes():null;
-    if(SD){ F.h2(L("Geschwindigkeitsverlauf","Velocity profile")); const im=spdChartJpeg(SD), id=doc.addJpeg(im.bytes,im.w,im.h), w=F.cw, h=w*im.h/im.w; F.need(h+10); F.img(id,w,h,F.M); F.y+=h+4;
+    if(SD){ F.need(280); F.h2(L("Geschwindigkeitsverlauf","Velocity profile")); const im=spdChartJpeg(SD), id=doc.addJpeg(im.bytes,im.w,im.h), w=F.cw, h=w*im.h/im.w; F.need(h+10); F.img(id,w,h,F.M); F.y+=h+4;
       F.para(SD.src==="vm" ? L(`Gemessen mit dem Velocitymeter (${SD.name||"Messdatei"}), zeitlich am Video ausgerichtet.`,`Measured with the velocity meter (${SD.name||"data file"}), aligned in time with the video.`)
         : SD.src==="vel" ? L("Kopf im Video Bild für Bild verfolgt und geglättet.","Head tracked frame by frame in the video and smoothed.")
         : (C.kind==="turn" || (!C.kind && C.p && isTurn(C.p))) ? L("Mittlere Geschwindigkeit zwischen den Zeitmarken (Kopf an den Marken, Wandkontakt als 0 m), jeweils in der Mitte des Abschnitts eingetragen.","Mean velocity between the time marks (head at the marks, wall contact as 0 m), plotted at the middle of each section.")
-        : L("Mittlere Geschwindigkeit zwischen den Zeitmarken, jeweils in der Mitte des Abschnitts eingetragen; der erste Abschnitt zählt ab dem Startsignal und enthält Reaktion, Blockphase und Flug.","Mean velocity between the time marks, plotted at the middle of each section; the first section counts from the start signal and includes reaction, block phase and flight."),{size:8,color:"#557080"}); }
+        : L("Mittlere Geschwindigkeit zwischen den Zeitmarken, jeweils in der Mitte des Abschnitts eingetragen; der erste Abschnitt zählt ab dem Startsignal und enthält Reaktion, Blockphase und Flug.","Mean velocity between the time marks, plotted at the middle of each section; the first section counts from the start signal and includes reaction, block phase and flight."),{size:8,color:"#557080"});
+      if(SD.src==="seg" && SD.BP.length) F.para(L("Roter Punkt: Geschwindigkeit beim Auftauchen, berechnet aus den Strecken und Zeiten direkt davor und danach.","Red dot: velocity at breakout, calculated from the distances and times directly before and after it."),{size:8,color:"#557080"});
+      if(SD.noBrk) F.para(L("Beim Auftauchen fehlt ein Geschwindigkeitspunkt, weil die Auftauchdistanz nicht eingetragen ist oder nicht zu den Zeitmarken passt.","There is no velocity point at a breakout because the breakout distance is missing or doesn't fit the time marks."),{size:8,color:"#557080"}); }
     if(VR){ if(!(SD && SD.src==="vel")){ F.h2(L("Geschwindigkeit aus der Kopfverfolgung","Velocity from head tracking")); const im=velChartJpeg(VR), id=doc.addJpeg(im.bytes,im.w,im.h), w=F.cw, h=w*im.h/im.w; F.need(h+10); F.img(id,w,h,F.M); F.y+=h+6; }
       F.table([{h:L("Abschnitt","Section"),w:4.8},{h:"m/s",w:1.4,a:"r"},{h:"min/100 m",w:1.8,a:"r"}], velRows(VR).map(x=>[{t:x.l,f:"b"},{t:x.v,f:"b"},{t:x.p,f:"b"}])); F.para(velNote(VR),{size:8,color:"#557080"}); }
     // Notizen
