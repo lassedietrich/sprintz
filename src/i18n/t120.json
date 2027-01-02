@@ -1,0 +1,5 @@
+[
+["Velocity at breakout", "Su yüzüne çıkış anındaki hız", "Скорость в момент выхода на поверхность", "Snelheid bij het bovenkomen"],
+["Red dot: velocity at breakout, calculated from the distances and times directly before and after it.", "Kırmızı nokta: su yüzüne çıkış anındaki hız; hemen öncesindeki ve sonrasındaki mesafe ve sürelerden hesaplanır.", "Красная точка: скорость в момент выхода на поверхность, рассчитанная по дистанциям и времени непосредственно до и после него.", "Rode punt: snelheid bij het bovenkomen, berekend uit de afstanden en tijden direct ervoor en erna."],
+["There is no velocity point at a breakout because the breakout distance is missing or doesn't fit the time marks.", "Su yüzüne çıkışta hız noktası yok, çünkü çıkış mesafesi girilmemiş ya da zaman işaretleriyle uyuşmuyor.", "В момент выхода на поверхность нет точки скорости, потому что дистанция выхода не указана или не согласуется с отметками времени.", "Bij het bovenkomen ontbreekt een snelheidspunt, omdat de afstand bij het bovenkomen niet is ingevuld of niet bij de tijdmarkeringen past."]
+]
